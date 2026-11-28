@@ -70,7 +70,8 @@ section{padding:112px 0}
 
 .device{justify-self:center;display:grid;gap:18px;justify-items:center}
 .phone{width:316px;border-radius:46px;padding:11px;background:linear-gradient(160deg,#2a302e,#0b0f0e);box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transform:perspective(1400px) rotateY(var(--ry,-6deg)) rotateX(var(--rx,3deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.screen{border-radius:36px;overflow:hidden;background:var(--ivory);height:610px;position:relative;color:var(--ink)}
+.screen{border-radius:36px;overflow:hidden;background:var(--ivory);aspect-ratio:390/844;position:relative;color:var(--ink)}
+.view img,.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .view{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
 .view.on{opacity:1;transform:none}
 .bar{background:var(--obsidian);color:#fff;padding:44px 18px 16px}
@@ -189,11 +190,17 @@ footer{background:var(--obsidian);color:rgba(255,255,255,.5);padding:34px 0 44px
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,.72);text-decoration:none}footer a:hover{color:var(--champagne)}
 
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.shot{margin:0}.shot>div{border-radius:30px;padding:7px;background:linear-gradient(160deg,#2a302e,#0b0f0e);box-shadow:0 30px 60px -30px #000,0 0 0 1px rgba(255,255,255,.08)}.shot>div img{border-radius:24px;aspect-ratio:390/844}
+.shot figcaption{margin-top:14px;color:var(--muted-d);font-size:14.5px}.shot figcaption b{display:block;color:#fff;font-weight:600;font-size:16px}
+.why{margin-top:56px;display:grid;grid-template-columns:auto auto 1fr;gap:36px;align-items:center;border-top:1px solid var(--edge-s);padding-top:36px}
+.why b{display:block;font-size:46px;font-weight:600;letter-spacing:-.04em;color:var(--champagne);line-height:1}.why span{display:block;max-width:200px;font-size:14.5px;color:var(--muted-d);margin-top:6px}
+.why p{color:rgba(255,255,255,.82);font-size:16.5px}.why a{color:var(--champagne);font-size:13.5px;display:block;margin-top:8px}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s;transition-delay:var(--d,0s)}.reveal.in{opacity:1;transform:none}
 
 @media (max-width:980px){
   .hero .wrap,.stage,.portal .wrap,.price-grid,.faq .wrap{grid-template-columns:1fr;gap:44px}
-  .index{grid-template-columns:1fr 1fr}.phone{transform:none}
+  .index{grid-template-columns:1fr 1fr}.phone{transform:none}.shots{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.why p{grid-column:1/-1}
   .menu{display:inline-flex}.nav{position:absolute;top:72px;left:16px;right:16px;flex-direction:column;align-items:stretch;background:rgba(7,11,10,.97);border:1px solid var(--edge-s);border-radius:20px;padding:10px;display:none}
   .nav.open{display:flex}.nav a{padding:12px 14px}.nav .btn{margin:6px 0 0}
 }
@@ -202,7 +209,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   .rail{grid-template-columns:1fr;gap:4px}.rail::before,.rail .prog{display:none}
   .stop{padding:10px 0 10px 30px}.stop::before{top:13px}
   .aud,.checks,.index{grid-template-columns:1fr}.tabs button{padding:10px 16px;font-size:14px}
-  .plan,.calc{padding:26px}.amount{font-size:52px}.phone{width:292px}.screen{height:570px}
+  .plan,.calc{padding:26px}.amount{font-size:52px}.phone{width:280px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -215,6 +222,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
       <a href="#day">How it works</a>
+      <a href="#real">The app</a>
       <a href="brokers.html">For brokers</a>
       <a href="#portal">Client portal</a>
       <a href="#inside">How it’s organized</a>
@@ -240,47 +248,17 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
       <div class="proof"><span>Built with a Georgia brokerage team</span><span>Reads the Georgia contract</span><span>Invite-only and private</span></div>
     </div>
     <div class="device">
-      <div class="phone" id="phone" aria-hidden="true">
+      <div class="phone" id="phone">
         <div class="screen">
-          <div class="view on" data-view="today">
-            <div class="bar"><small>Monday · Today</small><h4>Good morning</h4>
-              <div class="stats"><div><b>3</b><span>Showings</span></div><div><b>2</b><span>Deadlines</span></div><div><b>5</b><span>Follow-ups</span></div></div></div>
-            <div class="list">
-              <div class="item"><i class="r"></i><div><b>Due diligence ends</b><span>123 Sample Lane</span></div><em class="no">Today</em></div>
-              <div class="item"><i></i><div><b>Showing tour · 3 homes</b><span>Rivera family · 1:00 PM</span></div><em>1:00</em></div>
-              <div class="item"><i class="g"></i><div><b>Contract read</b><span>Price, parties and 7 dates saved</span></div><em class="ok">Done</em></div>
-              <div class="item"><i></i><div><b>Call Taylor Brooks</b><span>New lead · day 3 follow-up</span></div><em>Call</em></div>
-            </div>
-            <div class="askbar">✦ Ask Vinto: <b>“When is financing due on Sample Lane?”</b></div>
-          </div>
-          <div class="view" data-view="deal">
-            <div class="bar"><small>Under contract · Buyer</small><h4>123 Sample Lane</h4>
-              <div class="stats"><div><b>25</b><span>Days to close</span></div><div><b>7</b><span>Dates saved</span></div><div><b class="ok">●</b><span>Deal health</span></div></div></div>
-            <div class="list">
-              <div class="item"><i class="g"></i><div><b>Binding Agreement Date</b><span>Every date counts from here</span></div><em class="ok">Nov 30</em></div>
-              <div class="item"><i class="r"></i><div><b>Due diligence ends</b><span>Reminder set for the day before</span></div><em class="no">Dec 10</em></div>
-              <div class="item"><i></i><div><b>Financing</b><span>Lender sees this date live</span></div><em>Dec 21</em></div>
-              <div class="item"><i></i><div><b>Closing</b><span>Client portal counts it down</span></div><em>Dec 30</em></div>
-            </div>
-            <div class="askbar">✦ Intro emails drafted for the <b>lender and attorney</b></div>
-          </div>
-          <div class="view" data-view="review">
-            <div class="bar"><small>Broker · File review</small><h4>Ready for review</h4>
-              <div class="stats"><div><b>4</b><span>Waiting</span></div><div><b>11</b><span>Docs checked</span></div><div><b>2</b><span>Sent back</span></div></div></div>
-            <div class="list">
-              <div class="item"><i class="g"></i><div><b>48 Magnolia Ct</b><span>All required documents in</span></div><em class="ok">Approve</em></div>
-              <div class="item"><i class="r"></i><div><b>123 Sample Lane</b><span>Missing: seller disclosure</span></div><em class="no">Send back</em></div>
-              <div class="item"><i class="g"></i><div><b>9 Willow Bend</b><span>Approved Friday · history saved</span></div><em class="ok">Done</em></div>
-              <div class="item"><i></i><div><b>77 Cedar Row</b><span>Submitted this morning</span></div><em>New</em></div>
-            </div>
-            <div class="askbar">✦ Every decision keeps a <b>dated history</b></div>
-          </div>
+          <div class="view on" data-view="today"><img src="img/app-today.jpg" alt="Vinto’s Today screen: what needs you, in order" width="780" height="1688"></div>
+          <div class="view" data-view="deal"><img src="img/app-deal.jpg" alt="A transaction in Vinto: next step, deal health and next date" width="780" height="1688" loading="lazy"></div>
+          <div class="view" data-view="review"><img src="img/app-people.jpg" alt="The People section of a transaction: client, portal, lender and attorney" width="780" height="1688" loading="lazy"></div>
         </div>
       </div>
       <div class="seg" role="tablist" aria-label="App screens" id="seg">
         <button role="tab" aria-selected="true" data-go="today">Today</button>
-        <button role="tab" aria-selected="false" data-go="deal">A deal</button>
-        <button role="tab" aria-selected="false" data-go="review">Broker review</button>
+        <button role="tab" aria-selected="false" data-go="deal">A transaction</button>
+        <button role="tab" aria-selected="false" data-go="review">People</button>
       </div>
     </div>
   </div>
@@ -300,19 +278,24 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   </div>
 </section>
 
-<section class="dark" id="who">
+<section class="dark" id="real">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Who it’s for</span>
-      <h2>One app. <em class="s">Three people</em> stop chasing each other.</h2>
-      <p>The agent, the broker and the client each see exactly what they need, and nothing they shouldn’t.</p>
+      <span class="eyebrow">The real app</span>
+      <h2>Not a mockup. <em class="s">This is Vinto.</em></h2>
+      <p>These are the app’s own screens with sample data. Four places along the bottom, and every transaction laid out the same way.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Audience" id="tabs">
-      <button role="tab" aria-selected="true" data-who="agents">Agents</button>
-      <button role="tab" aria-selected="false" data-who="brokers">Brokers</button>
-      <button role="tab" aria-selected="false" data-who="clients">Clients</button>
+    <div class="shots">
+      <figure class="shot reveal"><div><img src="img/app-today.jpg" alt="Today screen" width="780" height="1688" loading="lazy"></div><figcaption><b>Today</b>What needs you, in order.</figcaption></figure>
+      <figure class="shot reveal" style="--d:.07s"><div><img src="img/app-list.jpg" alt="Transactions list" width="780" height="1688" loading="lazy"></div><figcaption><b>Transactions</b>Every deal, with its health and next date.</figcaption></figure>
+      <figure class="shot reveal" style="--d:.14s"><div><img src="img/app-deal.jpg" alt="A transaction’s overview" width="780" height="1688" loading="lazy"></div><figcaption><b>A transaction</b>The next step is always on top.</figcaption></figure>
+      <figure class="shot reveal" style="--d:.21s"><div><img src="img/app-people.jpg" alt="The People section" width="780" height="1688" loading="lazy"></div><figcaption><b>People</b>Client, portal, lender and attorney.</figcaption></figure>
     </div>
-    <div class="aud" id="aud"></div>
+    <div class="why">
+      <div><b>81%</b><span>of agents say saving time is why they adopt new technology.</span></div>
+      <div><b>63%</b><span>say the learning curve is the biggest thing in their way.</span></div>
+      <p>So Vinto is built to be learned in five minutes: four places, one layout for every deal, and a search box that takes you to anything. <a href="https://www.nar.realtor/newsroom/realtors-adopt-technology-to-save-time-and-improve-the-client-experience-nar-report-finds" target="_blank" rel="noopener">Source: NAR 2026 Technology Report</a></p>
+    </div>
   </div>
 </section>
 
@@ -518,8 +501,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
     aud.innerHTML = WHO[name].map(function (c, i) { return '<div class="card-d fade" style="animation-delay:' + i * 0.06 + 's"><span class="k">' + c[0] + '</span><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div>'; }).join('');
     $$('.card-d', aud).forEach(function (t) { t.addEventListener('pointermove', function (e) { var r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
   }
-  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) who(b.dataset.who); });
-  who('agents');
+  if (tabs && aud) { tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) who(b.dataset.who); }); who('agents'); }
 
   // Portal preview
   var steps = $$('#steps li'), count = $('#count'), ran = false;
