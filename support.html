@@ -62,6 +62,10 @@ summary small{color:var(--muted);font-weight:500;font-size:14px;margin-left:8px}
 details ul{margin:0;padding:0 0 16px;list-style:none;display:grid;gap:8px;color:#33373A;font-size:15.5px}
 details li{padding-left:16px;position:relative}details li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--champagne)}
 details p{padding-bottom:16px;color:#33373A;font-size:16px}
+.howto{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center;margin-top:26px}
+.howto video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:26px;background:#070B0A;box-shadow:0 20px 50px rgba(7,11,10,.22)}
+.howto p{font-size:17px;color:#33373A;max-width:46ch}.howto p+p{margin-top:12px}
+@media (max-width:700px){.howto{grid-template-columns:1fr;gap:20px}.howto video{max-width:330px;margin:0 auto}}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:24px}
 .card a{color:var(--gold);font-weight:600}
 footer{background:var(--obsidian);color:rgba(255,255,255,.5);padding:34px 0 44px;font-size:14px}
@@ -79,6 +83,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <span class="eyebrow">Help</span>
     <h1>Looking for something? <em class="s">Type it in the app.</em></h1>
     <p class="lede">The search box at the top of Today, Transactions and Clients finds any deal, client or tool and takes you straight there. The answers below cover getting started.</p>
+  </div>
+</section>
+
+<section id="how-to" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="eyebrow">New to Vinto</span>
+    <h2 style="margin-top:14px">The basics in two minutes.</h2>
+    <div class="howto">
+      <video controls playsinline preload="metadata" poster="img/how-to-poster.jpg" width="1080" height="1920" aria-label="Vinto in two minutes. A how-to video with captions on screen and no sound.">
+        <source src="video/vinto-how-to.mp4" type="video/mp4">
+        <a href="video/vinto-how-to.mp4">Watch the two-minute how-to video</a>
+      </video>
+      <div>
+        <p>Add a transaction, add the contract, confirm the dates and share the client portal. The words are on screen, so there is no sound to turn on.</p>
+        <p><b>AI can be wrong.</b> Check every date against the contract.</p>
+      </div>
+    </div>
   </div>
 </section>
 
