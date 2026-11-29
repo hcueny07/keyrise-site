@@ -52,7 +52,7 @@ input:focus { outline: 2px solid var(--champagne); border-color: var(--champagne
 </head>
 <body>
 <div id="app"><div class="center">Loading…</div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 <script>
 (function () {
   var SB = 'https://ovwsmktnufozcyaqaqfz.supabase.co/rest/v1/rpc/';
@@ -67,7 +67,7 @@ input:focus { outline: 2px solid var(--champagne); border-color: var(--champagne
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var brand = '<div class="brand"><img src="img/mark.png" alt="">VINTO</div>';
 
-  if (demo) { rpc = function (name) { return Promise.resolve(name === 'open_house_info' ? { street: '123 Sample Lane', agent: 'Taylor Brooks', brokerage: 'Sample Realty' } : true); }; token = 'demo'; }
+  if (demo) { rpc = function (name) { return Promise.resolve(name === 'open_house_info' ? { street: '123 Sample Lane', agent: 'Taylor Brooks', brokerage: 'Vinto Demo Realty' } : true); }; token = 'demo'; }
   if (!token) { app.innerHTML = '<div class="center">This sign-in link is missing part of its address. Ask the agent at the door for the QR code.</div>'; return; }
 
   rpc('open_house_info', { t: token }).then(function (info) {

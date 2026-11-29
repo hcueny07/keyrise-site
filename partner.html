@@ -56,7 +56,7 @@ tr.next td.when { color: var(--gold); }
   function rel(k) { var n = daysUntil(k); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n > 1 ? 'in ' + n + ' days' : Math.abs(n) + ' days ago'; }
   function key(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   var load = demo
-    ? Promise.resolve({ street: '412 Oak Hollow Ln', stage: 'Under contract', for: 'Lender', agent: { name: 'Taylor Brooks', phone: '(404) 555-0123', email: 'taylor@example.com', company: 'Sample Realty' },
+    ? Promise.resolve({ street: '412 Oak Hollow Ln', stage: 'Under contract', for: 'Lender', agent: { name: 'Taylor Brooks', phone: '(404) 555-0123', email: 'taylor@example.com', company: 'Vinto Demo Realty' },
         dates: [{ label: 'Binding agreement', date: key(-9), done: true }, { label: 'Earnest money due', date: key(-6), done: true }, { label: 'Due diligence ends', date: key(2), done: false }, { label: 'Appraisal', date: key(11), done: false }, { label: 'Financing contingency', date: key(14), done: false }, { label: 'Closing', date: key(25), done: false }], updated: new Date().toISOString() })
     : token ? fetch(SB + 'partner_status', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token }) }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
     : Promise.reject();

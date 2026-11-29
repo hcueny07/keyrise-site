@@ -239,11 +239,6 @@ footer a { color: var(--gold); text-decoration: none; }
   function maps(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
   function drive(from, to) { return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + encodeURIComponent(from) + '&destination=' + encodeURIComponent(to); }
 
-  var demo = hash.get('demo');
-  if (demo) return showDemo(demo);
-  if (guideToken) return showGuide();
-  if (!token) { app.innerHTML = '<div class="center">This link is missing part of its address. Ask your agent to send it again.</div>'; return; }
-  load();
 
   function load() {
     rpc('client_status', { t: token }).then(function (d) {
@@ -756,9 +751,9 @@ footer a { color: var(--gold); text-decoration: none; }
   function showDemo(kind) {
     function key(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
     rpc = function (name) {
-      if (name === 'client_team') return Promise.resolve({ agent: { role: 'Your agent', name: 'Taylor Brooks', phone: '(404) 555-0123', email: 'taylor@example.com', company: 'Sample Realty' },
+      if (name === 'client_team') return Promise.resolve({ agent: { role: 'Your agent', name: 'Taylor Brooks', phone: '(404) 555-0123', email: 'taylor@example.com', company: 'Vinto Demo Realty' },
         team: kind === 'seller' ? [{ role: 'Closing attorney', name: 'Morgan Ellis', company: 'Ellis Law Group', phone: '(404) 555-0188', email: 'closings@example.com' }]
-          : [{ role: 'Lender', name: 'Sam Ortiz', company: 'Peach State Mortgage', phone: '(404) 555-0144', email: 'sam@example.com' }, { role: 'Closing attorney', name: 'Morgan Ellis', company: 'Ellis Law Group', phone: '(404) 555-0188', email: 'closings@example.com' }, { role: 'Home inspector', name: 'Chris Nguyen', company: 'Southern Home Inspections', phone: '(678) 555-0102', email: '' }] });
+          : [{ role: 'Lender', name: 'Sam Ortiz', company: 'Sample Mortgage Co.', phone: '(404) 555-0144', email: 'sam@example.com' }, { role: 'Closing attorney', name: 'Morgan Ellis', company: 'Ellis Law Group', phone: '(404) 555-0188', email: 'closings@example.com' }, { role: 'Home inspector', name: 'Chris Nguyen', company: 'Southern Home Inspections', phone: '(678) 555-0102', email: '' }] });
       if (name === 'client_messages_for') return Promise.resolve([
         { body: kind === 'seller' ? 'Should we leave the lights on for showings this weekend?' : 'Can we schedule a second look at the house before the inspection?', fromClient: true, at: new Date(Date.now() - 7200000).toISOString() },
         { body: kind === 'seller' ? 'Yes, please! Lights on and blinds open. I’ll handle the rest.' : 'Absolutely. I asked the listing agent for Thursday at 5. I’ll confirm here.', fromClient: false, at: new Date(Date.now() - 5400000).toISOString() }]);
@@ -766,19 +761,19 @@ footer a { color: var(--gold); text-decoration: none; }
     };
     var seller = kind === 'seller';
     var d = {
-      street: seller ? '88 Haven Ridge Ln' : '412 Oak Hollow Ln', stage: seller ? 'Active' : 'Under contract',
-      first: seller ? 'Jordan' : 'Maya', role: seller ? 'Seller' : 'Buyer', brokerage: 'Sample Realty', closing: seller ? null : key(25),
+      street: seller ? '48 Magnolia Ct' : '123 Sample Lane', stage: seller ? 'Active' : 'Under contract',
+      first: seller ? 'Jordan' : 'Maya', role: seller ? 'Seller' : 'Buyer', brokerage: 'Vinto Demo Realty', closing: seller ? null : key(25),
       dates: seller ? [{ label: 'Listing photos', date: key(-6), done: true }, { label: 'Listing goes live', date: key(-2), done: true }, { label: 'Open house', date: key(4), done: false }]
         : [{ label: 'Binding agreement', date: key(-9), done: true }, { label: 'Earnest money due', date: key(-6), done: true }, { label: 'Due diligence ends', date: key(2), done: false }, { label: 'Appraisal', date: key(11), done: false }, { label: 'Financing contingency', date: key(14), done: false }, { label: 'Final walkthrough', date: key(24), done: false }, { label: 'Closing', date: key(25), done: false }],
       items: seller ? [{ id: 'a', label: 'Sign the seller’s disclosure', done: true }, { id: 'b', label: 'Share HOA contact info and documents', done: false, due: key(3) }, { id: 'c', label: 'Fill in your home handoff guide below', done: false }]
         : [{ id: 'a', label: 'Send your mortgage pre-approval letter', done: true }, { id: 'b', label: 'Schedule the home inspection', done: true }, { id: 'c', label: 'Pick a homeowners insurance company and send it to your lender', done: false, due: key(10) }],
-      tour: seller ? null : { day: 'Saturday', homes: [{ address: '412 Oak Hollow Ln, Alpharetta, GA', time: '10:00 AM' }, { address: '18 Lake Dr, Milton, GA', time: '10:45 AM' }, { address: '7 Birch Ct, Roswell, GA', time: '11:30 AM' }] },
-      ratings: seller ? [] : [{ address: '412 Oak Hollow Ln, Alpharetta, GA', rating: 1, note: 'Loved the backyard and the kitchen island' }],
-      commute: seller ? null : 'Ponce City Market, Atlanta, GA',
+      tour: seller ? null : { day: 'Saturday', homes: [{ address: '123 Sample Lane, Alpharetta, GA', time: '10:00 AM' }, { address: '48 Magnolia Ct, Milton, GA', time: '10:45 AM' }, { address: '77 Cedar Row, Roswell, GA', time: '11:30 AM' }] },
+      ratings: seller ? [] : [{ address: '123 Sample Lane, Alpharetta, GA', rating: 1, note: 'Loved the backyard and the kitchen island' }],
+      commute: seller ? null : 'Downtown Atlanta, GA',
       buyerFeedback: seller ? ['Loved the kitchen and the natural light.', 'Great school district. Backyard is a little small for them.', 'Clean and move-in ready. Comparing with one other home.'] : [],
       showingsThisWeek: seller ? 6 : null,
-      guide: seller ? { answers: { trash_day: 'Trash Tuesday, recycling every other Friday (Waste Pro)', paint: 'Walls: Sherwin-Williams Agreeable Gray. Trim: Pure White' }, submitted: null } : null,
-      facts: seller ? [{ label: 'Bedrooms and baths', value: '5 bedrooms, 4 baths' }, { label: 'Year built', value: '2008' }] : [{ label: 'Bedrooms and baths', value: '4 bedrooms, 3 baths' }, { label: 'Schools', value: 'Milton High School' }, { label: 'HOA', value: 'Swim and tennis community' }],
+      guide: seller ? { answers: { trash_day: 'Trash Tuesday, recycling every other Friday', paint: 'Walls: Sherwin-Williams Agreeable Gray. Trim: Pure White' }, submitted: null } : null,
+      facts: seller ? [{ label: 'Bedrooms and baths', value: '5 bedrooms, 4 baths' }, { label: 'Year built', value: '2008' }] : [{ label: 'Bedrooms and baths', value: '4 bedrooms, 3 baths' }, { label: 'Garage', value: '2-car attached' }, { label: 'HOA', value: 'Swim and tennis community' }],
       updated: new Date().toISOString()
     };
     if (kind === 'closed') { d.stage = 'Closed'; d.closing = key(-30); d.dates.forEach(function (x) { x.done = true; }); d.items.forEach(function (x) { x.done = true; }); d.tour = null; }
@@ -802,6 +797,13 @@ footer a { color: var(--gold); text-decoration: none; }
       app.innerHTML = html;
     }).catch(function () { app.innerHTML = '<div class="center">We couldn’t load this guide right now. Please try again in a minute.</div>'; });
   }
+
+  // Start here, after everything above is defined (the sample portal needs the date explanations).
+  var demo = hash.get('demo');
+  if (demo) return showDemo(demo);
+  if (guideToken) return showGuide();
+  if (!token) { app.innerHTML = '<div class="center">This link is missing part of its address. Ask your agent to send it again.</div>'; return; }
+  load();
 })();
 </script>
 </body>
