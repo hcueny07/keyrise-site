@@ -98,7 +98,7 @@ section{padding:112px 0}
 .strip b{color:rgba(255,255,255,.9);font-weight:500}
 
 .day{background:#fff;border-bottom:1px solid var(--line)}
-.rail{margin-top:52px;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.rail{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
 .rail::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
 .rail .prog{position:absolute;left:0;top:11px;height:2px;background:var(--gold);width:0;transition:width .5s}
 .stop{position:relative;background:none;border:0;text-align:left;padding:32px 12px 0 0;cursor:pointer;color:var(--muted)}
@@ -238,7 +238,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <a class="badge" href="#pricing"><b id="launchTag">Jan 19</b> <span id="launchText">Coming to the App Store on January 19, 2027</span></a>
+      <a class="badge" href="#pricing"><b id="launchTag">Jan 19</b> <span id="launchText">Planned for the App Store January 19, 2027</span></a>
       <h1>Every deal.<br>Every client.<br><em class="s">Every detail.</em></h1>
       <p class="lede">Vinto is the daily app for real estate agents and their brokers. It reads the contract, counts down every date, keeps clients in the loop and gets a clean file to broker review.</p>
       <div class="actions">
@@ -373,7 +373,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
         <span class="tag">Brokerages and teams</span>
         <div style="margin-top:20px;display:flex;align-items:baseline;gap:10px"><span class="amount">$11.99</span><span class="per">per agent / month</span></div>
         <p class="per" style="margin-top:8px">Plus a $200 one-time setup.</p>
-        <div class="note-d" id="status"><b>Launching January 19, 2027</b>Vinto is in a private pilot with a Georgia brokerage team. Want an early look for your office? Book a demo.</div>
+        <div class="note-d" id="status"><b>Planned for January 19, 2027</b>Vinto is in a private pilot with a Georgia brokerage team. Want an early look for your office? Book a demo.</div>
         <ul>
           <li>Every Vinto feature for every agent</li>
           <li>Broker review queue and office view</li>
@@ -472,9 +472,8 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   // A day with Vinto
   function item(dot, t, s, tag, cls) { return '<div class="item"><i class="' + dot + '"></i><div><b>' + t + '</b><span>' + s + '</span></div><em class="' + (cls || '') + '">' + tag + '</em></div>'; }
   var DAY = [
-    { t: '7:30 AM', k: 'Morning plan', h: 'Start with the three things that matter today.', p: 'Today puts deadlines, showings and follow-ups in one list, in the order they need to happen.', l: ['Deadlines due today sit at the top', 'Leads on day 1, 3 and 7 of follow-up', 'Have the morning brief read aloud on the drive'], m: ['Today', item('r', 'Due diligence ends', '123 Sample Lane', 'Today', 'no') + item('', 'Showing tour · 3 homes', 'Rivera family · 1:00 PM', '1:00') + item('', 'Call Taylor Brooks', 'New lead · day 3', 'Call')] },
+    { t: '7:30 AM', k: 'Morning plan', h: 'Start with the three things that matter today.', p: 'Today puts deadlines, showings and follow-ups in one list, in the order they need to happen.', l: ['Deadlines due today sit at the top', 'Leads on day 1, 3 and 7 of follow-up', 'Have the morning brief read aloud on the drive'], m: ['Today', item('r', 'Due diligence ends', '123 Sample Lane', 'Today', 'no') + item('', 'Showing · 48 Magnolia Ct', 'Rivera family · 1:00 PM', '1:00') + item('', 'Call Taylor Brooks', 'New lead · day 3', 'Call')] },
     { t: '10:00 AM', k: 'New contract', h: 'Add the contract. Get the whole deal back.', p: 'Vinto reads the Georgia purchase agreement and saves the price, the parties and every date, counted from the Binding Agreement Date.', l: ['Blanks and missing initials flagged', 'Intro emails drafted for the lender, attorney and other agent', 'You review and send. Nothing goes out on its own'], m: ['Contract read', item('g', 'Price and parties', 'Saved to the transaction', 'Done', 'ok') + item('g', '7 dates', 'Counted from Nov 30', 'Done', 'ok') + item('r', 'Buyer initials, page 4', 'Fix before you send it on', 'Check', 'no')] },
-    { t: '1:00 PM', k: 'Showing tour', h: 'Three homes, in the right order.', p: 'The tour is laid out by drive time. Buyers rate each home from their portal while it’s still fresh.', l: ['One tap opens the route in Maps', 'A one-page brief for every home', 'Safety check-in for the agent, with a trusted contact'], m: ['Saturday tour', item('g', '412 Oak Hollow Ln', 'Rated by the Riveras', 'Love it', 'ok') + item('', '18 Lake Dr', '12 min drive', 'Next') + item('', '9 Willow Bend', '8 min drive', '3:10')] },
     { t: '4:00 PM', k: 'Client update', h: 'The client already knows.', p: 'The private portal moves to the next step by itself, so the “where are we?” text never gets sent.', l: ['What happens next, in plain words', 'A closing countdown and their own checklist', 'A wire-fraud warning before any money moves'], m: ['Maya’s portal', item('g', 'Earnest money', 'Delivered and confirmed', 'Done', 'ok') + item('r', 'Due diligence ends', 'What this means for you', 'Next', 'no') + item('', 'Send your pre-approval letter', 'Checked off by Maya', 'New')] },
     { t: '6:00 PM', k: 'Broker review', h: 'A clean file, approved the first time.', p: 'Required documents are checked before the file reaches the broker. Approve it, or send it back with a note.', l: ['Every office sets its own required documents', 'A dated history of every decision', 'Brokers see their office, never another brokerage'], m: ['File review', item('g', '48 Magnolia Ct', 'All required documents in', 'Approve', 'ok') + item('r', '123 Sample Lane', 'Missing: seller disclosure', 'Send back', 'no')] }
   ];
@@ -483,7 +482,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   function day(i) {
     di = i; var d = DAY[i];
     $$('.stop', rail).forEach(function (b, j) { b.setAttribute('aria-selected', String(j === i)); b.classList.toggle('past', j < i); });
-    prog.style.width = (i * 20) + '%';
+    prog.style.width = (i * 100 / DAY.length) + '%';
     stage.innerHTML = '<div class="fade"><span class="eyebrow">' + d.t + '</span><h3 style="margin-top:12px">' + d.h + '</h3><p>' + d.p + '</p><ul>' + d.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="mock fade"><div class="mk">' + d.m[0] + '</div>' + d.m[1] + '</div>';
   }
   day(0);
@@ -492,7 +491,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
 
   // Agents / Brokers / Clients
   var WHO = {
-    agents: [['Georgia-native coordinator', 'It reads your contract.', 'Every date saved and counted from the Binding Agreement Date, with a reminder before each one.'], ['Today', 'A plan every morning.', 'Deadlines, showings and follow-ups in the order they need to happen.'], ['Ask Vinto', 'Answers from your own deals.', '“When is financing due on Sample Lane?” gets the date, not a search.'], ['Marketing', 'Just Listed in one tap.', 'Email blasts, social graphics and an agent page that turns visitors into leads.']],
+    agents: [['Georgia-native coordinator', 'It reads your contract.', 'Every date saved and counted from the Binding Agreement Date, with a reminder before each one.'], ['Today', 'A plan every morning.', 'Deadlines, showings and follow-ups in the order they need to happen.'], ['Search', 'Find or ask anything in one place.', '“When is financing due on Sample Lane?” gets the date, from the same box that finds a deal.'], ['Client portal', 'One private link per client.', 'A closing countdown, their checklist and what happens next, with no password.']],
     brokers: [['Review queue', 'Files arrive ready.', 'Required documents are checked first. Approve, or send back with a note.'], ['Office view', 'Every agent’s deals and dates.', 'See what is due across the office without asking anyone.'], ['License in the loop', 'A record of every AI draft.', 'Who approved it and when, in a monthly list for the broker.'], ['Onboarding', 'New agents get a guide.', 'A first deal laid out step by step, with links to your own training files.']],
     clients: [['One private link', 'No app. No password.', 'Buyers and sellers open their portal from a text or an email.'], ['What happens next', 'Plain words at every step.', 'What the next date means and what they need to do, in English or Español.'], ['Checklist and uploads', 'Their part, made simple.', 'They tick off to-dos and send documents straight to their agent.'], ['After closing', 'A home binder.', 'The papers worth keeping, and a yearly check-in from their agent.']]
   };
