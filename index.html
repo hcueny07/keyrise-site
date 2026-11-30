@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vinto","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"The daily app for real estate agents and brokers: transactions, deadlines, client portal and broker file review, built for Georgia brokerages.","url":"https://vintorealty.com/","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD","description":"Per agent per month for brokerages and teams"},"publisher":{"@type":"Organization","name":"Cueny Ventures LLC","url":"https://vintorealty.com/","email":"support@vintorealty.com"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vinto","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"The daily app for real estate agents and brokers: transactions, deadlines, client portal and broker file review, for real estate brokerages and teams.","url":"https://vintorealty.com/","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD","description":"Per agent per month for brokerages and teams"},"publisher":{"@type":"Organization","name":"Cueny Ventures LLC","url":"https://vintorealty.com/","email":"support@vintorealty.com"}}
 </script>
 <style>
 :root{--ink:#0E1513;--obsidian:#070B0A;--champagne:#D6BD86;--champagne-2:#F0DEB4;--gold:#9C7B3C;--ivory:#F4F3EF;--line:#E6E3DA;--muted:#55595A;--muted-d:rgba(255,255,255,.64);--edge:rgba(214,189,134,.18);--edge-s:rgba(255,255,255,.08);--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif}
@@ -238,7 +238,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <a class="badge" href="#pricing"><b id="launchTag">Jan 19</b> <span id="launchText">Planned for the App Store January 19, 2027</span></a>
+      <a class="badge" href="#pricing"><b id="launchTag">January</b> <span id="launchText">Planned for the App Store in January 2027</span></a>
       <h1>Every deal.<br>Every client.<br><em class="s">Every detail.</em></h1>
       <p class="lede">Vinto is the daily app for real estate agents and their brokers. It reads the contract, counts down every date, keeps clients in the loop and gets a clean file to broker review.</p>
       <div class="actions">
@@ -372,8 +372,8 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
       <div class="plan reveal">
         <span class="tag">Brokerages and teams</span>
         <div style="margin-top:20px;display:flex;align-items:baseline;gap:10px"><span class="amount">$11.99</span><span class="per">per agent / month</span></div>
-        <p class="per" style="margin-top:8px">Plus a $200 one-time setup.</p>
-        <div class="note-d" id="status"><b>Planned for January 19, 2027</b>Vinto is in a private pilot with a Georgia brokerage team. Want an early look for your office? Book a demo.</div>
+        <p class="per" style="margin-top:8px">Or $119.90 per agent / year (2 months free). Plus a $200 one-time setup. Minimum 3 agents.</p>
+        <div class="note-d" id="status"><b>Planned for January 2027</b>Vinto is in a private pilot with a Georgia brokerage team. Want an early look for your office? Book a demo.</div>
         <ul>
           <li>Every Vinto feature for every agent</li>
           <li>Broker review queue and office view</li>
@@ -445,7 +445,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
 
   // Launch day: set LIVE to true only after Apple has approved the app. The date alone no longer switches the page.
   var LIVE = false;
-  var now = new Date(), launch = new Date('2027-01-19T00:00:00-05:00'), offerEnd = new Date('2027-02-20T00:00:00-05:00');
+  var now = new Date(), launch = new Date('2027-01-01T00:00:00-05:00'), offerEnd = new Date('2027-02-20T00:00:00-05:00');
   if (LIVE && now >= launch) {
     $('#launchTag').textContent = 'Now live'; $('#launchText').textContent = 'Vinto is on the App Store';
     $('#status').innerHTML = now < offerEnd
