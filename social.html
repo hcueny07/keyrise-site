@@ -47,7 +47,7 @@ canvas { width: 100%; height: auto; border-radius: 14px; margin-top: 14px; backg
   var q = new URLSearchParams(location.hash.slice(1));
   var KINDS = ['Just Listed', 'Open House', 'Under Contract', 'Just Sold', 'Coming Soon', 'Price Improvement'];
   var kind = KINDS.indexOf(q.get('kind')) >= 0 ? q.get('kind') : 'Just Listed';
-  var agent = (q.get('agent') || '').slice(0, 50), brokerage = (q.get('brokerage') || '').slice(0, 50);
+  var agent = (q.get('agent') || '').slice(0, 50), brokerage = (q.get('brokerage') || '').slice(0, 50), bphone = (q.get('brokeragePhone') || '').slice(0, 30);
   var line = document.getElementById('line'), sub = document.getElementById('sub');
   line.value = (q.get('line') || '').slice(0, 60); sub.value = (q.get('sub') || '').slice(0, 70);
   var img = null, c = document.getElementById('c'), x = c.getContext('2d');
@@ -88,8 +88,10 @@ canvas { width: 100%; height: auto; border-radius: 14px; margin-top: 14px; backg
     x.fillText(fit(sub.value, W - 120, x.font), 60, 960);
     // Agent band
     x.fillStyle = '#D6BD86'; x.fillRect(60, 1060, 120, 4);
-    x.fillStyle = '#ffffff'; x.font = '600 44px Inter, Helvetica, Arial'; x.fillText(fit(agent || 'Your name', W - 120, x.font), 60, 1140);
-    x.fillStyle = 'rgba(255,255,255,.65)'; x.font = '400 34px Inter, Helvetica, Arial'; x.fillText(fit(brokerage, W - 120, x.font), 60, 1192);
+    // Georgia advertising rule (GREC): the brokerage's name and phone are at least as large as the agent's name.
+    x.fillStyle = '#ffffff'; x.font = '600 44px Inter, Helvetica, Arial'; x.fillText(fit(agent || 'Your name', W - 120, x.font), 60, 1120);
+    x.fillText(fit(brokerage || 'Your brokerage', W - 120, x.font), 60, 1176);
+    if (bphone) x.fillText(fit(bphone, W - 120, x.font), 60, 1232);
     x.fillStyle = 'rgba(214,189,134,.8)'; x.font = '600 24px Inter, Helvetica, Arial';
     if (x.letterSpacing !== undefined) x.letterSpacing = '8px';
     x.textAlign = 'right'; x.fillText('VINTO', W - 60, 1290); x.textAlign = 'left';
