@@ -212,6 +212,22 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   .plan,.calc{padding:26px}.amount{font-size:52px}.phone{width:280px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Agents: send Vinto to the broker (audit C8) */
+.agent-ask { margin: 22px auto 0 !important; font-size: 15px !important; color: var(--muted-d); }
+.agent-ask a { color: var(--champagne); text-decoration: underline; text-underline-offset: 3px; }
+/* Phone-only "Book a demo" bar */
+.mbar { display: none; }
+@media (max-width: 700px) {
+  .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: rgba(7, 11, 10, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font-size: 14px; font-weight: 600;
+    border-top: 1px solid rgba(214, 189, 134, .25); transition: transform .25s ease; }
+  .mbar .btn { padding: 10px 16px; font-size: 14px; }
+  .mbar.off { transform: translateY(110%); }
+  footer { padding-bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
 </style>
 </head>
 <body>
@@ -420,9 +436,11 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
     <h2>See Vinto run your <em class="s">own</em> office.</h2>
     <p>Fifteen minutes on Zoom or in person in metro Atlanta. Watch a sample contract fill in, dates and all.</p>
     <div class="actions"><a class="btn btn-gold" data-plan="demo" href="#">Book a 15-minute demo <span aria-hidden="true">→</span></a><a class="btn btn-glass" href="portal.html#demo=buyer" target="_blank" rel="noopener">Try the client portal</a></div>
+    <p class="agent-ask">Are you an agent? <a data-plan="broker" href="#">Email Vinto to your broker</a> or <a data-plan="brokertext" href="#">text it</a>.</p>
   </div>
 </section>
 </main>
+<div class="mbar" id="mbar"><span>Vinto for your office</span><a class="btn btn-gold" data-plan="demo" href="#">Book a demo</a></div>
 
 <footer>
   <div class="wrap">
@@ -440,7 +458,17 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   var LINKS = { demo: '', brokerage: '' }, EMAIL = 'support@vintorealty.com';
   var SUBJECT = { demo: 'Vinto demo', brokerage: 'Vinto for my brokerage' };
   var BODY = { demo: 'Hi Hudson,\n\nI’d like a 15-minute Vinto demo.\n\nName:\nBrokerage:\nNumber of agents:\nBest times:\n', brokerage: 'Hi Hudson,\n\nI’d like to see Vinto for our brokerage.\n\nBrokerage name:\nNumber of agents:\nBest phone:\nBest times:\n' };
-  $$('[data-plan]').forEach(function (a) { var p = a.dataset.plan; a.href = LINKS[p] || 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(SUBJECT[p]) + '&body=' + encodeURIComponent(BODY[p]); });
+  // Agents send Vinto to their own broker: the email or text opens on their phone with "To" left for them.
+  var FOR_BROKER = 'I found an app for our office: Vinto. It lists every date in a Georgia contract for the agent to confirm, gives each client a private link, and has a review queue for you. 15-minute demo: https://vintorealty.com/brokers.html';
+  $$('[data-plan]').forEach(function (a) {
+    var p = a.dataset.plan;
+    if (p === 'broker') { a.href = 'mailto:?subject=' + encodeURIComponent('An app for our office: Vinto') + '&body=' + encodeURIComponent(FOR_BROKER); return; }
+    if (p === 'brokertext') { a.href = 'sms:&body=' + encodeURIComponent(FOR_BROKER); return; }
+    a.href = LINKS[p] || 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(SUBJECT[p]) + '&body=' + encodeURIComponent(BODY[p]);
+  });
+  // Phone bar: hide it while the closing call-to-action is on screen.
+  var mbar = $('#mbar'), ctaSec = $('section.cta');
+  if (mbar && ctaSec && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { mbar.classList.toggle('off', e[0].isIntersecting); }).observe(ctaSec);
   $('#y').textContent = new Date().getFullYear();
 
   // Launch day: set LIVE to true only after Apple has approved the app. The date alone no longer switches the page.
