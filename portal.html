@@ -96,6 +96,7 @@ h2 { font-size: 21px; letter-spacing: -0.02em; font-weight: 600; margin: 6px 0 0
 .move li { list-style: none; display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line2); }
 .move { margin: 12px 0 0; padding: 0; }
 .move li:first-child { border-top: 0; }
+.move.binder li { display: block; }
 .move .d { font-size: 13px; font-weight: 600; color: var(--gold); }
 .move li.past { opacity: .5; }
 .next h2 { margin-bottom: 2px; }
@@ -345,7 +346,7 @@ footer a { color: var(--gold); text-decoration: none; }
       if (d.closing) { var c = parseDay(d.closing), now = today(), nx = new Date(now.getFullYear(), c.getMonth(), c.getDate()); if (nx < now) nx.setFullYear(nx.getFullYear() + 1); var dd = Math.round((nx - now) / 864e5); ann = dd === 0 ? 'Happy home anniversary!' : dd + ' days to your home anniversary'; }
       html += '<section class="card"><div class="eyebrow">Your home binder</div><h2>Everything about <em>your home</em></h2>' +
         (d.closing ? '<div class="facts"><div><small>Closed</small><span>' + esc(fmt(d.closing)) + '</span></div><div><small>Anniversary</small><span>' + esc(ann) + '</span></div></div>' : '') +
-        '<p class="sub" id="hvLine" style="margin-top:12px;display:none"></p><p class="sub" style="margin-top:12px">Keep these papers somewhere safe:</p><ul class="move">' +
+        '<p class="sub" id="hvLine" style="margin-top:12px;display:none"></p><p class="sub" style="margin-top:12px">Keep these papers somewhere safe:</p><ul class="move binder">' +
         '<li><span>Settlement statement</span></li><li><span>Recorded deed (the closing attorney mails it after recording)</span></li><li><span>Owner’s title insurance policy</span></li><li><span>Survey, if one was done</span></li><li><span>Home warranty, manuals and receipts</span></li></ul>' +
         '<p class="sub">Your agent can email you copies of the closing papers they have. Your team and the house details stay on this page.</p></section>';
     }
@@ -692,6 +693,7 @@ footer a { color: var(--gold); text-decoration: none; }
     var up = document.getElementById('upFile');
     if (up) up.addEventListener('change', function () {
       var f = up.files && up.files[0], msg = document.getElementById('upMsg');
+      if (!token) { msg.textContent = LANG === 'es' ? 'Solo es una muestra: no se subió nada.' : 'Sample only: nothing was uploaded.'; up.value = ''; return; }
       if (!f) return;
       if (f.size > 10 * 1024 * 1024) { msg.textContent = LANG === 'es' ? 'Ese archivo pasa de 10 MB.' : 'That file is over 10 MB.'; return; }
       msg.textContent = LANG === 'es' ? 'Enviando…' : 'Sending…';
@@ -755,8 +757,10 @@ footer a { color: var(--gold); text-decoration: none; }
         team: kind === 'seller' ? [{ role: 'Closing attorney', name: 'Sample closing attorney', company: 'Sample Law Group', phone: '(404) 555-0188', email: 'closings@example.com' }]
           : [{ role: 'Lender', name: 'Sample lender', company: 'Sample Mortgage Co.', phone: '(404) 555-0144', email: 'lender@example.com' }, { role: 'Closing attorney', name: 'Sample closing attorney', company: 'Sample Law Group', phone: '(404) 555-0188', email: 'closings@example.com' }, { role: 'Home inspector', name: 'Sample home inspector', company: 'Sample Home Inspections', phone: '(404) 555-0102', email: '' }] });
       if (name === 'client_messages_for') return Promise.resolve([
-        { body: kind === 'seller' ? 'Should we leave the lights on for showings this weekend?' : 'Can we schedule a second look at the house before the inspection?', fromClient: true, at: new Date(Date.now() - 7200000).toISOString() },
-        { body: kind === 'seller' ? 'Yes, please! Lights on and blinds open. I’ll handle the rest.' : 'Absolutely. I asked the listing agent for Thursday at 5. I’ll confirm here.', fromClient: false, at: new Date(Date.now() - 5400000).toISOString() }]);
+        { body: kind === 'seller' ? 'Should we leave the lights on for showings this weekend?' : kind === 'closed' ? 'Where can we find our closing papers?' : 'Can we schedule a second look at the house before the inspection?', fromClient: true, at: new Date(Date.now() - 7200000).toISOString() },
+        { body: kind === 'seller' ? 'Yes, please! Lights on and blinds open. I’ll handle the rest.' : kind === 'closed' ? 'I just emailed you the settlement statement. The recorded deed comes from the closing attorney by mail.' : 'Absolutely. I asked the listing agent for Thursday at 5. I’ll confirm here.', fromClient: false, at: new Date(Date.now() - 5400000).toISOString() }]);
+      // Sample: no made-up market numbers, so the home-value line stays hidden.
+      if (name === 'client_home_value') return Promise.resolve(null);
       return Promise.resolve(name === 'client_status' ? null : true);
     };
     var seller = kind === 'seller';
@@ -767,7 +771,8 @@ footer a { color: var(--gold); text-decoration: none; }
         : [{ label: 'Binding agreement', date: key(-9), done: true }, { label: 'Earnest money due', date: key(-6), done: true }, { label: 'Due diligence ends', date: key(2), done: false }, { label: 'Appraisal', date: key(11), done: false }, { label: 'Financing contingency', date: key(14), done: false }, { label: 'Final walkthrough', date: key(24), done: false }, { label: 'Closing', date: key(25), done: false }],
       items: seller ? [{ id: 'a', label: 'Sign the seller’s disclosure', done: true }, { id: 'b', label: 'Share HOA contact info and documents', done: false, due: key(3) }, { id: 'c', label: 'Fill in your home handoff guide below', done: false }]
         : [{ id: 'a', label: 'Send your mortgage pre-approval letter', done: true }, { id: 'b', label: 'Schedule the home inspection', done: true }, { id: 'c', label: 'Pick a homeowners insurance company and send it to your lender', done: false, due: key(10) }],
-      tour: seller ? null : { day: 'Saturday', homes: [{ address: '123 Sample Lane, Alpharetta, GA', time: '10:00 AM' }, { address: '48 Magnolia Ct, Milton, GA', time: '10:45 AM' }, { address: '77 Cedar Row, Roswell, GA', time: '11:30 AM' }] },
+      // Under contract, so no showing tour in the sample (audit C7); the ratings below still show.
+      tour: null,
       ratings: seller ? [] : [{ address: '123 Sample Lane, Alpharetta, GA', rating: 1, note: 'Loved the backyard and the kitchen island' }],
       commute: seller ? null : 'Downtown Atlanta, GA',
       buyerFeedback: seller ? ['Loved the kitchen and the natural light.', 'Great school district. Backyard is a little small for them.', 'Clean and move-in ready. Comparing with one other home.'] : [],
