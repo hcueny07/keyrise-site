@@ -38,6 +38,8 @@ h2 { font-size: 21px; letter-spacing: -.02em; margin: 6px 0 12px; }
 .home .price { font-weight: 700; color: var(--gold); font-size: 18px; margin-top: 6px; }
 .home button { margin-top: 10px; font: 600 14px var(--sans); padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--ivory); color: var(--ink); cursor: pointer; }
 label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 12px 0 6px; }
+label.opt { display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 14px; color: var(--muted); }
+label.opt input { width: auto; margin: 0; }
 input, textarea { width: 100%; font: 16px var(--sans); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
 textarea { min-height: 90px; resize: vertical; }
 .btn { width: 100%; margin-top: 16px; font: 600 16px var(--sans); padding: 15px; border-radius: 999px; border: 0; background: var(--obsidian); color: var(--champagne-2); cursor: pointer; }
@@ -124,6 +126,7 @@ textarea { min-height: 90px; resize: vertical; }
       '<label for="e">Email</label><input id="e" type="email" autocomplete="email" maxlength="254">' +
       '<label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel" maxlength="40">' +
       '<label for="m">Message (optional)</label><textarea id="m" maxlength="1000"></textarea>' +
+      '<label class="opt"><input type="checkbox" id="upd"> <span>Email me updates about homes</span></label>' +
       '<button class="btn" type="submit">Send</button><div class="err" id="err"></div></form></section>' +
       '<p class="fine">Your info goes only to ' + esc(p.name || 'this agent') + '. It’s never sold or shared. · Powered by <a href="https://vintorealty.com/">Vinto</a></p></main>';
 
@@ -158,7 +161,7 @@ textarea { min-height: 90px; resize: vertical; }
       md.content = (p.name || 'Real estate agent') + (p.brokerage ? ' with ' + p.brokerage : '') + '. ' + (p.bio || 'Buying or selling in Georgia? Get in touch.');
     } catch (e) {}
     // Español (idea 19): one tap, the page's own text only.
-    var ESA = { 'For sale': 'En venta', 'Current listings': 'Propiedades disponibles', 'Recent': 'Recientes', 'Just sold': 'Vendidas', 'Kind words': 'Opiniones', 'What clients say': 'Lo que dicen los clientes', 'Thinking of selling?': '¿Piensas vender?', 'What’s my home worth?': '¿Cuánto vale mi casa?', 'Request my estimate': 'Pedir mi estimación', 'Plan ahead': 'Planea', 'What could you afford?': '¿Cuánto podrías pagar?', 'Let’s talk': 'Hablemos', 'Buying, selling or just curious?': '¿Comprar, vender o solo curiosidad?', 'Send': 'Enviar', 'Call': 'Llamar', 'Text': 'Mensaje', 'Email': 'Correo', 'Get in touch': 'Contáctame', 'I’m interested': 'Me interesa', 'Your name': 'Tu nombre', 'Phone': 'Teléfono', 'About': 'Sobre', 'Message (optional)': 'Mensaje (opcional)' };
+    var ESA = { 'Email me updates about homes': 'Envíenme novedades sobre casas', 'For sale': 'En venta', 'Current listings': 'Propiedades disponibles', 'Recent': 'Recientes', 'Just sold': 'Vendidas', 'Kind words': 'Opiniones', 'What clients say': 'Lo que dicen los clientes', 'Thinking of selling?': '¿Piensas vender?', 'What’s my home worth?': '¿Cuánto vale mi casa?', 'Request my estimate': 'Pedir mi estimación', 'Plan ahead': 'Planea', 'What could you afford?': '¿Cuánto podrías pagar?', 'Let’s talk': 'Hablemos', 'Buying, selling or just curious?': '¿Comprar, vender o solo curiosidad?', 'Send': 'Enviar', 'Call': 'Llamar', 'Text': 'Mensaje', 'Email': 'Correo', 'Get in touch': 'Contáctame', 'I’m interested': 'Me interesa', 'Your name': 'Tu nombre', 'Phone': 'Teléfono', 'About': 'Sobre', 'Message (optional)': 'Mensaje (opcional)' };
     var lb = document.createElement('button'); lb.type = 'button'; lb.className = 'lang'; lb.textContent = 'Español';
     lb.addEventListener('click', function () {
       var w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT), n;
@@ -177,7 +180,7 @@ textarea { min-height: 90px; resize: vertical; }
       if (!n) { err.textContent = 'Please add your name.'; return; }
       if (!em && !ph) { err.textContent = 'Please add an email or phone number.'; return; }
       var btn = this.querySelector('.btn'); btn.disabled = true; err.textContent = '';
-      rpc('agent_page_lead', { u: slug, p_name: n, p_email: em, p_phone: ph, p_message: document.getElementById('m').value.trim(), p_about: document.getElementById('about').value.trim() })
+      rpc('agent_page_lead', { u: slug, p_name: n, p_email: em, p_phone: ph, p_message: document.getElementById('m').value.trim(), p_about: document.getElementById('about').value.trim(), p_updates: document.getElementById('upd').checked })
         .then(function (ok) {
           if (!ok) throw new Error('This page isn’t taking messages right now.');
           document.getElementById('contact').innerHTML = '<div class="ok"><h3>Thanks, ' + esc(n.split(' ')[0]) + '!</h3><p class="meta">' + esc((p.name || 'The agent').split(' ')[0]) + ' will be in touch soon.</p></div>';
