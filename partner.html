@@ -65,7 +65,7 @@ tr.next td.when { color: var(--gold); }
     var dates = d.dates || [], next = null;
     for (var i = 0; i < dates.length; i++) if (!dates[i].done) { next = dates[i]; break; }
     var rows = dates.map(function (x) {
-      return '<tr class="' + (x.done ? 'done' : x === next ? 'next' : '') + '"><td>' + esc(x.label) + '</td><td class="when">' + fmt(x.date) + (x.done ? ' · done' : ' · ' + rel(x.date)) + '</td></tr>';
+      return '<tr class="' + (x.done ? 'done' : x === next ? 'next' : '') + '"><td>' + esc(x.label) + '</td><td class="when">' + fmt(x.date) + (x.done ? ' · done' : ' · ' + rel(x.date) + (x.checked === false ? ' · being confirmed' : '')) + '</td></tr>';
     }).join('');
     var a = d.agent || {}, tel = String(a.phone || '').replace(/[^\d+]/g, '');
     app.innerHTML = '<header><div class="wrap"><div class="brand"><img src="img/mark.png" alt="">VINTO</div><div class="eyebrow">Transaction dates' + (d.for ? ' · for the ' + esc(String(d.for).toLowerCase()) : '') + '</div>' +
