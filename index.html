@@ -555,6 +555,30 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   } else { $$('.reveal').forEach(function (el) { el.classList.add('in'); }); portalRun(); }
 })();
 </script>
+<script>
+/* Email-confirmation landing (Dec 3): Vinto's sign-up email link confirms the account, then lands here with ?code=...
+   (or ?error=... if the link expired). Say what happened, point the agent back to the app, and drop the code from the
+   address bar. */
+(function () {
+  var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  var code = q.get('code'), err = q.get('error_description') || h.get('error_description') || q.get('error') || h.get('error');
+  if (!code && !err) return;
+  var ok = !!code && !err;
+  var bar = document.createElement('div');
+  bar.setAttribute('role', 'status');
+  bar.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:2000;margin:0 auto;max-width:560px;padding:16px 18px;border-radius:16px;font:16px/1.45 Inter,-apple-system,Helvetica,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);' + (ok ? 'background:#0E1513;color:#F4F3EF;border:1px solid rgba(214,189,134,.35)' : 'background:#FFF4F2;color:#5A1A12;border:1px solid #F2C4BC');
+  var t = document.createElement('b'); t.style.display = 'block'; t.style.marginBottom = '4px';
+  t.textContent = ok ? 'Your Vinto account is confirmed.' : 'That link didn’t work.';
+  var p = document.createElement('span');
+  p.textContent = ok ? 'Go back to the Vinto app and sign in with the same email and password.' : 'It may have expired or been used already. Open the Vinto app and try signing in. If it still says to confirm your email, write to support@vintorealty.com.';
+  var x = document.createElement('button'); x.type = 'button'; x.textContent = 'OK';
+  x.style.cssText = 'display:block;margin-top:10px;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;' + (ok ? 'background:#D6BD86;color:#0E1513' : 'background:#5A1A12;color:#fff');
+  x.onclick = function () { bar.remove(); };
+  bar.appendChild(t); bar.appendChild(p); bar.appendChild(x);
+  document.body.appendChild(bar);
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+})();
+</script>
 <script src="demo.js" defer></script>
 </body>
 </html>
