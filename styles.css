@@ -7,6 +7,11 @@
   --edge-soft: rgba(255,255,255,.07);
   --champagne: #D6BD86;
   --champagne-2: #F0DEB4;
+  /* Bright redesign (Dec 4): the one interactive / motion accent, shared with the app redesign. AA on every dark
+     background used here (#3DA9FF on #111615 = 7.2:1, dark text on it = 7.8:1). */
+  --blue: #3DA9FF;
+  --blue-soft: rgba(61,169,255,.14);
+  --blue-glow: rgba(61,169,255,.35);
   --gold: #9C7B3C;
   --ivory: #F4F3EF;
   --paper: #FFFFFF;
