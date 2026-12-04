@@ -17,351 +17,296 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vinto","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"The daily app for real estate agents and brokers: transactions, deadlines, client portal and broker file review, for real estate brokerages and teams.","url":"https://vintorealty.com/","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD","description":"Per agent per month for brokerages and teams"},"publisher":{"@type":"Organization","name":"Cueny Ventures LLC","url":"https://vintorealty.com/","email":"support@vintorealty.com"}}
 </script>
 <style>
-/* Bright redesign (Dec 4, 2026): keeps Vinto's gold and black, lifted to lighter charcoals with more contrast and space.
-   Gold = brand and primary buttons. Bright blue (#3DA9FF, AA on every background here) = motion and interaction:
-   the app-tour buttons, scroll progress, reveals, glows, links and hover states. Half the words of the old page. */
-:root{--bg:#111615;--bg-2:#171D1C;--card:#1D2423;--line:rgba(255,255,255,.09);--ink:#F4F3EF;--muted:#C7CCCD;--obsidian:#070B0A;--champagne:#D6BD86;--champagne-2:#F0DEB4;--gold:#D6BD86;--blue:#3DA9FF;--blue-soft:rgba(61,169,255,.14);--blue-glow:rgba(61,169,255,.35);--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--shadow:0 30px 70px -35px rgba(0,0,0,.75)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+/* Round 2 (Dec 4, 2026): Vovy-style layout in Vinto's palette. Charcoal + gold for brand and primary buttons, bright
+   blue #3DA9FF for motion and interactive color. Huge tight headings, one-line subtitles, chunky pressable buttons,
+   an auto-playing product demo, very few words. Every blue or grey text colour here is AA on its background. */
+:root{--bg:#111615;--bg-2:#171D1C;--card:#1D2423;--card-2:#232B2A;--line:rgba(255,255,255,.09);--ink:#F4F3EF;--muted:#C7CCCD;--dim:#A9AFB0;--obsidian:#070B0A;--champagne:#D6BD86;--champagne-2:#F0DEB4;--gold-edge:#A48549;--blue:#3DA9FF;--blue-2:#8FD0FF;--blue-edge:#1E7FD6;--blue-soft:rgba(61,169,255,.14);--blue-glow:rgba(61,169,255,.35);--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--shadow:0 40px 90px -40px rgba(0,0,0,.85)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block;max-width:100%}p{margin:0}button{font-family:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.05}
-h1{font-size:clamp(44px,6.6vw,80px)}h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
-em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;background:linear-gradient(100deg,var(--champagne-2),var(--champagne) 45%,#B8964F);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{display:inline-block;font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-section{padding:120px 0;position:relative}
-.head{max-width:640px}.head h2{margin-top:16px}.head p{margin-top:18px;color:var(--muted);font-size:20px;line-height:1.6;max-width:60ch}
-p,li{max-width:65ch}
-h2{line-height:1.1}h3{font-size:21px}
-.center{text-align:center;margin-inline:auto;max-width:780px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
-a.link{color:var(--blue);font-weight:600;text-decoration:none}a.link:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0}
+.big{font-weight:800;letter-spacing:-.055em;line-height:.95}
+h2.big{font-size:clamp(40px,6vw,76px)}
+.sub{margin:18px auto 0;max-width:46ch;color:var(--muted);font-size:20px;line-height:1.5}
+.grad{background:linear-gradient(95deg,var(--blue-2),var(--blue) 55%,#1E8BEA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{background:linear-gradient(95deg,var(--champagne-2),var(--champagne) 60%,#B8964F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{text-align:center}
+section{padding:130px 0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+
+/* Chunky "3D" buttons: solid fill, darker bottom edge, press down on click. */
+.b3{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px 13px;border-radius:16px;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:0;border-bottom:4px solid;transition:transform .08s,border-bottom-width .08s,filter .2s,box-shadow .2s;white-space:nowrap;user-select:none}
+.b3:hover{filter:brightness(1.06)}
+.b3:active{transform:translateY(3px);border-bottom-width:1px;margin-bottom:3px}
+.b3-gold{background:linear-gradient(180deg,var(--champagne-2),var(--champagne));color:var(--obsidian)!important;border-color:var(--gold-edge);box-shadow:0 14px 30px -14px rgba(214,189,134,.7)}
+.b3-line{background:var(--bg-2);color:#fff;border:1.5px solid rgba(255,255,255,.2);border-bottom:4px solid rgba(255,255,255,.2)}
+.b3-line:hover{border-color:var(--blue);box-shadow:0 0 0 4px rgba(61,169,255,.12)}
+.b3-sm{padding:10px 18px 8px;font-size:15px;border-radius:13px}
 
 /* Scroll progress */
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--blue),#8FD0FF);box-shadow:0 0 12px var(--blue-glow);z-index:60}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--blue),var(--blue-2));box-shadow:0 0 12px var(--blue-glow);z-index:70}
 
-/* Header */
-.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,box-shadow .25s}
-.top.stuck{background:rgba(17,22,21,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}.brand img{width:30px;height:30px}.brand span{font-weight:600;font-size:15px;letter-spacing:.32em}
-.nav{display:flex;gap:2px;align-items:center}
-.nav a{color:#D3D7D8;text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
-.nav a:hover{background:var(--blue-soft);color:#fff}
-.menu{display:none;background:var(--card);border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+/* Floating header: a tab hanging from the top edge with a blue underline glow. */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;pointer-events:none}
+.bar{pointer-events:auto;width:min(920px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 22px;background:rgba(23,29,28,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;box-shadow:0 18px 40px -24px rgba(0,0,0,.8);position:relative}
+.bar::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.8}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}.brand img{width:28px;height:28px}.brand span{font-weight:700;font-size:14px;letter-spacing:.32em}
+.links{display:flex;gap:4px}.links a{color:#D3D7D8;text-decoration:none;font-size:15.5px;font-weight:500;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{background:var(--blue-soft);color:#fff}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn-gold{background:linear-gradient(180deg,var(--champagne-2),var(--champagne));color:var(--obsidian)!important;box-shadow:0 12px 32px -12px rgba(214,189,134,.7),inset 0 1px 0 rgba(255,255,255,.55)}
-.btn-gold:hover{box-shadow:0 16px 40px -12px rgba(214,189,134,.9),inset 0 1px 0 rgba(255,255,255,.55)}
-.btn-ink,.btn-line{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
-.btn-ink:hover,.btn-line:hover{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 4px rgba(61,169,255,.12)}
-.nav .btn{margin-left:8px;padding:10px 18px;font-size:14.5px}
+/* Hero: headline, one line, two buttons. Nothing else. */
+.hero{padding:170px 0 70px;text-align:center;background:radial-gradient(700px 420px at 50% 0%,rgba(214,189,134,.16),transparent 70%)}
+.hero h1{font-size:clamp(46px,10.5vw,138px)}
+.hero .sub{font-size:21px;max-width:60ch}
+.hero .acts{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
-/* Hero */
-.hero{overflow:hidden;padding:150px 0 100px;background:radial-gradient(800px 520px at 88% 8%,rgba(214,189,134,.22),transparent 65%),radial-gradient(760px 560px at 5% 95%,rgba(61,169,255,.16),transparent 70%),linear-gradient(180deg,#141A19,var(--bg))}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.lede{margin-top:26px;max-width:34ch;font-size:21px;line-height:1.6;color:var(--muted)}
-.actions{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
-.proof{margin-top:30px;display:flex;gap:8px;flex-wrap:wrap}
-.proof span{font-size:15px;font-weight:500;color:#E4E6E7;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
-.proof span::before{content:"✓";color:var(--blue);font-weight:700;margin-right:8px}
+/* Product demo */
+.demo{padding:10px 0 40px}
+.stage{position:relative;margin:0 auto;max-width:1100px;height:660px;border-radius:30px;overflow:hidden;background:radial-gradient(600px 400px at 20% 15%,rgba(214,189,134,.26),transparent 65%),radial-gradient(700px 500px at 85% 90%,rgba(61,169,255,.28),transparent 65%),linear-gradient(160deg,#1E2625,#0D1211);border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow)}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
+.prompt{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;min-width:min(560px,90%);padding:14px 20px;background:#F4F3EF;color:#14191A;border-radius:0 0 18px 18px;font-weight:600;font-size:17px;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.prompt img{width:22px;height:22px}
+.prompt .caret{display:inline-block;width:2px;height:1.1em;background:var(--blue-edge);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.dev{position:absolute;left:50%;top:86px;transform:translateX(-50%);width:300px;border-radius:46px;padding:10px;background:linear-gradient(160deg,#3A4240,#0b0f0e);box-shadow:0 50px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.12),0 0 80px -20px var(--blue-glow)}
+.scr{border-radius:37px;overflow:hidden;background:#000;aspect-ratio:1320/2868;position:relative}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.02);transition:opacity .6s,transform .6s}
+.scr img.on{opacity:1;transform:none}
+.cap{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;padding:12px 22px;border-radius:14px;background:rgba(7,11,10,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);font-weight:600;font-size:18px;white-space:nowrap;transition:opacity .4s}
+.side{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:240px;display:grid;gap:12px}
+.side.l{left:44px}.side.r{right:44px}
+.chip{background:rgba(23,29,28,.85);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;color:var(--muted);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.chip b{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}
+.chip.on{opacity:1;transform:none}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px;box-shadow:0 0 10px var(--blue)}
+.tabs{margin:26px auto 0;display:flex;justify-content:center}
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line)}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:16px;padding:10px 20px;border-radius:12px;cursor:pointer;position:relative;overflow:hidden;transition:color .2s,background .2s}
+.seg button:hover{color:#fff}
+.seg button[aria-selected=true]{background:var(--blue-soft);color:var(--blue);box-shadow:inset 0 0 0 1px rgba(61,169,255,.45)}
+.seg button[aria-selected=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--blue);transform-origin:0 50%;transform:scaleX(var(--t,0))}
 
-.device{justify-self:center;display:grid;gap:24px;justify-items:center;position:relative}
-.device::before{content:"";position:absolute;width:420px;height:420px;top:12%;border-radius:50%;background:radial-gradient(circle,rgba(61,169,255,.28),transparent 65%);filter:blur(30px);animation:breathe 6s ease-in-out infinite alternate;pointer-events:none}
-@keyframes breathe{to{transform:scale(1.12);opacity:.7}}
-.phone{position:relative;width:300px;border-radius:46px;padding:10px;background:linear-gradient(160deg,#323937,#0b0f0e);box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1);transform:translateY(var(--py,0))}
-.screen{border-radius:37px;overflow:hidden;background:#000;aspect-ratio:390/844;position:relative}
-.view img{width:100%;height:100%;object-fit:cover;object-position:top}
-.view{position:absolute;inset:0;opacity:0;transform:scale(.98);transition:opacity .45s,transform .45s;pointer-events:none}
-.view.on{opacity:1;transform:none}
+/* Six cards */
+.grid6{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.c6{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 26px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .3s,transform .3s,box-shadow .3s}
+.c6:hover{border-color:rgba(61,169,255,.5);transform:translateY(-4px);box-shadow:0 24px 50px -30px var(--blue-glow)}
+.c6 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);margin-bottom:auto}
+.c6 h3{margin-top:26px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.c6 p{margin-top:4px;color:var(--muted);font-size:16px}
 
-/* The "explore the app" buttons: clearly buttons, numbered, bright blue, with a nudge until the first tap. */
-.tour{position:relative;display:grid;gap:10px;justify-items:center}
-.tour-label{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:8px}
-.tour-label::after{content:"↓";font-size:14px;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateY(3px)}}
-.seg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.seg button{display:inline-flex;align-items:center;gap:9px;border:1.5px solid rgba(61,169,255,.55);background:rgba(61,169,255,.08);color:#fff;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
-.seg button i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(61,169,255,.2);color:var(--blue)}
-.seg button:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 0 22px -4px var(--blue-glow)}
-.seg button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:var(--obsidian);box-shadow:0 10px 30px -8px var(--blue-glow)}
-.seg button[aria-selected=true] i{background:rgba(7,11,10,.18);color:var(--obsidian)}
-.seg.fresh button[aria-selected=false]{animation:ring 2.4s ease-out infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(61,169,255,.6)}70%{box-shadow:0 0 0 10px rgba(61,169,255,0)}100%{box-shadow:0 0 0 0 rgba(61,169,255,0)}}
-
-/* Alternating bands: lifted charcoal */
-.white{background:var(--bg-2)}
-.steps3{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.step,.tile{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;transition:border-color .3s,transform .3s,box-shadow .3s}
-.step:hover,.tile:hover{border-color:rgba(61,169,255,.5);transform:translateY(-4px);box-shadow:0 20px 50px -30px var(--blue-glow)}
-.step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--blue-soft);color:var(--blue)}
-.step h3,.tile h3{margin-top:20px}.step p,.tile p{margin-top:10px;color:var(--muted);font-size:17px;line-height:1.65}
-
-/* Real app */
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
-.shot{margin:0}.shot>div{border-radius:32px;padding:7px;background:linear-gradient(160deg,#323937,#0b0f0e);box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s}
-.shot>div:hover{transform:translateY(-6px);box-shadow:var(--shadow),0 0 0 1px rgba(61,169,255,.5),0 0 40px -10px var(--blue-glow)}
-.shot>div img{border-radius:25px;aspect-ratio:390/844;object-fit:cover;object-position:top;width:100%;height:auto}
-.shot figcaption{margin-top:14px;font-size:16px;color:var(--muted)}.shot figcaption b{display:block;color:#fff;font-weight:600;font-size:16.5px}
-
-/* Portal */
-.portal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.points{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:12px}
-.points li{display:grid;grid-template-columns:30px 1fr;align-items:start;font-size:18px}
-.points li::before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:3px}
-.browser{background:#fff;color:#14191A;border-radius:22px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.12),0 0 60px -20px var(--blue-glow)}
-.bbar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#F3F0E9;font-size:12px;color:#6f7476}
-.bbar i{width:9px;height:9px;border-radius:50%;background:#d9d3c5}.bbar span{margin-left:10px}
-.pv-hero{background:var(--obsidian);color:#fff;padding:24px}
-.pv-hero small{font-size:10.5px;letter-spacing:.16em;color:var(--champagne);font-weight:600}
-.pv-hero h4{margin:8px 0 0;font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
-.pv-hero h4 em{font-family:var(--serif);font-weight:400;color:var(--champagne)}
-.count{margin-top:14px;display:flex;align-items:baseline;gap:8px}.count b{font-size:42px;letter-spacing:-.04em;line-height:1}.count span{font-size:13px;color:rgba(255,255,255,.65)}
-.pv-body{padding:16px;display:grid;gap:10px;background:#F7F5F0}
-.mk{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7D5F24;margin-bottom:2px}
-.tl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:14px}
-.tl li{display:grid;grid-template-columns:22px 1fr;align-items:center;color:#8a8f91}
-.tl li::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #E2DDD0}
-.tl li.done{color:#14191A}.tl li.done::before{background:#9C7B3C;border-color:#9C7B3C}
-.tl li.next{color:#14191A;font-weight:600}.tl li.next::before{border-color:#1E7FD6;box-shadow:0 0 0 4px rgba(61,169,255,.25)}
-.warn{background:#FDF0EE;color:#7A1A12;border-radius:12px;padding:10px 12px;font-size:12.5px}
-
-/* Brokers */
-.tiles{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tile .ic{font-size:22px}
-.more{margin-top:28px}
+/* Alternating feature rows */
+.rows{display:grid;gap:120px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.row.flip .pic{order:2}
+.pic{position:relative;height:560px;border-radius:28px;overflow:hidden;background:radial-gradient(500px 360px at 50% 30%,rgba(61,169,255,.2),transparent 70%),linear-gradient(160deg,#1E2625,#0D1211);border:1px solid var(--line)}
+.pic .ph{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:270px;border-radius:42px;padding:9px;background:linear-gradient(160deg,#3A4240,#0b0f0e);box-shadow:0 40px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.12)}
+.pic .ph img{border-radius:34px;width:100%;height:auto;aspect-ratio:1320/2868;object-fit:cover;object-position:top}
+.txt h3{font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.txt .one{margin-top:12px;color:var(--muted);font-size:19px}
+.txt q{display:block;margin-top:34px;font-size:clamp(28px,3vw,38px);font-weight:700;letter-spacing:-.035em;line-height:1.1;quotes:"“" "”"}
+.txt q::before,.txt q::after{color:var(--blue)}
+.txt .also{margin-top:16px;color:var(--dim);font-size:16px}.txt .also b{color:var(--muted);font-weight:600}
+.txt .also a{color:var(--blue);font-weight:600;text-decoration:none}.txt .also a:hover{text-decoration:underline}
 
 /* Pricing */
-.plan{margin:52px auto 0;max-width:560px;background:linear-gradient(180deg,#202826,var(--card));border:1px solid rgba(214,189,134,.28);border-radius:28px;padding:40px;box-shadow:var(--shadow);text-align:center}
-.amount{font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:1}.per{color:var(--muted);font-size:16px}
-.plan ul{list-style:none;padding:0;margin:26px auto 30px;display:grid;gap:10px;text-align:left;max-width:360px}
-.plan li{font-size:17px;display:grid;grid-template-columns:26px 1fr}.plan li::before{content:"✓";color:var(--champagne);font-weight:700}
+.toggle{margin:30px auto 0;display:inline-flex;gap:4px;padding:5px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line)}
+.toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:15px;padding:9px 18px;border-radius:10px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--card-2);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.toggle small{margin-left:6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--blue)}
+.plans{margin:44px auto 0;max-width:820px;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.pl{position:relative;border-radius:26px;padding:34px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.pl .k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pl .amt{margin-top:14px;font-size:58px;font-weight:800;letter-spacing:-.05em;line-height:1}.pl .amt small{font-size:17px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
+.pl .one{margin-top:10px;color:var(--muted);font-size:16px}
+.pl ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:9px;font-size:16px}
+.pl li{display:grid;grid-template-columns:26px 1fr}.pl li::before{content:"✓";font-weight:800;color:var(--blue)}
+.pl .b3{width:100%;margin-top:auto}
+.pl.main{background:linear-gradient(170deg,var(--champagne-2),var(--champagne) 60%,#C4A465);color:var(--obsidian);border-color:transparent;box-shadow:0 40px 80px -40px rgba(214,189,134,.6)}
+.pl.main .k,.pl.main .one,.pl.main .amt small{color:#3A2F17}
+.pl.main li::before{color:var(--obsidian)}
+.pl.main .badge{position:absolute;top:18px;right:18px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(7,11,10,.88);color:var(--champagne)}
+.pl.main .b3{background:var(--obsidian);color:#fff!important;border-color:#000}
 
-/* FAQ */
-.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
-details{border-bottom:1px solid var(--line);padding:22px 0}details:first-child{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;font-size:18.5px;font-weight:600;letter-spacing:-.015em;display:flex;justify-content:space-between;gap:20px;transition:color .2s}
-summary:hover{color:var(--blue)}
+/* FAQ with category tabs */
+.ftabs{margin:30px auto 0;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line)}
+.ftabs button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:15px;padding:9px 18px;border-radius:10px;cursor:pointer}
+.ftabs button[aria-selected=true]{background:var(--blue-soft);color:var(--blue)}
+.qs{margin:34px auto 0;max-width:760px;display:grid;gap:10px;text-align:left}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;transition:border-color .2s}
+details:hover,details[open]{border-color:rgba(61,169,255,.4)}
+summary{cursor:pointer;list-style:none;font-size:17.5px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--blue);font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{margin-top:12px;color:var(--muted);font-size:17px;line-height:1.65}
+details p{margin-top:10px;color:var(--muted);font-size:16.5px;max-width:65ch}
 
-/* Closing call to action */
-.cta{padding:0 0 120px}
-.cta-box{border-radius:32px;padding:72px 32px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(214,189,134,.22),transparent 70%),radial-gradient(500px 300px at 50% 110%,rgba(61,169,255,.18),transparent 70%),var(--bg-2);border:1px solid rgba(214,189,134,.22)}
-.cta h2{max-width:720px;margin:14px auto 0}.cta p{margin:16px auto 0;max-width:500px;color:var(--muted);font-size:18px}
-.cta .actions{justify-content:center}
-.agent-ask{margin-top:22px!important;font-size:15px!important}
-.agent-ask a{color:var(--blue);font-weight:600}
-footer{background:var(--obsidian);border-top:1px solid var(--line);color:#B4BABB;padding:34px 0 44px;font-size:14px}
+/* Closing */
+.end{padding:40px 0 130px}
+.end-box{border-radius:32px;padding:80px 28px;text-align:center;background:radial-gradient(600px 320px at 50% 0%,rgba(214,189,134,.2),transparent 70%),radial-gradient(520px 300px at 50% 115%,rgba(61,169,255,.22),transparent 70%),var(--bg-2);border:1px solid rgba(255,255,255,.1)}
+.end .acts{margin-top:34px;display:flex;justify-content:center}
+.agent-ask{margin-top:22px;font-size:15.5px;color:var(--muted)}.agent-ask a{color:var(--blue);font-weight:600}
+footer{background:var(--obsidian);border-top:1px solid var(--line);color:#B4BABB;padding:34px 0 44px;font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:#D3D7D8;text-decoration:none}footer a:hover{color:var(--blue)}
 
-/* Scroll reveal: rise, unblur, and a brief blue edge-glow as each block arrives. */
-.reveal{opacity:0;transform:translateY(32px);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;transition-delay:var(--d,0s)}
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none;filter:none}
-.step.reveal.in,.tile.reveal.in,.plan.reveal.in{animation:edge 1.6s ease-out both;animation-delay:calc(var(--d,0s) + .3s)}
-@keyframes edge{0%{box-shadow:0 0 0 0 rgba(61,169,255,0)}35%{box-shadow:0 0 0 1px rgba(61,169,255,.6),0 0 40px -8px var(--blue-glow)}100%{box-shadow:0 0 0 0 rgba(61,169,255,0)}}
 .no-io .reveal{opacity:1;transform:none;filter:none}
 
-/* Phone-only "Book a demo" bar */
 .mbar{display:none}
 @media (max-width:980px){
-  .hero .wrap,.portal .wrap,.faq .wrap{grid-template-columns:1fr;gap:48px}
-  .shots{grid-template-columns:1fr 1fr}.tiles,.steps3{grid-template-columns:1fr}
-  .menu{display:inline-flex}.nav{position:absolute;top:72px;left:16px;right:16px;flex-direction:column;align-items:stretch;background:rgba(23,29,28,.98);border:1px solid var(--line);border-radius:20px;padding:10px;display:none;box-shadow:var(--shadow)}
-  .nav.open{display:flex}.nav a{padding:12px 14px}.nav .btn{margin:6px 0 0}
+  .side{display:none}.row,.row.flip{grid-template-columns:1fr;gap:36px}.row.flip .pic{order:0}.grid6{grid-template-columns:1fr 1fr}
+  .links{display:none}
 }
 @media (max-width:700px){
-  body{font-size:17px}.wrap{padding:0 22px}section{padding:84px 0}.hero{padding:118px 0 72px}
-  .seg button{padding:10px 13px;font-size:14px}.lede{font-size:19px}.phone{width:264px}.device::before{width:300px;height:300px}.plan{padding:30px 22px}.amount{font-size:54px}
-  .cta{padding-bottom:84px}.cta-box{padding:52px 22px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(17,22,21,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:600;border-top:1px solid rgba(214,189,134,.25);transition:transform .25s ease}
-  .mbar .btn{padding:10px 16px;font-size:14px}
+  body{font-size:17px}.wrap{padding:0 20px}section{padding:90px 0}.hero{padding:130px 0 50px}
+  .hero .sub,.sub{font-size:18px}.stage{height:560px;border-radius:24px}.dev{width:240px;top:78px}.prompt{font-size:14.5px;padding:12px 14px;gap:8px}
+  .cap{font-size:15px;bottom:18px;white-space:normal;text-align:center;width:88%}
+  .seg button{padding:9px 13px;font-size:15px}.grid6,.plans{grid-template-columns:1fr}.c6{min-height:0}
+  .pic{height:480px}.pic .ph{width:230px}.rows{gap:80px}
+  .bar{padding-left:16px}
+  .end{padding-bottom:90px}.end-box{padding:56px 20px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(17,22,21,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:15px;font-weight:600;border-top:1px solid rgba(214,189,134,.25);transition:transform .25s ease}
   .mbar.off{transform:translateY(110%)}
-  footer{padding-bottom:84px}
+  footer{padding-bottom:90px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}.progress{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}.progress{display:none}.b3:active{transform:none}}
 </style>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="top" id="top">
-  <div class="wrap">
+<header class="top">
+  <div class="bar">
     <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav">
+    <nav class="links" aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#portal">Client portal</a>
-      <a href="brokers.html">For brokers</a>
       <a href="#pricing">Pricing</a>
-      <a href="support.html">Help</a>
-      <a class="btn btn-gold" data-plan="demo" href="#">Book a demo</a>
+      <a href="#faq">FAQ</a>
+      <a href="brokers.html">For brokers</a>
     </nav>
+    <a class="b3 b3-gold b3-sm" data-plan="demo" href="#">Book a demo</a>
   </div>
 </header>
 
 <main>
 <section class="hero">
   <div class="wrap">
-    <div class="reveal in">
-      <span class="eyebrow">For real estate brokerages and teams</span>
-      <h1 style="margin-top:18px">Every deal.<br>Every client.<br><em class="s">Every detail.</em></h1>
-      <p class="lede">The daily app for agents and their brokers. It reads the contract, tracks every date and keeps clients in the loop.</p>
-      <div class="actions">
-        <a class="btn btn-gold" data-plan="demo" href="#">Book a 15-minute demo <span aria-hidden="true">→</span></a>
-        <a class="btn btn-line" href="portal.html#demo=buyer" target="_blank" rel="noopener">Try the client portal</a>
-      </div>
-      <div class="proof"><span>Reads the Georgia contract</span><span>Private and invite-only</span></div>
-    </div>
-    <div class="device">
-      <div class="phone" id="phone">
-        <div class="screen">
-          <div class="view on" data-view="today"><img src="img/app-today.jpg" alt="Vinto’s Today screen: what needs you, in order" width="780" height="1688"></div>
-          <div class="view" data-view="deal"><img src="img/app-deal.jpg" alt="A transaction in Vinto: the closing ring, quick actions and next dates" width="780" height="1688" loading="lazy"></div>
-          <div class="view" data-view="review"><img src="img/app-people.jpg" alt="The People section of a transaction: client, portal, lender and attorney" width="780" height="1688" loading="lazy"></div>
-        </div>
-      </div>
-      <div class="tour">
-        <span class="tour-label" id="tourLabel">Tap to explore the app</span>
-        <div class="seg fresh" role="tablist" aria-labelledby="tourLabel" id="seg">
-          <button role="tab" aria-selected="true" data-go="today"><i>1</i>Today</button>
-          <button role="tab" aria-selected="false" data-go="deal"><i>2</i>A deal</button>
-          <button role="tab" aria-selected="false" data-go="review"><i>3</i>People</button>
-        </div>
-      </div>
+    <h1 class="big">Every deal.<br><span class="grad">Vinto</span> tracks it.</h1>
+    <p class="sub">The daily app for real estate agents and their brokers.</p>
+    <div class="acts">
+      <a class="b3 b3-gold" data-plan="demo" href="#">Book a 15-minute demo</a>
+      <a class="b3 b3-line" href="#how">See how it works</a>
     </div>
   </div>
 </section>
 
-<section class="white" id="how">
+<section class="demo" id="how" aria-label="Vinto, playing on its own">
   <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>Add the contract. <em class="s">Vinto does the rest.</em></h2>
+    <div class="stage" id="stage">
+      <div class="prompt" aria-live="polite"><img src="img/mark.png" alt=""><span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
+      <div class="side l"><div class="chip"></div><div class="chip"></div></div>
+      <div class="dev"><div class="scr" id="scr">
+        <img src="img/app-today.jpg" alt="Today: what needs you, in order" class="on" data-s="today">
+        <img src="img/app-contract.jpg" alt="Contract check for 123 Sample Lane" data-s="contract" loading="lazy">
+        <img src="img/app-dates.jpg" alt="Every date for 123 Sample Lane" data-s="dates" loading="lazy">
+        <img src="img/app-broker.jpg" alt="Broker review: 48 Magnolia Ct ready, 123 Sample Lane missing one item" data-s="broker" loading="lazy">
+        <img src="img/app-portal.jpg" alt="Maya’s client portal" data-s="portal" loading="lazy">
+      </div></div>
+      <div class="side r"><div class="chip"></div><div class="chip"></div></div>
+      <div class="cap" id="cap">Today: what needs you, in order.</div>
     </div>
-    <div class="steps3">
-      <div class="step reveal"><span class="n">1</span><h3>Add the signed contract</h3><p>Upload it, scan it or email it in. Vinto reads the price, the parties and every date.</p></div>
-      <div class="step reveal" style="--d:.08s"><span class="n">2</span><h3>Confirm each date</h3><p>Every deadline is counted from the Binding Agreement Date. You check it, and Vinto reminds you before it’s due.</p></div>
-      <div class="step reveal" style="--d:.16s"><span class="n">3</span><h3>Clients stay in the loop</h3><p>Each buyer and seller gets a private link that updates itself. No more “where are we?” texts.</p></div>
+    <div class="tabs"><div class="seg" role="tablist" aria-label="Who it’s for" id="seg">
+      <button role="tab" aria-selected="true" data-who="agents">Agents</button>
+      <button role="tab" aria-selected="false" data-who="brokers">Brokers</button>
+      <button role="tab" aria-selected="false" data-who="clients">Clients</button>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center">
+    <h2 class="big reveal">One app. <span class="gold">Every deal.</span></h2>
+    <p class="sub reveal" style="--d:.06s">Everything an agent tracks, in one place.</p>
+    <div class="grid6">
+      <div class="c6 reveal"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>Reads the contract</h3><p>Every date, counted for you.</p></div>
+      <div class="c6 reveal" style="--d:.06s"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Today</h3><p>What needs you, in order.</p></div>
+      <div class="c6 reveal" style="--d:.12s"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>Ask Vinto</h3><p>Answers from your own documents.</p></div>
+      <div class="c6 reveal"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><h3>Client portal</h3><p>One private link. No password.</p></div>
+      <div class="c6 reveal" style="--d:.06s"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></span><h3>Broker review</h3><p>Files arrive already checked.</p></div>
+      <div class="c6 reveal" style="--d:.12s"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Private</h3><p>Face ID. Never used to train AI.</p></div>
     </div>
   </div>
 </section>
 
-<section id="real">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">The real app</span>
-      <h2>Four places. <em class="s">That’s the whole app.</em></h2>
-      <p>The app’s own screens, with sample data.</p>
+<section style="padding-top:40px">
+  <div class="wrap rows">
+    <div class="row">
+      <div class="pic reveal"><div class="ph"><img src="img/app-contract.jpg" alt="Contract check: price, Binding Agreement Date and a missing initial flagged" width="780" height="1695" loading="lazy"></div></div>
+      <div class="txt reveal" style="--d:.08s"><h3>Contract check</h3><p class="one">Add it once. Vinto reads it.</p><q>Buyer initials, page 4.</q><p class="also">Also caught: <b>blanks</b> · <b>missing signatures</b></p></div>
     </div>
-    <div class="shots">
-      <figure class="shot reveal"><div><img src="img/app-today.jpg" alt="Today screen" width="780" height="1688" loading="lazy"></div><figcaption><b>Today</b>What needs you, in order.</figcaption></figure>
-      <figure class="shot reveal" style="--d:.07s"><div><img src="img/app-list.jpg" alt="Transactions list" width="780" height="1688" loading="lazy"></div><figcaption><b>Transactions</b>Every deal and its next date.</figcaption></figure>
-      <figure class="shot reveal" style="--d:.14s"><div><img src="img/app-deal.jpg" alt="A transaction’s overview" width="780" height="1688" loading="lazy"></div><figcaption><b>A deal</b>Days to closing at a glance.</figcaption></figure>
-      <figure class="shot reveal" style="--d:.21s"><div><img src="img/app-people.jpg" alt="The People section" width="780" height="1688" loading="lazy"></div><figcaption><b>People</b>Client, lender and attorney.</figcaption></figure>
+    <div class="row flip">
+      <div class="pic reveal"><div class="ph"><img src="img/app-search.jpg" alt="Ask Vinto: suggested questions" width="780" height="1695" loading="lazy"></div></div>
+      <div class="txt reveal" style="--d:.08s"><h3>Ask Vinto</h3><p class="one">Ask about any deal.</p><q>When is the inspection deadline?</q><p class="also">Also try: <b>“What’s due this week?”</b> · <b>“What closes this month?”</b></p></div>
     </div>
-  </div>
-</section>
-
-<section class="portal white" id="portal">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="eyebrow">Client portal</span>
-      <h2 style="margin-top:14px">Clients stop texting <em class="s">“where are we?”</em></h2>
-      <p style="margin-top:16px;color:var(--muted);font-size:18.5px">One private link per client. No app, no password.</p>
-      <ul class="points">
-        <li>What happens next, in plain words</li>
-        <li>A closing countdown and their own checklist</li>
-        <li>A wire-fraud warning before money moves</li>
-        <li>Never a price or commission</li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-ink" href="portal.html#demo=buyer" target="_blank" rel="noopener">Open a live sample <span aria-hidden="true">→</span></a>
-        <a class="btn btn-line" href="portal.html#demo=seller" target="_blank" rel="noopener">Seller view</a>
-      </div>
-    </div>
-    <div class="browser reveal" style="--d:.1s" aria-hidden="true">
-      <div class="bbar"><i></i><i></i><i></i><span>vintorealty.com/portal</span></div>
-      <div class="pv-hero"><small>VINTO · YOUR HOME PORTAL</small><h4>Hi Maya,<br><em>here’s where things stand.</em></h4><div class="count"><b id="count">0</b><span>days to closing</span></div></div>
-      <div class="pv-body">
-        <div><div class="mk">Your timeline</div>
-          <ol class="tl" id="steps"><li>Binding agreement</li><li>Earnest money</li><li>Due diligence ends</li><li>Appraisal</li><li>Closing</li></ol></div>
-        <div class="warn"><b>Wire fraud warning:</b> never send money based on an email alone. Call your closing attorney first.</div>
-      </div>
+    <div class="row">
+      <div class="pic reveal"><div class="ph"><img src="img/app-portal.jpg" alt="Client portal: text the client their private link" width="780" height="1695" loading="lazy"></div></div>
+      <div class="txt reveal" style="--d:.08s"><h3>Client portal</h3><p class="one">Clients see where things stand.</p><q>Text Maya the link.</q><p class="also">No app · No password · <a href="portal.html#demo=buyer" target="_blank" rel="noopener">Open a live sample →</a></p></div>
     </div>
   </div>
 </section>
 
-<section id="brokers">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">For brokers</span>
-      <h2>Files arrive <em class="s">already checked.</em></h2>
-    </div>
-    <div class="tiles">
-      <div class="tile reveal"><span class="ic" aria-hidden="true">📋</span><h3>Broker review queue</h3><p>Required documents are checked first. Approve, or send it back with a note.</p></div>
-      <div class="tile reveal" style="--d:.08s"><span class="ic" aria-hidden="true">🔒</span><h3>Private by design</h3><p>Face ID lock. Each agent sees their own deals. Client data is never used to train AI.</p></div>
-      <div class="tile reveal" style="--d:.16s"><span class="ic" aria-hidden="true">🤝</span><h3>Works with your tools</h3><p>Runs alongside the compliance and e-signature tools your office already uses.</p></div>
-    </div>
-    <p class="more reveal"><a class="link" href="brokers.html">More for brokers →</a></p>
-  </div>
-</section>
-
-<section id="pricing" class="white">
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow">Pricing</span>
-      <h2>One plan. Every feature.</h2>
-    </div>
-    <div class="plan reveal">
-      <div style="display:flex;align-items:baseline;gap:10px;justify-content:center"><span class="amount">$11.99</span><span class="per">per agent / month</span></div>
-      <p class="per" style="margin-top:10px">Plus a $200 one-time setup. Month to month. Minimum 3 agents.</p>
-      <ul>
-        <li>Every feature for every agent</li>
-        <li>Broker review queue and office view</li>
-        <li>Setup and agent training included</li>
-      </ul>
-      <a class="btn btn-gold" data-plan="brokerage" href="#">Book a demo for your brokerage <span aria-hidden="true">→</span></a>
-      <p class="per" style="margin-top:16px"><a class="link" href="roi.html">See what it saves your office →</a></p>
+<section id="pricing">
+  <div class="wrap center">
+    <h2 class="big reveal">Simple pricing.</h2>
+    <p class="sub reveal" style="--d:.06s">For brokerages and teams of 3 or more agents.</p>
+    <div class="toggle reveal" role="group" aria-label="Billing" id="bill"><button type="button" aria-pressed="true" data-b="m">Monthly</button><button type="button" aria-pressed="false" data-b="y">Yearly<small>2 MONTHS FREE</small></button></div>
+    <div class="plans">
+      <div class="pl reveal"><span class="k">Setup</span><div class="amt">$200<small>one time</small></div><p class="one">We set up your office.</p><ul><li>Your checklists and documents</li><li>Agent training</li><li>Help when you need it</li></ul><a class="b3 b3-line" data-plan="brokerage" href="#">Talk to us</a></div>
+      <div class="pl main reveal" style="--d:.08s"><span class="badge">Every feature</span><span class="k">Per agent</span><div class="amt" id="amt">$11.99<small id="per">/ month</small></div><p class="one">Month to month. Cancel anytime.</p><ul><li>Every Vinto feature</li><li>Broker review queue</li><li>Client portal for every client</li></ul><a class="b3" data-plan="demo" href="#">Book a demo</a></div>
     </div>
   </div>
 </section>
 
-<section class="faq">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
-    <div class="reveal">
-      <details><summary>Who can use Vinto?</summary><p>Licensed agents and brokers at brokerages and teams that sign up. Accounts are invite-only: the broker approves each agent.</p></details>
-      <details><summary>Does it replace our compliance tool?</summary><p>No. Vinto is the agent’s daily app and works alongside the tools your brokerage already uses.</p></details>
-      <details><summary>Is my data used to train AI?</summary><p>No. The AI runs under terms that forbid training on your data, and agents confirm every date against the contract.</p></details>
-      <details><summary>Can we cancel?</summary><p>Anytime. Plans are month to month, and your data is yours.</p></details>
+<section id="faq" style="padding-top:40px">
+  <div class="wrap center">
+    <h2 class="big reveal">Questions.</h2>
+    <div class="ftabs reveal" role="tablist" aria-label="Question topics" id="ftabs">
+      <button role="tab" aria-selected="true" data-f="start">Getting started</button>
+      <button role="tab" aria-selected="false" data-f="privacy">Privacy</button>
+      <button role="tab" aria-selected="false" data-f="plans">Plans</button>
+    </div>
+    <div class="qs reveal" id="qs">
+      <details data-f="start"><summary>Who can use Vinto?</summary><p>Licensed agents and brokers at brokerages and teams that sign up. The broker approves each agent.</p></details>
+      <details data-f="start"><summary>What phones does it run on?</summary><p>iPhone. The client portal works in any browser.</p></details>
+      <details data-f="start"><summary>Does it replace our compliance tool?</summary><p>No. It works alongside the tools your office already uses.</p></details>
+      <details data-f="privacy" hidden><summary>Is my data used to train AI?</summary><p>No. The AI runs under terms that forbid it, and agents confirm every date against the contract.</p></details>
+      <details data-f="privacy" hidden><summary>Who sees my deals?</summary><p>You do. Your broker sees files you send for review. Clients never see prices or commission.</p></details>
+      <details data-f="plans" hidden><summary>Can we cancel?</summary><p>Anytime. Month to month, and your data is yours.</p></details>
+      <details data-f="plans" hidden><summary>Is there a minimum?</summary><p>3 agents, plus the $200 one-time setup.</p></details>
     </div>
   </div>
 </section>
 
-<section class="cta">
+<section class="end">
   <div class="wrap">
-    <div class="cta-box reveal">
-      <span class="eyebrow">Ready when you are</span>
-      <h2>See Vinto run your <em class="s">own</em> office.</h2>
-      <p>Fifteen minutes on Zoom or in person in metro Atlanta.</p>
-      <div class="actions"><a class="btn btn-gold" data-plan="demo" href="#">Book a 15-minute demo <span aria-hidden="true">→</span></a></div>
+    <div class="end-box reveal">
+      <h2 class="big">See it with your <span class="gold">own file.</span></h2>
+      <p class="sub">Fifteen minutes on Zoom or in metro Atlanta.</p>
+      <div class="acts"><a class="b3 b3-gold" data-plan="demo" href="#">Book a 15-minute demo</a></div>
       <p class="agent-ask">Are you an agent? <a data-plan="broker" href="#">Email Vinto to your broker</a> or <a data-plan="brokertext" href="#">text it</a>.</p>
     </div>
   </div>
 </section>
 </main>
-<div class="mbar" id="mbar"><span>Vinto for your office</span><a class="btn btn-gold" data-plan="demo" href="#">Book a demo</a></div>
+<div class="mbar" id="mbar"><span>Vinto for your office</span><a class="b3 b3-gold b3-sm" data-plan="demo" href="#">Book a demo</a></div>
 
 <footer>
   <div class="wrap">
@@ -379,7 +324,6 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:#D3D7D8;text-deco
   var EMAIL = 'support@vintorealty.com';
   var SUBJECT = { demo: 'Vinto demo', brokerage: 'Vinto for my brokerage' };
   var BODY = { demo: 'Hi Hudson,\n\nI’d like a 15-minute Vinto demo.\n\nName:\nBrokerage:\nNumber of agents:\nBest times:\n', brokerage: 'Hi Hudson,\n\nI’d like to see Vinto for our brokerage.\n\nBrokerage name:\nNumber of agents:\nBest phone:\nBest times:\n' };
-  // Agents send Vinto to their own broker: the email or text opens on their phone with "To" left for them.
   var FOR_BROKER = 'I found an app for our office: Vinto. It lists every date in a Georgia contract for the agent to confirm, gives each client a private link, and has a review queue for you. 15-minute demo: https://vintorealty.com/brokers.html';
   $$('[data-plan]').forEach(function (a) {
     var p = a.dataset.plan;
@@ -389,45 +333,96 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:#D3D7D8;text-deco
   });
   $('#y').textContent = new Date().getFullYear();
 
-  // Header, scroll progress and a gentle phone drift while scrolling.
-  var top = $('#top'), nav = $('#nav'), menu = $('.menu'), bar = $('#progress'), phone = $('#phone'), ticking = false;
+  // Scroll progress, and reveal anything left once the very bottom is reached.
+  var bar = $('#progress');
   function onScroll() {
-    ticking = false;
-    var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    top.classList.toggle('stuck', y > 24);
-    // At the very bottom, show anything still waiting to reveal (short screens can't push the last block far enough up).
-    if (y + innerHeight >= document.documentElement.scrollHeight - 4) $$('.reveal').forEach(function (el) { el.classList.add('in'); });
-    if (!still) { bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0); if (y < 900) phone.style.setProperty('--py', (y * -0.06).toFixed(1) + 'px'); }
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (!still) bar.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) $$('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
-  onScroll(); addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  menu.addEventListener('click', function () { var o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
+  onScroll(); addEventListener('scroll', function () { requestAnimationFrame(onScroll); }, { passive: true });
 
-  // Hero phone: three screens, rotating until someone taps one of the tour buttons.
-  var seg = $('#seg'), views = $$('.view'), order = ['today', 'deal', 'review'], vi = 0, auto = true;
-  function show(name) { views.forEach(function (v) { v.classList.toggle('on', v.dataset.view === name); }); $$('button', seg).forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.go === name)); }); vi = order.indexOf(name); }
-  seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { auto = false; seg.classList.remove('fresh'); show(b.dataset.go); } });
-  if (!still) setInterval(function () { if (auto && !document.hidden) show(order[(vi + 1) % 3]); }, 4200);
-
-  // Portal preview
-  var steps = $$('#steps li'), count = $('#count'), ran = false;
-  function setSteps(n) { steps.forEach(function (li, i) { li.classList.toggle('done', i < n); li.classList.toggle('next', i === n); }); }
-  function portalRun() {
-    if (ran) return; ran = true;
-    if (still) { count.textContent = 25; setSteps(2); return; }
-    var v = 0, id = setInterval(function () { count.textContent = ++v; if (v >= 25) clearInterval(id); }, 40), n = 0;
-    setInterval(function () { n = (n + 1) % 5; setSteps(n); }, 1700);
+  // The product demo: a typed line, then the phone changes screen. Real app screens, sample data only.
+  var SCENES = {
+    agents: [
+      { say: 'Add the contract for 123 Sample Lane', screen: 'contract', cap: 'Vinto reads it and flags what’s missing.', chips: [['Price and parties', 'Saved to the deal'], ['Buyer initials, page 4', 'Flagged to fix']] },
+      { say: 'Show every date for 123 Sample Lane', screen: 'dates', cap: 'Every date, counted from the Binding Agreement Date.', chips: [['Due diligence ends', 'Today'], ['Closing', 'Thu, Dec 24 · 25 days']] }
+    ],
+    brokers: [
+      { say: 'Show files ready for review', screen: 'broker', cap: 'Files arrive checked. Approve, or send back with a note.', chips: [['48 Magnolia Ct', 'Ready for review'], ['123 Sample Lane', '1 item missing']] }
+    ],
+    clients: [
+      { say: 'Text Maya her portal link', screen: 'portal', cap: 'One private link. Where things stand, in plain words.', chips: [['No app', 'Opens from a text'], ['Never prices', 'Dates and next steps only']] }
+    ]
+  };
+  var ORDER = ['agents', 'brokers', 'clients'];
+  var typed = $('#typed'), cap = $('#cap'), imgs = $$('#scr img'), chips = $$('.chip'), seg = $('#seg');
+  var who = 'agents', step = 0, timer = null, auto = true, typing = null, tabStart = 0, chipTimers = [];
+  function screen(name) { imgs.forEach(function (i) { i.classList.toggle('on', i.dataset.s === name); }); }
+  function setChips(list) {
+    chipTimers.forEach(clearTimeout); chipTimers = [];
+    chips.forEach(function (c, i) {
+      c.classList.remove('on'); var d = list[i]; if (!d) return;
+      c.textContent = '';
+      var b = document.createElement('b'), dot = document.createElement('span'); dot.className = 'dot';
+      b.appendChild(dot); b.appendChild(document.createTextNode(d[0])); c.appendChild(b); c.appendChild(document.createTextNode(d[1]));
+      chipTimers.push(setTimeout(function () { c.classList.add('on'); }, still ? 0 : 250 + i * 220));
+    });
   }
-  setSteps(0);
+  function type(text, done) {
+    clearInterval(typing);
+    if (still) { typed.textContent = text; done(); return; }
+    var n = 0; typed.textContent = '';
+    typing = setInterval(function () { typed.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(typing); setTimeout(done, 350); } }, 42);
+  }
+  function play() {
+    var sc = SCENES[who][step];
+    clearTimeout(timer); chips.forEach(function (c) { c.classList.remove('on'); });
+    cap.style.opacity = 0;
+    type(sc.say, function () {
+      screen(sc.screen); cap.textContent = sc.cap; cap.style.opacity = 1; setChips(sc.chips);
+      if (!still) timer = setTimeout(next, 4200);
+    });
+  }
+  function next() {
+    if (step + 1 < SCENES[who].length) { step++; return play(); }
+    if (!auto) { step = 0; return play(); }
+    pick(ORDER[(ORDER.indexOf(who) + 1) % ORDER.length]);
+  }
+  function pick(name) {
+    who = name; step = 0; tabStart = performance.now();
+    $$('button', seg).forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.who === name)); b.style.removeProperty('--t'); });
+    play();
+  }
+  seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { auto = false; pick(b.dataset.who); } });
+  // The line under the active tab fills while its scenes play.
+  if (!still) (function tick() { var b = $('button[aria-selected=true]', seg), len = SCENES[who].length * 6200; if (b) b.style.setProperty('--t', Math.min(1, (performance.now() - tabStart) / len).toFixed(3)); requestAnimationFrame(tick); })();
+  var started = false;
+  function start() { if (!started) { started = true; pick('agents'); } }
 
-  // Phone bar: hide it while the closing call-to-action is on screen.
-  var mbar = $('#mbar'), ctaSec = $('section.cta');
+  // Pricing toggle
+  $('#bill').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    $$('#bill button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var y = b.dataset.b === 'y';
+    $('#amt').firstChild.nodeValue = y ? '$119.90' : '$11.99';
+    $('#per').textContent = y ? '/ year' : '/ month';
+  });
+
+  // FAQ tabs
+  $('#ftabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    $$('#ftabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    $$('#qs details').forEach(function (d) { d.hidden = d.dataset.f !== b.dataset.f; });
+  });
+
+  var mbar = $('#mbar'), endSec = $('section.end');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
     $$('.reveal').forEach(function (el) { io.observe(el); });
-    new IntersectionObserver(function (es) { if (es[0].isIntersecting) portalRun(); }, { threshold: .3 }).observe($('.browser'));
-    if (mbar && ctaSec) new IntersectionObserver(function (e) { mbar.classList.toggle('off', e[0].isIntersecting); }).observe(ctaSec);
-  } else { document.documentElement.classList.add('no-io'); portalRun(); }
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) start(); }, { threshold: .25 }).observe($('#stage'));
+    if (mbar && endSec) new IntersectionObserver(function (e) { mbar.classList.toggle('off', e[0].isIntersecting); }).observe(endSec);
+  } else { document.documentElement.classList.add('no-io'); start(); }
 })();
 </script>
 <script>
@@ -441,7 +436,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:#D3D7D8;text-deco
   var ok = !!code && !err;
   var bar = document.createElement('div');
   bar.setAttribute('role', 'status');
-  bar.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:2000;margin:0 auto;max-width:560px;padding:16px 18px;border-radius:16px;font:16px/1.45 Inter,-apple-system,Helvetica,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.25);' + (ok ? 'background:#171D1C;color:#F4F3EF;border:1px solid rgba(214,189,134,.35)' : 'background:#FFF4F2;color:#5A1A12;border:1px solid #F2C4BC');
+  bar.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:2000;margin:0 auto;max-width:560px;padding:16px 18px;border-radius:16px;font:16px/1.45 Inter,-apple-system,Helvetica,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);' + (ok ? 'background:#171D1C;color:#F4F3EF;border:1px solid rgba(214,189,134,.35)' : 'background:#FFF4F2;color:#5A1A12;border:1px solid #F2C4BC');
   var t = document.createElement('b'); t.style.display = 'block'; t.style.marginBottom = '4px';
   t.textContent = ok ? 'Your Vinto account is confirmed.' : 'That link didn’t work.';
   var p = document.createElement('span');
