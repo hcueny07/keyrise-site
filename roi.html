@@ -68,7 +68,7 @@ p,li{max-width:65ch}
   <div class="grid">
     <div class="card">
       <span class="k">Your office</span>
-      <div class="f"><label for="a">Agents <b id="av"></b></label><input type="range" id="a" min="3" max="150" value="25"></div>
+      <div class="f"><label for="a">Agents <b id="av"></b></label><input type="range" id="a" min="1" max="150" value="25"></div>
       <div class="f"><label for="d">Open deals per agent <b id="dv"></b></label><small>Under contract at any one time.</small><input type="range" id="d" min="1" max="12" value="3"></div>
       <div class="f"><label for="m">Minutes per deal, per week <b id="mv"></b></label><small>Answering “where are we?”, re-sending dates, checking deadlines by hand.</small><input type="range" id="m" min="5" max="120" step="5" value="30"></div>
       <div class="f"><label for="h">What an agent’s hour is worth <b id="hv"></b></label><small>Your own estimate.</small><input type="range" id="h" min="20" max="250" step="5" value="60"></div>
@@ -84,10 +84,10 @@ p,li{max-width:65ch}
         <div><span>Worth of those hours</span><b id="backw"></b></div>
         <div><span>Vinto for your office</span><b id="cost"></b></div>
       </div>
-      <a class="btn" id="cta" href="#">Book a 15-minute demo →</a>
+      <a class="btn" id="watch" data-watch href="video/vinto-how-to.mp4">Watch how it works →</a>
     </div>
   </div>
-  <p class="fine">This is an estimate from the numbers you entered, not a promise of results. Vinto is $11.99 per agent per month ($119.90 per year) for brokerages and teams of 3 or more agents, plus a $200 one-time setup. Weeks per month are counted as 4.33.</p>
+  <p class="fine">This is an estimate from the numbers you entered, not a promise of results. Vinto is $11.99 per agent per month ($119.90 per year), with no setup fee. Setting up a whole office? <a data-demo href="#">Talk to us</a>. Weeks per month are counted as 4.33.</p>
 </div>
 <script>
 (function () {
@@ -103,12 +103,12 @@ p,li{max-width:65ch}
     $('back').textContent = num(hours * s) + ' / mo';
     $('backw').textContent = usd(hours * s * h) + ' / mo';
     $('cost').textContent = '$' + cost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' / mo';
-    $('cta').href = 'mailto:support@vintorealty.com?subject=' + encodeURIComponent('Vinto demo') + '&body=' + encodeURIComponent('Hi Hudson,\n\nI’d like a 15-minute Vinto demo.\n\nName:\nBrokerage:\nNumber of agents: ' + a + '\nBest times:\n');
   }
   ['a', 'd', 'm', 'h', 's'].forEach(function (id) { $(id).addEventListener('input', run); });
   run();
 })();
 </script>
+<script src="video.js" defer></script>
 <script src="demo.js" defer></script>
 <script>
 /* Bright redesign (Dec 4): scroll progress bar and gentle reveals for each block as it scrolls in. */

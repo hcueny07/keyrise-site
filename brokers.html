@@ -108,14 +108,14 @@ p,li{max-width:65ch}
 <section class="dark hero">
   <header class="top"><div class="wrap">
     <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
-    <nav class="nav"><a href="./">Home</a><a href="./#portal">Client portal</a><a href="./#pricing">Pricing</a><a class="btn btn-gold" data-demo href="#">Book a demo</a></nav>
+    <nav class="nav"><a href="./">Home</a><a href="./#portal">Client portal</a><a href="./#pricing">Pricing</a><a class="btn btn-gold" data-watch href="video/vinto-how-to.mp4">Watch how it works</a></nav>
   </div></header>
   <div class="wrap hgrid">
     <div>
       <span class="eyebrow">For brokers</span>
       <h1 style="margin-top:18px">A clean file <em class="s">before</em> it reaches you.</h1>
       <p class="lede">Vinto checks every transaction against your office’s required documents first. You approve it, or send it back with a note. Try it: the queue on this page works.</p>
-      <div class="actions"><a class="btn btn-gold" data-demo href="#">Book a 15-minute demo →</a><a class="btn btn-glass" href="./#pricing">See pricing</a></div>
+      <div class="actions"><a class="btn btn-gold" data-watch href="video/vinto-how-to.mp4">Watch how it works →</a><a class="btn btn-glass" data-demo href="#">Talk to us</a></div>
     </div>
     <div class="queue" id="queue" aria-label="Sample review queue">
       <div class="qhead"><b>Ready for review</b><span id="qcount"></span></div>
@@ -135,7 +135,7 @@ p,li{max-width:65ch}
       <div class="card"><span class="k">License in the loop</span><h3>A record of every AI draft.</h3><p>Who approved it and when, in a monthly list. Wire instructions and bank details are kept away from AI.</p></div>
       <div class="card"><span class="k">Onboarding</span><h3>New agents get a guide.</h3><p>A first deal laid out step by step, linked to your own training files.</p></div>
       <div class="card"><span class="k">Your standards</span><h3>Your checklists and vendors.</h3><p>Listing steps, required documents, preferred vendors and office resources, the same for every agent.</p></div>
-      <div class="card"><span class="k">Control</span><h3>Invite-only.</h3><p>Only the agents you approve can join, and you can turn off an agent’s access in one tap.</p></div>
+      <div class="card"><span class="k">Control</span><h3>Your office, your list.</h3><p>You add your agents by email, and you can turn off an agent’s access in one tap.</p></div>
     </div>
   </div>
 </section>
@@ -156,7 +156,7 @@ p,li{max-width:65ch}
     <span class="eyebrow">Getting started</span>
     <h2 style="margin-top:16px">Set up in <em class="s">about an hour.</em></h2>
     <div class="steps3">
-      <div class="card"><h3 style="margin-top:10px">A 15-minute demo</h3><p>On Zoom or in person in metro Atlanta. Watch a sample contract fill in, dates and all.</p></div>
+      <div class="card"><h3 style="margin-top:10px">Watch how it works</h3><p>A short video: a sample contract fills in, dates and all. Want a call instead? <a data-demo href="#">Talk to us</a>.</p></div>
       <div class="card"><h3 style="margin-top:10px">We set up your office</h3><p>Your required documents, checklists and vendors go in. Setup and agent training are included.</p></div>
       <div class="card"><h3 style="margin-top:10px">Agents are in within 10 minutes</h3><p>You add their emails. Each one creates an account and adds a first transaction.</p></div>
     </div>
@@ -165,19 +165,19 @@ p,li{max-width:65ch}
 
 <section class="dark cta">
   <div class="wrap">
-    <span class="eyebrow">$11.99 per agent / month or $119.90 / year · $200 one-time setup · 3 agents minimum</span>
+    <span class="eyebrow">$11.99 per agent / month or $119.90 / year · No setup fee</span>
     <h2 style="margin-top:16px">See it with your <em class="s">own</em> file.</h2>
     <p>Month to month, with 30 days' notice to cancel. Your transaction files belong to your brokerage.</p>
-    <div class="actions" style="margin-top:30px"><a class="btn btn-gold" data-demo href="#">Book a 15-minute demo →</a><a class="btn btn-glass" href="roi.html">What status updates cost your office</a></div>
+    <div class="actions" style="margin-top:30px"><a class="btn btn-gold" data-watch href="video/vinto-how-to.mp4">Watch how it works →</a><a class="btn btn-glass" href="roi.html">What status updates cost your office</a></div>
   </div>
 </section>
 
-<footer><div class="wrap"><p>© <span id="y">2026</span> Cueny Ventures LLC · Vinto</p><nav><a href="./">Home</a><a href="roi.html">Savings calculator</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a></nav></div></footer>
+<footer><div class="wrap"><p>© <span id="y">2026</span> Cueny Ventures LLC · Vinto</p><nav><a href="./">Home</a><a href="roi.html">Savings calculator</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a data-demo href="#">Talk to us</a></nav></div></footer>
 
 <script>
 (function () {
   document.getElementById('y').textContent = new Date().getFullYear();
-  var mail = 'mailto:support@vintorealty.com?subject=' + encodeURIComponent('Vinto demo for my brokerage') + '&body=' + encodeURIComponent('Hi Hudson,\n\nI’d like a 15-minute Vinto demo.\n\nName:\nBrokerage:\nNumber of agents:\nBest times:\n');
+  var mail = 'mailto:support@vintorealty.com?subject=' + encodeURIComponent('Vinto for my office') + '&body=' + encodeURIComponent('Hi Hudson,\n\nI’d like to talk about Vinto for our office.\n\nName:\nBrokerage:\nNumber of agents:\nBest times:\n');
   [].forEach.call(document.querySelectorAll('[data-demo]'), function (a) { a.href = mail; });
 
   // A working sample of the review queue. Nothing is saved or sent: it lives on this page only.
@@ -212,6 +212,7 @@ p,li{max-width:65ch}
   reset();
 })();
 </script>
+<script src="video.js" defer></script>
 <script src="demo.js" defer></script>
 <script>
 /* Bright redesign (Dec 4): scroll progress bar and gentle reveals for each block as it scrolls in. */

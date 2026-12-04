@@ -27,12 +27,12 @@
   back.className = 'vd-back';
   back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-labelledby', 'vd-title');
   back.innerHTML = '<form class="vd" novalidate>' +
-    '<h3 id="vd-title">Book a 15-minute demo</h3>' +
-    '<p class="vd-sub">Tell us a little about your office. Hudson will email you within one business day to set a time.</p>' +
+    '<h3 id="vd-title">Talk to us</h3>' +
+    '<p class="vd-sub">Tell us a little about you or your office. Hudson will email you within one business day.</p>' +
     '<label for="vd-name">Your name</label><input id="vd-name" name="name" autocomplete="name" required maxlength="120">' +
     '<div class="vd-row"><div><label for="vd-email">Email</label><input id="vd-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>' +
     '<div><label for="vd-phone">Phone <span>(optional)</span></label><input id="vd-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div></div>' +
-    '<div class="vd-row"><div><label for="vd-org">Brokerage or team</label><input id="vd-org" name="organization" autocomplete="organization" required maxlength="160"></div>' +
+    '<div class="vd-row"><div><label for="vd-org">Your brokerage or team</label><input id="vd-org" name="organization" autocomplete="organization" required maxlength="160"></div>' +
     '<div><label for="vd-agents">Number of agents</label><input id="vd-agents" name="agents" inputmode="numeric" maxlength="40"></div></div>' +
     '<label for="vd-note">Best times, or anything else <span>(optional)</span></label><textarea id="vd-note" name="note" maxlength="2000"></textarea>' +
     '<div class="vd-trap" aria-hidden="true"><label for="vd-web">Website</label><input id="vd-web" name="website" tabindex="-1" autocomplete="off"></div>' +
