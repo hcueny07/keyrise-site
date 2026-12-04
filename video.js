@@ -16,7 +16,7 @@
   back.className = 'vw-back';
   back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'How Vinto works, video');
   back.innerHTML = '<div class="vw"><div class="vw-top"><span>How Vinto works</span><button type="button" class="vw-x">Close ✕</button></div>' +
-    '<video controls playsinline preload="none" poster="img/how-to-poster.jpg">' +
+    '<video controls playsinline preload="none" poster="video/vinto-how-it-works.jpg">' +
     '<source src="video/vinto-how-it-works.mp4" type="video/mp4">' +
     '<source src="video/vinto-how-to.mp4" type="video/mp4">' +
     'Your browser can’t play this video. <a href="video/vinto-how-to.mp4">Download it</a>.</video></div>';
