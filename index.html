@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://vintorealty.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070B0A">
+<meta name="theme-color" content="#111615">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,226 +22,187 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vinto","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"The daily app for real estate agents and brokers: transactions, deadlines, client portal and broker file review, for real estate brokerages and teams.","url":"https://vintorealty.com/","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD","description":"Per agent per month for brokerages and teams"},"publisher":{"@type":"Organization","name":"Cueny Ventures LLC","url":"https://vintorealty.com/","email":"support@vintorealty.com"}}
 </script>
 <style>
-:root{--ink:#0E1513;--obsidian:#070B0A;--champagne:#D6BD86;--champagne-2:#F0DEB4;--gold:#9C7B3C;--ivory:#F4F3EF;--line:#E6E3DA;--muted:#55595A;--muted-d:rgba(255,255,255,.64);--edge:rgba(214,189,134,.18);--edge-s:rgba(255,255,255,.08);--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif}
+/* Bright redesign (Dec 4, 2026): keeps Vinto's gold and black, lifted to lighter charcoals with more contrast and space.
+   Gold = brand and primary buttons. Bright blue (#3DA9FF, AA on every background here) = motion and interaction:
+   the app-tour buttons, scroll progress, reveals, glows, links and hover states. Half the words of the old page. */
+:root{--bg:#111615;--bg-2:#171D1C;--card:#1D2423;--line:rgba(255,255,255,.09);--ink:#F4F3EF;--muted:#C7CCCD;--obsidian:#070B0A;--champagne:#D6BD86;--champagne-2:#F0DEB4;--gold:#D6BD86;--blue:#3DA9FF;--blue-soft:rgba(61,169,255,.14);--blue-glow:rgba(61,169,255,.35);--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--shadow:0 30px 70px -35px rgba(0,0,0,.75)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block;max-width:100%}p{margin:0}button{font-family:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.05}
-h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(32px,4.4vw,54px)}h3{font-size:21px;letter-spacing:-.02em;line-height:1.25}
+h1{font-size:clamp(44px,6.6vw,80px)}h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
 em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;background:linear-gradient(100deg,var(--champagne-2),var(--champagne) 45%,#B8964F);-webkit-background-clip:text;background-clip:text;color:transparent}
-.light em.s{background:none;color:var(--gold)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.eyebrow::before{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
-.dark{background:var(--obsidian);color:#fff}.dark .eyebrow{color:var(--champagne)}
-section{padding:112px 0}
-.head{max-width:700px}.head h2{margin-top:16px}.head p{margin-top:16px;color:var(--muted);font-size:18.5px}.dark .head p{color:var(--muted-d)}
-.center{text-align:center;margin-inline:auto}
-:focus-visible{outline:2px solid var(--champagne);outline-offset:3px;border-radius:6px}
+.eyebrow{display:inline-block;font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+section{padding:120px 0;position:relative}
+.head{max-width:640px}.head h2{margin-top:16px}.head p{margin-top:18px;color:var(--muted);font-size:20px;line-height:1.6;max-width:60ch}
+p,li{max-width:65ch}
+h2{line-height:1.1}h3{font-size:21px}
+.center{text-align:center;margin-inline:auto;max-width:780px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+a.link{color:var(--blue);font-weight:600;text-decoration:none}a.link:hover{text-decoration:underline;text-underline-offset:3px}
 
-.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
-.top.stuck{background:rgba(7,11,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--edge-s)}
+/* Scroll progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--blue),#8FD0FF);box-shadow:0 0 12px var(--blue-glow);z-index:60}
+
+/* Header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,box-shadow .25s}
+.top.stuck{background:rgba(17,22,21,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}.brand img{width:30px;height:30px}.brand span{font-weight:600;font-size:15px;letter-spacing:.32em}
-.nav{display:flex;gap:4px;align-items:center}
-.nav a{color:rgba(255,255,255,.74);text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 13px;border-radius:999px}
-.nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
-.menu{display:none;background:none;border:1px solid var(--edge-s);color:#fff;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px)}
-.btn-gold{background:linear-gradient(180deg,var(--champagne-2),var(--champagne));color:var(--obsidian)!important;box-shadow:0 8px 30px -10px rgba(214,189,134,.6),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-glass{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
-.btn-ink{background:var(--ink);color:#fff}.btn-line{background:#fff;border-color:var(--line);color:var(--ink)}
-.nav .btn{margin-left:8px;padding:10px 18px}
+.nav{display:flex;gap:2px;align-items:center}
+.nav a{color:#D3D7D8;text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{background:var(--blue-soft);color:#fff}
+.menu{display:none;background:var(--card);border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
 
-.hero{position:relative;overflow:hidden;background:var(--obsidian);color:#fff;padding:150px 0 90px}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
-.orb.a{width:520px;height:520px;right:-80px;top:-120px;background:radial-gradient(circle,rgba(214,189,134,.42),transparent 65%)}
-.orb.b{width:560px;height:560px;left:-200px;top:40px;background:radial-gradient(circle,rgba(47,98,80,.6),transparent 65%);animation-delay:-6s}
-@keyframes drift{to{transform:translate3d(40px,30px,0) scale(1.08)}}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 25%,#000 25%,transparent 72%)}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.03);font-size:13.5px;color:rgba(255,255,255,.82);text-decoration:none}
-.badge b{font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--obsidian);background:var(--champagne);padding:4px 9px;border-radius:999px}
-.hero h1{margin-top:26px}.lede{margin-top:24px;max-width:540px;font-size:19px;color:var(--muted-d)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(180deg,var(--champagne-2),var(--champagne));color:var(--obsidian)!important;box-shadow:0 12px 32px -12px rgba(214,189,134,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-gold:hover{box-shadow:0 16px 40px -12px rgba(214,189,134,.9),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ink,.btn-line{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.btn-ink:hover,.btn-line:hover{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 4px rgba(61,169,255,.12)}
+.nav .btn{margin-left:8px;padding:10px 18px;font-size:14.5px}
+
+/* Hero */
+.hero{overflow:hidden;padding:150px 0 100px;background:radial-gradient(800px 520px at 88% 8%,rgba(214,189,134,.22),transparent 65%),radial-gradient(760px 560px at 5% 95%,rgba(61,169,255,.16),transparent 70%),linear-gradient(180deg,#141A19,var(--bg))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.lede{margin-top:26px;max-width:34ch;font-size:21px;line-height:1.6;color:var(--muted)}
 .actions{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
-.proof{margin-top:32px;display:flex;gap:10px 24px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.6)}
-.proof span::before{content:"✓";color:var(--champagne);margin-right:8px}
+.proof{margin-top:30px;display:flex;gap:8px;flex-wrap:wrap}
+.proof span{font-size:15px;font-weight:500;color:#E4E6E7;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.proof span::before{content:"✓";color:var(--blue);font-weight:700;margin-right:8px}
 
-.device{justify-self:center;display:grid;gap:18px;justify-items:center}
-.phone{width:316px;border-radius:46px;padding:11px;background:linear-gradient(160deg,#2a302e,#0b0f0e);box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transform:perspective(1400px) rotateY(var(--ry,-6deg)) rotateX(var(--rx,3deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.screen{border-radius:36px;overflow:hidden;background:var(--ivory);aspect-ratio:390/844;position:relative;color:var(--ink)}
-.view img,.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.view{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
+.device{justify-self:center;display:grid;gap:24px;justify-items:center;position:relative}
+.device::before{content:"";position:absolute;width:420px;height:420px;top:12%;border-radius:50%;background:radial-gradient(circle,rgba(61,169,255,.28),transparent 65%);filter:blur(30px);animation:breathe 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes breathe{to{transform:scale(1.12);opacity:.7}}
+.phone{position:relative;width:300px;border-radius:46px;padding:10px;background:linear-gradient(160deg,#323937,#0b0f0e);box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1);transform:translateY(var(--py,0))}
+.screen{border-radius:37px;overflow:hidden;background:#000;aspect-ratio:390/844;position:relative}
+.view img{width:100%;height:100%;object-fit:cover;object-position:top}
+.view{position:absolute;inset:0;opacity:0;transform:scale(.98);transition:opacity .45s,transform .45s;pointer-events:none}
 .view.on{opacity:1;transform:none}
-.bar{background:var(--obsidian);color:#fff;padding:44px 18px 16px}
-.bar small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne);font-weight:600}
-.bar h4{margin:4px 0 0;font-size:23px;font-weight:600;letter-spacing:-.03em}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}
-.stats b{display:block;font-size:18px}.stats span{font-size:10px;color:rgba(255,255,255,.6)}
-.stats b.ok{color:#5FD3A2}
-.list{padding:12px 12px 0;display:grid;gap:8px}
-.item{background:#fff;border:1px solid #ECE9E1;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:8px 1fr auto;gap:10px;align-items:center}
-.item i{width:8px;height:8px;border-radius:50%;background:var(--champagne)}.item i.r{background:#D9534F}.item i.g{background:#2F8F6B}
-.item b{display:block;font-size:13px;font-weight:600}.item span{font-size:11px;color:#6b6f70}
-.item em{font-style:normal;font-size:10.5px;font-weight:600;padding:4px 8px;border-radius:999px;background:#F4EDDF;color:#7A5F2B}
-.item em.ok{background:#E3F1EA;color:#1F6B4E}.item em.no{background:#FBE9E7;color:#8A2626}
-.askbar{position:absolute;left:12px;right:12px;bottom:14px;background:var(--obsidian);color:rgba(255,255,255,.78);border-radius:16px;padding:11px 14px;font-size:12px}
-.askbar b{color:var(--champagne)}
-.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--edge-s)}
-.seg button{border:0;background:transparent;color:rgba(255,255,255,.7);font-weight:600;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer}
-.seg button[aria-selected=true]{background:var(--champagne);color:var(--obsidian)}
 
-.strip{background:var(--obsidian);border-top:1px solid var(--edge-s);color:rgba(255,255,255,.55);padding:24px 0}
-.strip .wrap{display:flex;justify-content:center;gap:12px 40px;flex-wrap:wrap;font-size:13.5px}
-.strip b{color:rgba(255,255,255,.9);font-weight:500}
+/* The "explore the app" buttons: clearly buttons, numbered, bright blue, with a nudge until the first tap. */
+.tour{position:relative;display:grid;gap:10px;justify-items:center}
+.tour-label{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:8px}
+.tour-label::after{content:"↓";font-size:14px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.seg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg button{display:inline-flex;align-items:center;gap:9px;border:1.5px solid rgba(61,169,255,.55);background:rgba(61,169,255,.08);color:#fff;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.seg button i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(61,169,255,.2);color:var(--blue)}
+.seg button:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 0 22px -4px var(--blue-glow)}
+.seg button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:var(--obsidian);box-shadow:0 10px 30px -8px var(--blue-glow)}
+.seg button[aria-selected=true] i{background:rgba(7,11,10,.18);color:var(--obsidian)}
+.seg.fresh button[aria-selected=false]{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(61,169,255,.6)}70%{box-shadow:0 0 0 10px rgba(61,169,255,0)}100%{box-shadow:0 0 0 0 rgba(61,169,255,0)}}
 
-.day{background:#fff;border-bottom:1px solid var(--line)}
-.rail{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.rail::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
-.rail .prog{position:absolute;left:0;top:11px;height:2px;background:var(--gold);width:0;transition:width .5s}
-.stop{position:relative;background:none;border:0;text-align:left;padding:32px 12px 0 0;cursor:pointer;color:var(--muted)}
-.stop::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:.3s}
-.stop[aria-selected=true]::before,.stop.past::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px rgba(156,123,60,.14)}
-.stop b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.stop span{display:block;font-weight:600;font-size:16.5px;letter-spacing:-.015em;color:var(--ink);margin-top:2px}
-.stop[aria-selected=false] span{color:#8a8d8e}
-.stage{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;min-height:300px}
-.stage h3{font-size:30px;letter-spacing:-.03em}.stage p{margin-top:14px;color:var(--muted);font-size:17.5px}
-.stage ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px}
-.stage li{display:grid;grid-template-columns:22px 1fr;font-size:15.5px}.stage li::before{content:"✓";color:var(--gold);font-weight:600}
-.mock{background:var(--ivory);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:9px;box-shadow:0 30px 60px -40px rgba(14,21,19,.35)}
-.mk{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
-.fade{animation:fade .45s both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+/* Alternating bands: lifted charcoal */
+.white{background:var(--bg-2)}
+.steps3{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step,.tile{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;transition:border-color .3s,transform .3s,box-shadow .3s}
+.step:hover,.tile:hover{border-color:rgba(61,169,255,.5);transform:translateY(-4px);box-shadow:0 20px 50px -30px var(--blue-glow)}
+.step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--blue-soft);color:var(--blue)}
+.step h3,.tile h3{margin-top:20px}.step p,.tile p{margin-top:10px;color:var(--muted);font-size:17px;line-height:1.65}
 
-.tabs{display:inline-flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--edge-s);margin-top:36px}
-.tabs button{border:0;background:transparent;color:rgba(255,255,255,.72);font-weight:600;font-size:15px;padding:11px 24px;border-radius:999px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--champagne);color:var(--obsidian)}
-.aud{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card-d{background:rgba(255,255,255,.035);border:1px solid var(--edge-s);border-radius:22px;padding:26px;position:relative;overflow:hidden}
-.card-d::after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,-40%),rgba(214,189,134,.13),transparent 60%);pointer-events:none}
-.card-d .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne)}
-.card-d h3{margin-top:12px}.card-d p{margin-top:8px;color:var(--muted-d);font-size:15.5px}
+/* Real app */
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.shot{margin:0}.shot>div{border-radius:32px;padding:7px;background:linear-gradient(160deg,#323937,#0b0f0e);box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s}
+.shot>div:hover{transform:translateY(-6px);box-shadow:var(--shadow),0 0 0 1px rgba(61,169,255,.5),0 0 40px -10px var(--blue-glow)}
+.shot>div img{border-radius:25px;aspect-ratio:390/844;object-fit:cover;object-position:top;width:100%;height:auto}
+.shot figcaption{margin-top:14px;font-size:16px;color:var(--muted)}.shot figcaption b{display:block;color:#fff;font-weight:600;font-size:16.5px}
 
-.portal{background:linear-gradient(180deg,#fff,var(--ivory))}
+/* Portal */
 .portal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.browser{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(14,21,19,.45)}
-.bbar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#F0EEE8;font-size:12px;color:#7b7f80}
-.bbar i{width:9px;height:9px;border-radius:50%;background:#d7d3c8}.bbar span{margin-left:10px}
-.pv-hero{background:var(--obsidian);color:#fff;padding:22px}
-.pv-hero small{font-size:10px;letter-spacing:.16em;color:var(--champagne);font-weight:600}
+.points{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.points li{display:grid;grid-template-columns:30px 1fr;align-items:start;font-size:18px}
+.points li::before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:3px}
+.browser{background:#fff;color:#14191A;border-radius:22px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.12),0 0 60px -20px var(--blue-glow)}
+.bbar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#F3F0E9;font-size:12px;color:#6f7476}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#d9d3c5}.bbar span{margin-left:10px}
+.pv-hero{background:var(--obsidian);color:#fff;padding:24px}
+.pv-hero small{font-size:10.5px;letter-spacing:.16em;color:var(--champagne);font-weight:600}
 .pv-hero h4{margin:8px 0 0;font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
 .pv-hero h4 em{font-family:var(--serif);font-weight:400;color:var(--champagne)}
-.count{margin-top:14px;display:flex;align-items:baseline;gap:8px}.count b{font-size:40px;letter-spacing:-.04em;line-height:1}.count span{font-size:13px;color:var(--muted-d)}
-.pv-body{padding:16px;display:grid;gap:10px;background:var(--ivory)}
-.pv-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px;font-size:13.5px}
-.steps li{display:grid;grid-template-columns:20px 1fr;align-items:center;color:#8a8d8e}
-.steps li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
-.steps li.done{color:var(--ink)}.steps li.done::before{background:var(--gold);border-color:var(--gold)}
-.steps li.next{color:var(--ink);font-weight:600}.steps li.next::before{border-color:var(--gold);box-shadow:0 0 0 4px rgba(156,123,60,.16)}
-.warn{background:#FBECEA;color:#7A1A12;border-radius:12px;padding:10px 12px;font-size:12.5px}
-.points{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:14px}
-.points li{display:grid;grid-template-columns:26px 1fr;gap:6px}.points li::before{content:"✓";color:var(--gold);font-weight:700}
-.points b{display:block;font-weight:600}.points span{color:var(--muted);font-size:15.5px}
+.count{margin-top:14px;display:flex;align-items:baseline;gap:8px}.count b{font-size:42px;letter-spacing:-.04em;line-height:1}.count span{font-size:13px;color:rgba(255,255,255,.65)}
+.pv-body{padding:16px;display:grid;gap:10px;background:#F7F5F0}
+.mk{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7D5F24;margin-bottom:2px}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:14px}
+.tl li{display:grid;grid-template-columns:22px 1fr;align-items:center;color:#8a8f91}
+.tl li::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #E2DDD0}
+.tl li.done{color:#14191A}.tl li.done::before{background:#9C7B3C;border-color:#9C7B3C}
+.tl li.next{color:#14191A;font-weight:600}.tl li.next::before{border-color:#1E7FD6;box-shadow:0 0 0 4px rgba(61,169,255,.25)}
+.warn{background:#FDF0EE;color:#7A1A12;border-radius:12px;padding:10px 12px;font-size:12.5px}
 
-.index{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
-.col{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
-.col .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.col h3{margin-top:10px;font-size:19px}
-.col ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;color:#33373A}
-.col li{padding-left:16px;position:relative}.col li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--champagne)}
+/* Brokers */
+.tiles{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile .ic{font-size:22px}
+.more{margin-top:28px}
 
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
-.check{padding:22px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--edge-s)}
-.check b{display:block;font-weight:600}.check span{color:var(--muted-d);font-size:15px}
+/* Pricing */
+.plan{margin:52px auto 0;max-width:560px;background:linear-gradient(180deg,#202826,var(--card));border:1px solid rgba(214,189,134,.28);border-radius:28px;padding:40px;box-shadow:var(--shadow);text-align:center}
+.amount{font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:1}.per{color:var(--muted);font-size:16px}
+.plan ul{list-style:none;padding:0;margin:26px auto 30px;display:grid;gap:10px;text-align:left;max-width:360px}
+.plan li{font-size:17px;display:grid;grid-template-columns:26px 1fr}.plan li::before{content:"✓";color:var(--champagne);font-weight:700}
 
-.price-grid{margin-top:52px;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
-.plan{background:var(--obsidian);color:#fff;border-radius:28px;padding:38px;box-shadow:0 40px 80px -40px rgba(7,11,10,.6),inset 0 0 0 1px var(--edge)}
-.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(214,189,134,.14);color:var(--champagne)}
-.amount{font-size:62px;font-weight:600;letter-spacing:-.05em;line-height:1}.per{color:var(--muted-d);font-size:15px}
-.plan ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:11px}
-.plan li{font-size:15.5px;display:grid;grid-template-columns:24px 1fr;color:rgba(255,255,255,.88)}.plan li::before{content:"✓";color:var(--champagne);font-weight:600}
-.note-d{margin-top:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--edge);background:rgba(214,189,134,.07);font-size:14.5px;color:rgba(255,255,255,.86)}
-.note-d b{color:var(--champagne);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
-.calc{background:#fff;border:1px solid var(--line);border-radius:28px;padding:38px;display:flex;flex-direction:column}
-.calc output{font-size:54px;font-weight:600;letter-spacing:-.045em;line-height:1;display:block;margin-top:18px}
-.calc input[type=range]{width:100%;margin-top:26px;accent-color:var(--gold)}
-.calc .rows{margin-top:22px;display:grid;gap:10px;font-size:15px}
-.calc .rows div{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.calc .rows span{color:var(--muted)}
-.fine{margin-top:auto;padding-top:18px;color:var(--muted);font-size:13.5px}
-
-.faq{background:#fff;border-top:1px solid var(--line)}
+/* FAQ */
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
 details{border-bottom:1px solid var(--line);padding:22px 0}details:first-child{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;font-size:19px;font-weight:600;letter-spacing:-.015em;display:flex;justify-content:space-between;gap:20px}
+summary{cursor:pointer;list-style:none;font-size:18.5px;font-weight:600;letter-spacing:-.015em;display:flex;justify-content:space-between;gap:20px;transition:color .2s}
+summary:hover{color:var(--blue)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+summary::after{content:"+";color:var(--blue);font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{margin-top:12px;color:var(--muted);font-size:16px}
+details p{margin-top:12px;color:var(--muted);font-size:17px;line-height:1.65}
 
-.cta{text-align:center;position:relative;overflow:hidden}
-.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 50% 0%,rgba(214,189,134,.2),transparent 70%)}
-.cta .wrap{position:relative}.cta h2{max-width:780px;margin:16px auto 0}.cta p{margin:18px auto 0;max-width:540px;color:var(--muted-d);font-size:18px}
+/* Closing call to action */
+.cta{padding:0 0 120px}
+.cta-box{border-radius:32px;padding:72px 32px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(214,189,134,.22),transparent 70%),radial-gradient(500px 300px at 50% 110%,rgba(61,169,255,.18),transparent 70%),var(--bg-2);border:1px solid rgba(214,189,134,.22)}
+.cta h2{max-width:720px;margin:14px auto 0}.cta p{margin:16px auto 0;max-width:500px;color:var(--muted);font-size:18px}
 .cta .actions{justify-content:center}
-footer{background:var(--obsidian);color:rgba(255,255,255,.5);padding:34px 0 44px;font-size:14px;border-top:1px solid var(--edge-s)}
+.agent-ask{margin-top:22px!important;font-size:15px!important}
+.agent-ask a{color:var(--blue);font-weight:600}
+footer{background:var(--obsidian);border-top:1px solid var(--line);color:#B4BABB;padding:34px 0 44px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,.72);text-decoration:none}footer a:hover{color:var(--champagne)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:#D3D7D8;text-decoration:none}footer a:hover{color:var(--blue)}
 
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
-.shot{margin:0}.shot>div{border-radius:30px;padding:7px;background:linear-gradient(160deg,#2a302e,#0b0f0e);box-shadow:0 30px 60px -30px #000,0 0 0 1px rgba(255,255,255,.08)}.shot>div img{border-radius:24px;aspect-ratio:390/844}
-.shot figcaption{margin-top:14px;color:var(--muted-d);font-size:14.5px}.shot figcaption b{display:block;color:#fff;font-weight:600;font-size:16px}
-.why{margin-top:56px;display:grid;grid-template-columns:auto auto 1fr;gap:36px;align-items:center;border-top:1px solid var(--edge-s);padding-top:36px}
-.why b{display:block;font-size:46px;font-weight:600;letter-spacing:-.04em;color:var(--champagne);line-height:1}.why span{display:block;max-width:200px;font-size:14.5px;color:var(--muted-d);margin-top:6px}
-.why p{color:rgba(255,255,255,.82);font-size:16.5px}.why a{color:var(--champagne);font-size:13.5px;display:block;margin-top:8px}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s;transition-delay:var(--d,0s)}.reveal.in{opacity:1;transform:none}
+/* Scroll reveal: rise, unblur, and a brief blue edge-glow as each block arrives. */
+.reveal{opacity:0;transform:translateY(32px);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.step.reveal.in,.tile.reveal.in,.plan.reveal.in{animation:edge 1.6s ease-out both;animation-delay:calc(var(--d,0s) + .3s)}
+@keyframes edge{0%{box-shadow:0 0 0 0 rgba(61,169,255,0)}35%{box-shadow:0 0 0 1px rgba(61,169,255,.6),0 0 40px -8px var(--blue-glow)}100%{box-shadow:0 0 0 0 rgba(61,169,255,0)}}
+.no-io .reveal{opacity:1;transform:none;filter:none}
 
+/* Phone-only "Book a demo" bar */
+.mbar{display:none}
 @media (max-width:980px){
-  .hero .wrap,.stage,.portal .wrap,.price-grid,.faq .wrap{grid-template-columns:1fr;gap:44px}
-  .index{grid-template-columns:1fr 1fr}.phone{transform:none}.shots{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.why p{grid-column:1/-1}
-  .menu{display:inline-flex}.nav{position:absolute;top:72px;left:16px;right:16px;flex-direction:column;align-items:stretch;background:rgba(7,11,10,.97);border:1px solid var(--edge-s);border-radius:20px;padding:10px;display:none}
+  .hero .wrap,.portal .wrap,.faq .wrap{grid-template-columns:1fr;gap:48px}
+  .shots{grid-template-columns:1fr 1fr}.tiles,.steps3{grid-template-columns:1fr}
+  .menu{display:inline-flex}.nav{position:absolute;top:72px;left:16px;right:16px;flex-direction:column;align-items:stretch;background:rgba(23,29,28,.98);border:1px solid var(--line);border-radius:20px;padding:10px;display:none;box-shadow:var(--shadow)}
   .nav.open{display:flex}.nav a{padding:12px 14px}.nav .btn{margin:6px 0 0}
 }
-@media (max-width:680px){
-  body{font-size:16px}.wrap{padding:0 18px}section{padding:80px 0}.hero{padding:120px 0 64px}
-  .rail{grid-template-columns:1fr;gap:4px}.rail::before,.rail .prog{display:none}
-  .stop{padding:10px 0 10px 30px}.stop::before{top:13px}
-  .aud,.checks,.index{grid-template-columns:1fr}.tabs button{padding:10px 16px;font-size:14px}
-  .plan,.calc{padding:26px}.amount{font-size:52px}.phone{width:280px}
+@media (max-width:700px){
+  body{font-size:17px}.wrap{padding:0 22px}section{padding:84px 0}.hero{padding:118px 0 72px}
+  .seg button{padding:10px 13px;font-size:14px}.lede{font-size:19px}.phone{width:264px}.device::before{width:300px;height:300px}.plan{padding:30px 22px}.amount{font-size:54px}
+  .cta{padding-bottom:84px}.cta-box{padding:52px 22px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(17,22,21,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:600;border-top:1px solid rgba(214,189,134,.25);transition:transform .25s ease}
+  .mbar .btn{padding:10px 16px;font-size:14px}
+  .mbar.off{transform:translateY(110%)}
+  footer{padding-bottom:84px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-
-/* Agents: send Vinto to the broker (audit C8) */
-.agent-ask { margin: 22px auto 0 !important; font-size: 15px !important; color: var(--muted-d); }
-.agent-ask a { color: var(--champagne); text-decoration: underline; text-underline-offset: 3px; }
-/* Phone-only "Book a demo" bar */
-.mbar { display: none; }
-@media (max-width: 700px) {
-  .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-    background: rgba(7, 11, 10, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font-size: 14px; font-weight: 600;
-    border-top: 1px solid rgba(214, 189, 134, .25); transition: transform .25s ease; }
-  .mbar .btn { padding: 10px 16px; font-size: 14px; }
-  .mbar.off { transform: translateY(110%); }
-  footer { padding-bottom: 84px; }
-}
-@media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}.progress{display:none}}
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
-      <a href="#day">How it works</a>
-      <a href="#real">The app</a>
-      <a href="brokers.html">For brokers</a>
+      <a href="#how">How it works</a>
       <a href="#portal">Client portal</a>
-      <a href="#inside">How it’s organized</a>
+      <a href="brokers.html">For brokers</a>
       <a href="#pricing">Pricing</a>
       <a href="support.html">Help</a>
       <a class="btn btn-gold" data-plan="demo" href="#">Book a demo</a>
@@ -251,17 +212,16 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
 
 <main>
 <section class="hero">
-  <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
-      <a class="badge" href="#pricing"><b id="launchTag">January</b> <span id="launchText">Planned for the App Store in January 2027</span></a>
-      <h1>Every deal.<br>Every client.<br><em class="s">Every detail.</em></h1>
-      <p class="lede">Vinto is the daily app for real estate agents and their brokers. It reads the contract, counts down every date, keeps clients in the loop and gets a clean file to broker review.</p>
+    <div class="reveal in">
+      <span class="eyebrow">For real estate brokerages and teams</span>
+      <h1 style="margin-top:18px">Every deal.<br>Every client.<br><em class="s">Every detail.</em></h1>
+      <p class="lede">The daily app for agents and their brokers. It reads the contract, tracks every date and keeps clients in the loop.</p>
       <div class="actions">
         <a class="btn btn-gold" data-plan="demo" href="#">Book a 15-minute demo <span aria-hidden="true">→</span></a>
-        <a class="btn btn-glass" href="#day">See a day with Vinto</a>
+        <a class="btn btn-line" href="portal.html#demo=buyer" target="_blank" rel="noopener">Try the client portal</a>
       </div>
-      <div class="proof"><span>Built with a Georgia brokerage team</span><span>Reads the Georgia contract</span><span>Invite-only and private</span></div>
+      <div class="proof"><span>Reads the Georgia contract</span><span>Private and invite-only</span></div>
     </div>
     <div class="device">
       <div class="phone" id="phone">
@@ -271,172 +231,133 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
           <div class="view" data-view="review"><img src="img/app-people.jpg" alt="The People section of a transaction: client, portal, lender and attorney" width="780" height="1688" loading="lazy"></div>
         </div>
       </div>
-      <div class="seg" role="tablist" aria-label="App screens" id="seg">
-        <button role="tab" aria-selected="true" data-go="today">Today</button>
-        <button role="tab" aria-selected="false" data-go="deal">A transaction</button>
-        <button role="tab" aria-selected="false" data-go="review">People</button>
+      <div class="tour">
+        <span class="tour-label" id="tourLabel">Tap to explore the app</span>
+        <div class="seg fresh" role="tablist" aria-labelledby="tourLabel" id="seg">
+          <button role="tab" aria-selected="true" data-go="today"><i>1</i>Today</button>
+          <button role="tab" aria-selected="false" data-go="deal"><i>2</i>A deal</button>
+          <button role="tab" aria-selected="false" data-go="review"><i>3</i>People</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="strip"><div class="wrap"><span><b>Contracts</b> read while you keep working</span><span><b>Every date</b> counted down, for you to confirm</span><span><b>Property facts</b> from public county records, where available</span><span>Client portal in <b>English and Español</b></span><span><b>Every tool</b> has one home</span></div></div>
-
-<section class="day light" id="day">
+<section class="white" id="how">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">A day with Vinto</span>
-      <h2>From the first coffee to the <em class="s">last signature.</em></h2>
-      <p>Pick a time. This is what an agent’s day looks like when the app does the tracking.</p>
+    <div class="head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Add the contract. <em class="s">Vinto does the rest.</em></h2>
     </div>
-    <div class="rail" role="tablist" aria-label="Times of day" id="rail"><div class="prog" id="prog"></div></div>
-    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="steps3">
+      <div class="step reveal"><span class="n">1</span><h3>Add the signed contract</h3><p>Upload it, scan it or email it in. Vinto reads the price, the parties and every date.</p></div>
+      <div class="step reveal" style="--d:.08s"><span class="n">2</span><h3>Confirm each date</h3><p>Every deadline is counted from the Binding Agreement Date. You check it, and Vinto reminds you before it’s due.</p></div>
+      <div class="step reveal" style="--d:.16s"><span class="n">3</span><h3>Clients stay in the loop</h3><p>Each buyer and seller gets a private link that updates itself. No more “where are we?” texts.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="dark" id="real">
+<section id="real">
   <div class="wrap">
-    <div class="head">
+    <div class="head reveal">
       <span class="eyebrow">The real app</span>
-      <h2>Not a mockup. <em class="s">This is Vinto.</em></h2>
-      <p>These are the app’s own screens with sample data. Four places along the bottom, and every transaction laid out the same way.</p>
+      <h2>Four places. <em class="s">That’s the whole app.</em></h2>
+      <p>The app’s own screens, with sample data.</p>
     </div>
     <div class="shots">
       <figure class="shot reveal"><div><img src="img/app-today.jpg" alt="Today screen" width="780" height="1688" loading="lazy"></div><figcaption><b>Today</b>What needs you, in order.</figcaption></figure>
-      <figure class="shot reveal" style="--d:.07s"><div><img src="img/app-list.jpg" alt="Transactions list" width="780" height="1688" loading="lazy"></div><figcaption><b>Transactions</b>Every deal, with days to closing and what’s next.</figcaption></figure>
-      <figure class="shot reveal" style="--d:.14s"><div><img src="img/app-deal.jpg" alt="A transaction’s overview" width="780" height="1688" loading="lazy"></div><figcaption><b>A transaction</b>A closing ring, and what needs fixing on top.</figcaption></figure>
-      <figure class="shot reveal" style="--d:.21s"><div><img src="img/app-people.jpg" alt="The People section" width="780" height="1688" loading="lazy"></div><figcaption><b>People</b>Client, portal, lender and attorney.</figcaption></figure>
-    </div>
-    <div class="why">
-      <div><b>81%</b><span>of agents say saving time is why they adopt new technology.</span></div>
-      <div><b>63%</b><span>say the learning curve is the biggest thing in their way.</span></div>
-      <p>So Vinto is built to be learned in five minutes: four places, one layout for every deal, and a search box that takes you to anything. <a href="https://www.nar.realtor/newsroom/realtors-adopt-technology-to-save-time-and-improve-the-client-experience-nar-report-finds" target="_blank" rel="noopener">Source: NAR 2026 Technology Report</a></p>
+      <figure class="shot reveal" style="--d:.07s"><div><img src="img/app-list.jpg" alt="Transactions list" width="780" height="1688" loading="lazy"></div><figcaption><b>Transactions</b>Every deal and its next date.</figcaption></figure>
+      <figure class="shot reveal" style="--d:.14s"><div><img src="img/app-deal.jpg" alt="A transaction’s overview" width="780" height="1688" loading="lazy"></div><figcaption><b>A deal</b>Days to closing at a glance.</figcaption></figure>
+      <figure class="shot reveal" style="--d:.21s"><div><img src="img/app-people.jpg" alt="The People section" width="780" height="1688" loading="lazy"></div><figcaption><b>People</b>Client, lender and attorney.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="portal light" id="portal">
+<section class="portal white" id="portal">
   <div class="wrap">
-    <div>
+    <div class="reveal">
       <span class="eyebrow">Client portal</span>
-      <h2 style="margin-top:16px">Your clients stop texting <em class="s">“where are we?”</em></h2>
-      <p style="margin-top:16px;color:var(--muted);font-size:18.5px">Every buyer and seller gets one private link. No app to download and no password to forget. It updates itself from the deal.</p>
+      <h2 style="margin-top:14px">Clients stop texting <em class="s">“where are we?”</em></h2>
+      <p style="margin-top:16px;color:var(--muted);font-size:18.5px">One private link per client. No app, no password.</p>
       <ul class="points">
-        <li><div><b>What happens next</b><span>Each step explained in plain words, with what the client needs to do.</span></div></li>
-        <li><div><b>Countdown and checklist</b><span>Clients tick off their own to-dos. The agent sees it right away.</span></div></li>
-        <li><div><b>Wire-fraud warning built in</b><span>Before money moves, they’re told to call the attorney at a number they already know.</span></div></li>
-        <li><div><b>Never a price or commission</b><span>Dates and next steps only.</span></div></li>
+        <li>What happens next, in plain words</li>
+        <li>A closing countdown and their own checklist</li>
+        <li>A wire-fraud warning before money moves</li>
+        <li>Never a price or commission</li>
       </ul>
       <div class="actions">
         <a class="btn btn-ink" href="portal.html#demo=buyer" target="_blank" rel="noopener">Open a live sample <span aria-hidden="true">→</span></a>
         <a class="btn btn-line" href="portal.html#demo=seller" target="_blank" rel="noopener">Seller view</a>
       </div>
     </div>
-    <div class="browser reveal" aria-hidden="true">
+    <div class="browser reveal" style="--d:.1s" aria-hidden="true">
       <div class="bbar"><i></i><i></i><i></i><span>vintorealty.com/portal</span></div>
       <div class="pv-hero"><small>VINTO · YOUR HOME PORTAL</small><h4>Hi Maya,<br><em>here’s where things stand.</em></h4><div class="count"><b id="count">0</b><span>days to closing</span></div></div>
       <div class="pv-body">
-        <div class="pv-card"><div class="mk">Your timeline</div>
-          <ol class="steps" id="steps"><li>Binding agreement</li><li>Earnest money</li><li>Due diligence ends</li><li>Appraisal</li><li>Closing</li></ol></div>
+        <div><div class="mk">Your timeline</div>
+          <ol class="tl" id="steps"><li>Binding agreement</li><li>Earnest money</li><li>Due diligence ends</li><li>Appraisal</li><li>Closing</li></ol></div>
         <div class="warn"><b>Wire fraud warning:</b> never send money based on an email alone. Call your closing attorney first.</div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="inside" class="light">
+<section id="brokers">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">How it’s organized</span>
-      <h2>Four places. That’s the whole app.</h2>
-      <p>Every tool has one home, and one search finds any of them. No add-ons and no tiers.</p>
+    <div class="head reveal">
+      <span class="eyebrow">For brokers</span>
+      <h2>Files arrive <em class="s">already checked.</em></h2>
     </div>
-    <div class="index">
-      <div class="col reveal"><span class="k">01 · Today</span><h3>What needs you now</h3><ul><li>What is late, due today or needs a fix</li><li>Your next appointments</li><li>Messages drafted for you to send</li></ul></div>
-      <div class="col reveal" style="--d:.07s"><span class="k">02 · Transactions</span><h3>Every deal, laid out the same</h3><ul><li>A closing ring on every deal</li><li>People, documents, dates and money, one tap each</li><li>Broker review built in</li></ul></div>
-      <div class="col reveal" style="--d:.14s"><span class="k">03 · Clients</span><h3>Stay in front of people</h3><ul><li>Buyers, sellers and past clients</li><li>Who to reach this week</li><li>A private portal for every client</li></ul></div>
-      <div class="col reveal" style="--d:.21s"><span class="k">04 · Office</span><h3>Your brokerage and your business</h3><ul><li>Announcements, training and checklists</li><li>Your commission and license dates</li><li>Help, one tap away</li></ul></div>
+    <div class="tiles">
+      <div class="tile reveal"><span class="ic" aria-hidden="true">📋</span><h3>Broker review queue</h3><p>Required documents are checked first. Approve, or send it back with a note.</p></div>
+      <div class="tile reveal" style="--d:.08s"><span class="ic" aria-hidden="true">🔒</span><h3>Private by design</h3><p>Face ID lock. Each agent sees their own deals. Client data is never used to train AI.</p></div>
+      <div class="tile reveal" style="--d:.16s"><span class="ic" aria-hidden="true">🤝</span><h3>Works with your tools</h3><p>Runs alongside the compliance and e-signature tools your office already uses.</p></div>
     </div>
-    <p style="margin-top:28px;color:var(--muted);font-size:16px">Can’t find something? Type it. One search inside the app finds any deal, client or tool. <a href="#" data-plan="demo" style="color:var(--gold);font-weight:600">See it in a 15-minute demo →</a></p>
+    <p class="more reveal"><a class="link" href="brokers.html">More for brokers →</a></p>
   </div>
 </section>
 
-<section class="dark" id="privacy">
+<section id="pricing" class="white">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Private by design</span>
-      <h2>Your clients’ business stays <em class="s">yours.</em></h2>
-      <p>Built for licensed professionals handling other people’s biggest purchase.</p>
-    </div>
-    <div class="checks">
-      <div class="check reveal"><b>Locked with Face ID</b><span>The app hides its screen in the app switcher.</span></div>
-      <div class="check reveal"><b>Each agent sees their own deals</b><span>Brokers see their own office and the files sent to them for review, never another brokerage’s.</span></div>
-      <div class="check reveal"><b>Commission stays private</b><span>Prices and commission never appear on a screen a client can see.</span></div>
-      <div class="check reveal"><b>Never used to train AI</b><span>Wire instructions, bank details and Social Security numbers are kept away from AI, and Vinto’s AI runs under terms that forbid training on what you add.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing" class="light">
-  <div class="wrap">
-    <div class="head center">
+    <div class="head center reveal">
       <span class="eyebrow">Pricing</span>
       <h2>One plan. Every feature.</h2>
-      <p>For brokerages and teams. Month to month, with 30 days' notice to cancel.</p>
     </div>
-    <div class="price-grid">
-      <div class="plan reveal">
-        <span class="tag">Brokerages and teams</span>
-        <div style="margin-top:20px;display:flex;align-items:baseline;gap:10px"><span class="amount">$11.99</span><span class="per">per agent / month</span></div>
-        <p class="per" style="margin-top:8px">Or $119.90 per agent / year (2 months free). Plus a $200 one-time setup. Minimum 3 agents.</p>
-        <div class="note-d" id="status"><b>Planned for January 2027</b>Vinto is in a private pilot with a Georgia brokerage team. Want an early look for your office? Book a demo.</div>
-        <ul>
-          <li>Every Vinto feature for every agent</li>
-          <li>Broker review queue and office view</li>
-          <li>Your office’s checklists, required documents and vendors</li>
-          <li>Setup and agent training included</li>
-          <li>Invite-only: only the agents you approve can join</li>
-        </ul>
-        <a class="btn btn-gold" data-plan="brokerage" href="#">Book a demo for your brokerage <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="calc reveal" style="--d:.08s">
-        <span class="eyebrow">What it costs your office</span>
-        <label for="agents" style="margin-top:14px;font-weight:600;font-size:18px"><span id="n">25</span> agents</label>
-        <output id="total" for="agents">$299.75</output>
-        <span style="color:var(--muted);font-size:15px">per month</span>
-        <input type="range" id="agents" min="3" max="150" value="25" step="1">
-        <div class="rows">
-          <div><span>Per agent, per day</span><b id="perday">$0.40</b></div>
-          <div><span>One-time setup</span><b>$200</b></div>
-          <div><span>Contract</span><b>Month to month</b></div>
-        </div>
-        <p class="fine">Prices in US dollars. Works alongside the compliance tool your brokerage already uses.</p>
-      </div>
+    <div class="plan reveal">
+      <div style="display:flex;align-items:baseline;gap:10px;justify-content:center"><span class="amount">$11.99</span><span class="per">per agent / month</span></div>
+      <p class="per" style="margin-top:10px">Plus a $200 one-time setup. Month to month. Minimum 3 agents.</p>
+      <ul>
+        <li>Every feature for every agent</li>
+        <li>Broker review queue and office view</li>
+        <li>Setup and agent training included</li>
+      </ul>
+      <a class="btn btn-gold" data-plan="brokerage" href="#">Book a demo for your brokerage <span aria-hidden="true">→</span></a>
+      <p class="per" style="margin-top:16px"><a class="link" href="roi.html">See what it saves your office →</a></p>
     </div>
   </div>
 </section>
 
-<section class="faq light">
+<section class="faq">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
-    <div>
-      <details><summary>Who can use Vinto?</summary><p>Licensed real estate agents and brokers at brokerages and teams that sign up. Accounts are invite-only: the broker approves each agent.</p></details>
-      <details><summary>Does it replace our compliance or e-signature tool?</summary><p>No. Vinto is the agent’s daily app and works alongside the tools your brokerage already uses. It prepares Georgia forms with signature boxes for DocuSign and gets a complete file ready for broker review.</p></details>
-      <details><summary>Where do property details come from?</summary><p>From the documents the agent adds and from public county tax records. Vinto is not connected to an MLS.</p></details>
-      <details><summary>Is my data used to train AI?</summary><p>No. The AI that reads contracts runs under commercial terms that forbid training on your data, files named like wire instructions or bank statements are never sent to it, and each agent is asked before it is used. AI can be wrong, so agents confirm every date against the contract.</p></details>
-      <details><summary>What phones does it run on?</summary><p>iPhone. The client portal works in any browser, on any phone or computer.</p></details>
-      <details><summary>Can we cancel?</summary><p>Anytime. Plans are month to month. Your data is yours: ask and we’ll send you a copy or delete it.</p></details>
+    <div class="head reveal"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
+    <div class="reveal">
+      <details><summary>Who can use Vinto?</summary><p>Licensed agents and brokers at brokerages and teams that sign up. Accounts are invite-only: the broker approves each agent.</p></details>
+      <details><summary>Does it replace our compliance tool?</summary><p>No. Vinto is the agent’s daily app and works alongside the tools your brokerage already uses.</p></details>
+      <details><summary>Is my data used to train AI?</summary><p>No. The AI runs under terms that forbid training on your data, and agents confirm every date against the contract.</p></details>
+      <details><summary>Can we cancel?</summary><p>Anytime. Plans are month to month, and your data is yours.</p></details>
     </div>
   </div>
 </section>
 
-<section class="dark cta">
+<section class="cta">
   <div class="wrap">
-    <span class="eyebrow">Ready when you are</span>
-    <h2>See Vinto run your <em class="s">own</em> office.</h2>
-    <p>Fifteen minutes on Zoom or in person in metro Atlanta. Watch a sample contract fill in, dates and all.</p>
-    <div class="actions"><a class="btn btn-gold" data-plan="demo" href="#">Book a 15-minute demo <span aria-hidden="true">→</span></a><a class="btn btn-glass" href="portal.html#demo=buyer" target="_blank" rel="noopener">Try the client portal</a></div>
-    <p class="agent-ask">Are you an agent? <a data-plan="broker" href="#">Email Vinto to your broker</a> or <a data-plan="brokertext" href="#">text it</a>.</p>
+    <div class="cta-box reveal">
+      <span class="eyebrow">Ready when you are</span>
+      <h2>See Vinto run your <em class="s">own</em> office.</h2>
+      <p>Fifteen minutes on Zoom or in person in metro Atlanta.</p>
+      <div class="actions"><a class="btn btn-gold" data-plan="demo" href="#">Book a 15-minute demo <span aria-hidden="true">→</span></a></div>
+      <p class="agent-ask">Are you an agent? <a data-plan="broker" href="#">Email Vinto to your broker</a> or <a data-plan="brokertext" href="#">text it</a>.</p>
+    </div>
   </div>
 </section>
 </main>
@@ -454,8 +375,8 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
-  // Demo and brokerage buttons open an email until booking links exist. Paste links into LINKS.
-  var LINKS = { demo: '', brokerage: '' }, EMAIL = 'support@vintorealty.com';
+  // Fallback links if demo.js can't load: demo and brokerage buttons open an email. demo.js replaces them with the form.
+  var EMAIL = 'support@vintorealty.com';
   var SUBJECT = { demo: 'Vinto demo', brokerage: 'Vinto for my brokerage' };
   var BODY = { demo: 'Hi Hudson,\n\nI’d like a 15-minute Vinto demo.\n\nName:\nBrokerage:\nNumber of agents:\nBest times:\n', brokerage: 'Hi Hudson,\n\nI’d like to see Vinto for our brokerage.\n\nBrokerage name:\nNumber of agents:\nBest phone:\nBest times:\n' };
   // Agents send Vinto to their own broker: the email or text opens on their phone with "To" left for them.
@@ -464,72 +385,29 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
     var p = a.dataset.plan;
     if (p === 'broker') { a.href = 'mailto:?subject=' + encodeURIComponent('An app for our office: Vinto') + '&body=' + encodeURIComponent(FOR_BROKER); return; }
     if (p === 'brokertext') { a.href = 'sms:&body=' + encodeURIComponent(FOR_BROKER); return; }
-    a.href = LINKS[p] || 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(SUBJECT[p]) + '&body=' + encodeURIComponent(BODY[p]);
+    a.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(SUBJECT[p]) + '&body=' + encodeURIComponent(BODY[p]);
   });
-  // Phone bar: hide it while the closing call-to-action is on screen.
-  var mbar = $('#mbar'), ctaSec = $('section.cta');
-  if (mbar && ctaSec && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { mbar.classList.toggle('off', e[0].isIntersecting); }).observe(ctaSec);
   $('#y').textContent = new Date().getFullYear();
 
-  // Launch day: set LIVE to true only after Apple has approved the app. The date alone no longer switches the page.
-  var LIVE = false;
-  var now = new Date(), launch = new Date('2027-01-01T00:00:00-05:00'), offerEnd = new Date('2027-02-20T00:00:00-05:00');
-  if (LIVE && now >= launch) {
-    $('#launchTag').textContent = 'Now live'; $('#launchText').textContent = 'Vinto is on the App Store';
-    $('#status').innerHTML = now < offerEnd
-      ? '<b>Founding brokerage offer</b>Commit by February 19 and prepay 3 months, and the $200 setup fee is waived. Month to month after that.'
-      : '<b>Now on the App Store</b>Book a 15-minute demo for your brokerage and we’ll set up your office.';
+  // Header, scroll progress and a gentle phone drift while scrolling.
+  var top = $('#top'), nav = $('#nav'), menu = $('.menu'), bar = $('#progress'), phone = $('#phone'), ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    top.classList.toggle('stuck', y > 24);
+    // At the very bottom, show anything still waiting to reveal (short screens can't push the last block far enough up).
+    if (y + innerHeight >= document.documentElement.scrollHeight - 4) $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+    if (!still) { bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0); if (y < 900) phone.style.setProperty('--py', (y * -0.06).toFixed(1) + 'px'); }
   }
-
-  var top = $('#top'), nav = $('#nav'), menu = $('.menu');
-  function stick() { top.classList.toggle('stuck', scrollY > 24); } stick(); addEventListener('scroll', stick, { passive: true });
+  onScroll(); addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   menu.addEventListener('click', function () { var o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
 
-  // Hero phone: three screens, rotating until someone picks one.
+  // Hero phone: three screens, rotating until someone taps one of the tour buttons.
   var seg = $('#seg'), views = $$('.view'), order = ['today', 'deal', 'review'], vi = 0, auto = true;
   function show(name) { views.forEach(function (v) { v.classList.toggle('on', v.dataset.view === name); }); $$('button', seg).forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.go === name)); }); vi = order.indexOf(name); }
-  seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { auto = false; show(b.dataset.go); } });
+  seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { auto = false; seg.classList.remove('fresh'); show(b.dataset.go); } });
   if (!still) setInterval(function () { if (auto && !document.hidden) show(order[(vi + 1) % 3]); }, 4200);
-  var phone = $('#phone'), hero = $('.hero');
-  if (!still && matchMedia('(pointer: fine)').matches) {
-    hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); phone.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 14 - 4).toFixed(2) + 'deg'); phone.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 9 + 2).toFixed(2) + 'deg'); });
-    hero.addEventListener('pointerleave', function () { phone.style.removeProperty('--ry'); phone.style.removeProperty('--rx'); });
-  }
-
-  // A day with Vinto
-  function item(dot, t, s, tag, cls) { return '<div class="item"><i class="' + dot + '"></i><div><b>' + t + '</b><span>' + s + '</span></div><em class="' + (cls || '') + '">' + tag + '</em></div>'; }
-  var DAY = [
-    { t: '7:30 AM', k: 'Morning plan', h: 'Start with the three things that matter today.', p: 'Today puts deadlines, showings and follow-ups in one list, in the order they need to happen.', l: ['Deadlines due today sit at the top', 'Leads on day 1, 3 and 7 of follow-up', 'Have the morning brief read aloud on the drive'], m: ['Today', item('r', 'Due diligence ends', '123 Sample Lane', 'Today', 'no') + item('', 'Showing · 48 Magnolia Ct', 'Rivera family · 1:00 PM', '1:00') + item('', 'Call Taylor Brooks', 'New lead · day 3', 'Call')] },
-    { t: '10:00 AM', k: 'New contract', h: 'Add the contract. Get the whole deal back.', p: 'Vinto reads the Georgia purchase agreement and saves the price, the parties and every date, counted from the Binding Agreement Date.', l: ['Blanks and missing initials flagged', 'Intro emails drafted for the lender, attorney and other agent', 'You review and send. Nothing goes out on its own'], m: ['Contract read', item('g', 'Price and parties', 'Saved to the transaction', 'Done', 'ok') + item('g', '7 dates', 'Counted from Nov 30', 'Done', 'ok') + item('r', 'Buyer initials, page 4', 'Fix before you send it on', 'Check', 'no')] },
-    { t: '4:00 PM', k: 'Client update', h: 'The client already knows.', p: 'The private portal moves to the next step by itself, so the “where are we?” text never gets sent.', l: ['What happens next, in plain words', 'A closing countdown and their own checklist', 'A wire-fraud warning before any money moves'], m: ['Maya’s portal', item('g', 'Earnest money', 'Delivered and confirmed', 'Done', 'ok') + item('r', 'Due diligence ends', 'What this means for you', 'Next', 'no') + item('', 'Send your pre-approval letter', 'Checked off by Maya', 'New')] },
-    { t: '6:00 PM', k: 'Broker review', h: 'A clean file, approved the first time.', p: 'Required documents are checked before the file reaches the broker. Approve it, or send it back with a note.', l: ['Every office sets its own required documents', 'A dated history of every decision', 'Brokers see their office, never another brokerage'], m: ['File review', item('g', '48 Magnolia Ct', 'All required documents in', 'Approve', 'ok') + item('r', '123 Sample Lane', 'Missing: seller disclosure', 'Send back', 'no')] }
-  ];
-  var rail = $('#rail'), stage = $('#stage'), prog = $('#prog'), di = 0, dayAuto = true;
-  DAY.forEach(function (d, i) { var b = document.createElement('button'); b.className = 'stop'; b.type = 'button'; b.setAttribute('role', 'tab'); b.innerHTML = '<b>' + d.t + '</b><span>' + d.k + '</span>'; b.addEventListener('click', function () { dayAuto = false; day(i); }); rail.appendChild(b); });
-  function day(i) {
-    di = i; var d = DAY[i];
-    $$('.stop', rail).forEach(function (b, j) { b.setAttribute('aria-selected', String(j === i)); b.classList.toggle('past', j < i); });
-    prog.style.width = (i * 100 / DAY.length) + '%';
-    stage.innerHTML = '<div class="fade"><span class="eyebrow">' + d.t + '</span><h3 style="margin-top:12px">' + d.h + '</h3><p>' + d.p + '</p><ul>' + d.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="mock fade"><div class="mk">' + d.m[0] + '</div>' + d.m[1] + '</div>';
-  }
-  day(0);
-  var dayTimer = null;
-  function dayRun() { if (still || dayTimer) return; dayTimer = setInterval(function () { if (dayAuto && !document.hidden) day((di + 1) % DAY.length); }, 5200); }
-
-  // Agents / Brokers / Clients
-  var WHO = {
-    agents: [['Georgia-native coordinator', 'It reads your contract.', 'Every date saved and counted from the Binding Agreement Date, with a reminder before each one.'], ['Today', 'A plan every morning.', 'Deadlines, showings and follow-ups in the order they need to happen.'], ['Search', 'Find or ask anything in one place.', '“When is financing due on Sample Lane?” gets the date, from the same box that finds a deal.'], ['Client portal', 'One private link per client.', 'A closing countdown, their checklist and what happens next, with no password.']],
-    brokers: [['Review queue', 'Files arrive checked.', 'Required documents are checked first. Approve, or send back with a note.'], ['Office view', 'Every agent’s deals and dates.', 'See what is due across the office without asking anyone.'], ['License in the loop', 'A record of every AI draft.', 'Who approved it and when, in a monthly list for the broker.'], ['Onboarding', 'New agents get a guide.', 'A first deal laid out step by step, with links to your own training files.']],
-    clients: [['One private link', 'No app. No password.', 'Buyers and sellers open their portal from a text or an email.'], ['What happens next', 'Plain words at every step.', 'What the next date means and what they need to do, in English or Español.'], ['Checklist and uploads', 'Their part, made simple.', 'They tick off to-dos and send documents straight to their agent.'], ['After closing', 'A home binder.', 'The papers worth keeping, and a yearly check-in from their agent.']]
-  };
-  var aud = $('#aud'), tabs = $('#tabs');
-  function who(name) {
-    $$('button', tabs).forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.who === name)); });
-    aud.innerHTML = WHO[name].map(function (c, i) { return '<div class="card-d fade" style="animation-delay:' + i * 0.06 + 's"><span class="k">' + c[0] + '</span><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div>'; }).join('');
-    $$('.card-d', aud).forEach(function (t) { t.addEventListener('pointermove', function (e) { var r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
-  }
-  if (tabs && aud) { tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) who(b.dataset.who); }); who('agents'); }
 
   // Portal preview
   var steps = $$('#steps li'), count = $('#count'), ran = false;
@@ -542,17 +420,14 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   }
   setSteps(0);
 
-  // Pricing calculator
-  var agents = $('#agents'), money = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  function calc() { var n = +agents.value; $('#n').textContent = n; $('#total').textContent = money(n * 11.99); $('#perday').textContent = money(11.99 / 30); }
-  agents.addEventListener('input', calc); calc();
-
+  // Phone bar: hide it while the closing call-to-action is on screen.
+  var mbar = $('#mbar'), ctaSec = $('section.cta');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
     $$('.reveal').forEach(function (el) { io.observe(el); });
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) portalRun(); }, { threshold: .3 }).observe($('.browser'));
-    new IntersectionObserver(function (es) { if (es[0].isIntersecting) dayRun(); }, { threshold: .4 }).observe(stage);
-  } else { $$('.reveal').forEach(function (el) { el.classList.add('in'); }); portalRun(); }
+    if (mbar && ctaSec) new IntersectionObserver(function (e) { mbar.classList.toggle('off', e[0].isIntersecting); }).observe(ctaSec);
+  } else { document.documentElement.classList.add('no-io'); portalRun(); }
 })();
 </script>
 <script>
@@ -566,7 +441,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:rgba(255,255,255,
   var ok = !!code && !err;
   var bar = document.createElement('div');
   bar.setAttribute('role', 'status');
-  bar.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:2000;margin:0 auto;max-width:560px;padding:16px 18px;border-radius:16px;font:16px/1.45 Inter,-apple-system,Helvetica,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);' + (ok ? 'background:#0E1513;color:#F4F3EF;border:1px solid rgba(214,189,134,.35)' : 'background:#FFF4F2;color:#5A1A12;border:1px solid #F2C4BC');
+  bar.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:2000;margin:0 auto;max-width:560px;padding:16px 18px;border-radius:16px;font:16px/1.45 Inter,-apple-system,Helvetica,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.25);' + (ok ? 'background:#171D1C;color:#F4F3EF;border:1px solid rgba(214,189,134,.35)' : 'background:#FFF4F2;color:#5A1A12;border:1px solid #F2C4BC');
   var t = document.createElement('b'); t.style.display = 'block'; t.style.marginBottom = '4px';
   t.textContent = ok ? 'Your Vinto account is confirmed.' : 'That link didn’t work.';
   var p = document.createElement('span');
