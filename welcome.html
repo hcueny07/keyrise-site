@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your trial has started · Vinto</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* After Stripe checkout (Dec 5, 2026). Stripe sends people here; the receipt and login setup emails come from
+   stripe-webhook within a minute. Light, self-contained. */
+:root{--line:#E6E8EB;--text:#0E1513;--text2:#4E5552;--gold:#9C7B3C;--goldSoft:#F6EEDD;--blue:#0B6BD3;--soft:#F6F7F9}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--text);font:18px/1.55 "Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:620px;margin:0 auto;padding:22px 22px 80px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:14px;color:var(--text);margin-bottom:56px}
+.brand img{width:30px;height:30px;border-radius:8px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--goldSoft);display:grid;place-items:center;margin-bottom:22px}
+.check::after{content:"";width:22px;height:12px;border-left:4px solid var(--gold);border-bottom:4px solid var(--gold);transform:translateY(-3px) rotate(-45deg)}
+h1{font-size:42px;line-height:1.08;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+.lead{color:var(--text2);font-size:19px;margin:0 0 30px}
+ol{list-style:none;counter-reset:s;padding:0;margin:0;background:var(--soft);border-radius:22px;padding:8px 22px}
+ol li{counter-increment:s;padding:16px 0 16px 46px;position:relative;border-bottom:1px solid var(--line)}
+ol li:last-child{border-bottom:0}
+ol li::before{content:counter(s);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:#0E1513;color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+ol li b{display:block}
+ol li span{color:var(--text2);font-size:16px}
+.fine{color:var(--text2);font-size:15px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
+  <div class="check" aria-hidden="true"></div>
+  <h1>Your free trial has started</h1>
+  <p class="lead">You weren’t charged today. Check your email: we’re sending your receipt and a link to set up your login.</p>
+  <ol>
+    <li><b>Open “Set up your Vinto login”</b><span>Choose your password. The link works once.</span></li>
+    <li><b>Get the app on your iPhone</b><span>The email has the install link.</span></li>
+    <li><b>Sign in</b><span>With the email you just used and your new password.</span></li>
+  </ol>
+  <p class="fine">Nothing in your inbox after a few minutes? Check spam, or write <a href="mailto:support@vintorealty.com">support@vintorealty.com</a>. While you wait: <a href="./#how">watch how it works</a>.</p>
+</div>
+</body>
+</html>

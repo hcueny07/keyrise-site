@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start your free trial · Vinto</title>
+<meta name="description" content="Try Vinto free for 10 days. Card required, $0 today, cancel any time before day 10. No setup fee.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Start a paid 10-day trial (Dec 5, 2026). Hudson: no free accounts; a 10-day trial only with payment set up.
+   This page sends the details to the start-trial function, which opens Stripe's secure checkout. The Vinto login is
+   created only after Stripe confirms the card (stripe-webhook), and then emailed with the receipt.
+   Light look, self-contained (the rest of the site is being restyled light on another branch). */
+:root{--bg:#FFFFFF;--soft:#F6F7F9;--line:#E6E8EB;--text:#0E1513;--text2:#4E5552;--gold:#9C7B3C;--goldSoft:#F6EEDD;--blue:#0B6BD3;--red:#B42318;--green:#256B4C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 "Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 22px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:14px;color:var(--text)}
+.brand img{width:30px;height:30px;border-radius:8px}
+.top a.small{font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+.eyebrow{display:inline-block;background:var(--goldSoft);color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:6px 12px;margin-bottom:14px}
+h1{font-size:46px;line-height:1.06;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+@media (max-width:600px){h1{font-size:36px}}
+.lead{color:var(--text2);font-size:19px;margin:0 0 26px;max-width:30em}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 1px 2px rgba(14,21,19,.04),0 12px 40px rgba(14,21,19,.06)}
+label{display:block;font-size:14px;font-weight:600;color:var(--text2);margin:16px 0 6px}
+label:first-child,.note+label{margin-top:0}
+.office.on{margin-top:6px}
+label small{font-weight:500;color:#8A908D}
+input{width:100%;background:#fff;color:var(--text);border:1px solid #D5D9DD;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,107,211,.18)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:11px;padding:11px 8px;font:inherit;font-size:16px;font-weight:600;color:var(--text2);cursor:pointer}
+.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(14,21,19,.12)}
+.seg button small{display:block;font-size:12px;font-weight:600;color:var(--green)}
+.seats{display:flex;align-items:center;gap:12px}
+.seats button{width:46px;height:46px;border-radius:12px;border:1px solid #D5D9DD;background:#fff;font-size:22px;font-weight:600;cursor:pointer;color:var(--text)}
+.seats output{min-width:2.4em;text-align:center;font-size:20px;font-weight:700}
+.seats span{color:var(--text2);font-size:15px}
+.office{display:none}.office.on{display:block}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:17px 22px;margin-top:22px;font:inherit;font-weight:700;font-size:18px;cursor:pointer;background:#0E1513;color:#fff;transition:transform .08s,opacity .2s}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:default}
+.fine{font-size:14px;color:var(--text2);margin:12px 0 0;text-align:center}
+.err{color:var(--red);font-size:15px;margin-top:12px;min-height:1.2em}
+.note{background:var(--goldSoft);border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:16px;display:none}
+.sum{background:var(--soft);border-radius:22px;padding:24px}
+.sum h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.row:last-of-type{border-bottom:0}
+.row b{white-space:nowrap}
+.today b{color:var(--green)}
+.ticks{list-style:none;padding:0;margin:18px 0 0}
+.ticks li{padding:6px 0 6px 30px;position:relative;font-size:16px;color:var(--text2)}
+.ticks li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{margin-top:60px;color:#8A908D;font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:#8A908D}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
+    <a class="small" href="./#how">Watch how it works</a>
+  </div>
+
+  <div class="grid">
+    <div>
+      <span class="eyebrow">10 days free</span>
+      <h1>Start your free trial</h1>
+      <p class="lead">Every Vinto feature for 10 days. Add a card to start; you aren't charged until day 10, and you can cancel before then.</p>
+
+      <form class="card" id="f" novalidate>
+        <div class="note" id="canceled">No problem, nothing was charged. You can start again whenever you like.</div>
+        <label for="name">Your name</label>
+        <input id="name" autocomplete="name" required maxlength="120">
+        <label for="email">Email <small>(this becomes your Vinto login)</small></label>
+        <input id="email" type="email" autocomplete="email" required maxlength="200">
+
+        <label>Billing</label>
+        <div class="seg" role="radiogroup" aria-label="Billing">
+          <button type="button" role="radio" aria-checked="true" class="on" data-plan="monthly">Monthly<small>&nbsp;</small></button>
+          <button type="button" role="radio" aria-checked="false" data-plan="yearly">Yearly<small>2 months free</small></button>
+        </div>
+
+        <label>Agents <small>(you included)</small></label>
+        <div class="seats">
+          <button type="button" id="minus" aria-label="Fewer agents">−</button>
+          <output id="n" aria-live="polite">1</output>
+          <button type="button" id="plus" aria-label="More agents">+</button>
+          <span id="seatHint">Just me</span>
+        </div>
+
+        <div class="office" id="officeBox">
+          <label for="office">Team or office name <small>(optional)</small></label>
+          <input id="office" autocomplete="organization" maxlength="80" placeholder="e.g. The Rivera Team">
+        </div>
+
+        <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
+
+        <button class="btn" id="go" type="submit">Continue to secure checkout</button>
+        <div class="err" id="err" role="alert"></div>
+        <p class="fine">Card required. $0 today. Cancel anytime before day 10. Payments by Stripe.</p>
+      </form>
+    </div>
+
+    <aside class="sum" aria-live="polite">
+      <h2>Your plan</h2>
+      <div class="row"><span>Vinto, <span id="sPlan">monthly</span></span><b id="sUnit">$11.99 / agent / month</b></div>
+      <div class="row"><span>Agents</span><b id="sSeats">1</b></div>
+      <div class="row today"><span>Due today</span><b>$0.00</b></div>
+      <div class="row"><span>After 10 days</span><b id="sTotal">$11.99 / month</b></div>
+      <div class="row"><span>Setup fee</span><b>None</b></div>
+      <ul class="ticks">
+        <li>Reads the signed contract and lists every date for you to check</li>
+        <li>Reminders before each deadline</li>
+        <li>A private status link for each client</li>
+        <li>Month to month, no minimum number of agents</li>
+      </ul>
+      <p class="fine" style="text-align:left;margin-top:16px">After checkout we email your receipt and a link to set up your login.</p>
+    </aside>
+  </div>
+
+  <footer>
+    <span>© Cueny Ventures LLC</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="support.html">Help</a>
+    <a href="mailto:support@vintorealty.com">support@vintorealty.com</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = 'https://ovwsmktnufozcyaqaqfz.supabase.co/functions/v1/start-trial';
+  var KEY = 'sb_publishable_IvKFJC5hSi_ydgtLY5wk-A_FeJHikgb';
+  var PRICE = { monthly: 1199, yearly: 11990 }, MAX = 50;
+  var plan = 'monthly', seats = 1;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (c) { return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+
+  if (/[?&]canceled=1/.test(location.search)) $('canceled').style.display = 'block';
+  var q = new URLSearchParams(location.search);
+  if (q.get('plan') === 'yearly') plan = 'yearly';
+  var s0 = parseInt(q.get('seats') || '1', 10); if (s0 >= 1 && s0 <= MAX) seats = s0;
+
+  function render() {
+    document.querySelectorAll('.seg button').forEach(function (b) { var on = b.dataset.plan === plan; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    $('n').textContent = seats;
+    $('seatHint').textContent = seats === 1 ? 'Just me' : 'You + ' + (seats - 1) + ' more';
+    $('officeBox').classList.toggle('on', seats > 1);
+    $('minus').disabled = seats <= 1; $('plus').disabled = seats >= MAX;
+    var per = plan === 'yearly' ? 'year' : 'month';
+    $('sPlan').textContent = plan;
+    $('sUnit').textContent = fmt(PRICE[plan]) + ' / agent / ' + per;
+    $('sSeats').textContent = seats;
+    $('sTotal').textContent = fmt(PRICE[plan] * seats) + ' / ' + per;
+  }
+  document.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { plan = b.dataset.plan; render(); }); });
+  $('minus').addEventListener('click', function () { if (seats > 1) { seats--; render(); } });
+  $('plus').addEventListener('click', function () { if (seats < MAX) { seats++; render(); } });
+  render();
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('name').value.trim(), email = $('email').value.trim();
+    $('err').textContent = '';
+    if (!name) { $('err').textContent = 'Please add your name.'; $('name').focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { $('err').textContent = 'That email doesn’t look right.'; $('email').focus(); return; }
+    var btn = $('go'); btn.disabled = true; btn.textContent = 'Opening secure checkout…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, office_name: seats > 1 ? $('office').value.trim() : '', plan: plan, seats: seats, website: $('website').value })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+      if (j && typeof j.url === 'string' && j.url.indexOf('https://checkout.stripe.com/') === 0) { location.href = j.url; return; }
+      throw new Error((j && j.error) || 'Something went wrong. Please try again.');
+    }).catch(function (err) {
+      $('err').textContent = err && err.message && err.message !== 'Failed to fetch' ? err.message : 'We couldn’t reach Vinto. Check your connection and try again.';
+      btn.disabled = false; btn.textContent = 'Continue to secure checkout';
+    });
+  });
+})();
+</script>
+</body>
+</html>
