@@ -1,0 +1,75 @@
+/* Motion effects (Dec 5, 2026). Magic-UI-style effects rebuilt in the Black Card palette, driven by motion-fx.js
+   (Motion, motion.dev, MIT). Restraint: slow, small, transform/opacity only. Everything is static under
+   prefers-reduced-motion. */
+
+/* ---------- 1. Shimmer sweep on the gold buttons ---------- */
+.btn-gold{position:relative;overflow:hidden;isolation:isolate}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,250,232,0) 20%,rgba(255,250,232,.75) 50%,rgba(255,250,232,0) 80%,transparent 100%);
+  transform:translateX(-140%) skewX(-12deg);animation:fx-shimmer 3.6s cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--sd,1.2s)}
+@keyframes fx-shimmer{0%{transform:translateX(-140%) skewX(-12deg)}38%,100%{transform:translateX(330%) skewX(-12deg)}}
+
+/* ---------- 2. Border beam around the black cards ---------- */
+@property --fx-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.fx-beam{position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--fx-a),transparent 0deg,transparent 280deg,rgba(227,196,122,.0) 290deg,rgba(237,212,154,.95) 335deg,#FFF3D1 350deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:fx-spin 7s linear infinite;opacity:.9}
+@keyframes fx-spin{to{--fx-a:360deg}}
+
+/* ---------- 3. Number ticker: digits keep their width while counting ---------- */
+.strip b{font-variant-numeric:tabular-nums}
+
+/* ---------- 4. Blur-fade, word by word, for the big serif headlines ---------- */
+.fx-words .fx-w{display:inline-block;will-change:transform,opacity,filter}
+.fx .fx-words:not(.fx-in) .fx-w{opacity:0;filter:blur(10px);transform:translateY(.28em)}
+/* Chapter headlines: the word reveal replaces the old whole-block fade. */
+.fx .ch h2.fx-words{opacity:1!important;transform:none!important}
+
+/* ---------- 5. Animated beam diagram (chapter 02): three ways in, one Vinto, every date out ---------- */
+.fx-flow{margin-top:30px;max-width:500px}
+.fx-flow svg{display:block;width:100%;height:auto;overflow:visible}
+.fx-flow .src rect,.fx-flow .out rect{fill:#fff;stroke:#E9E4D8;stroke-width:1}
+.fx-flow .src text,.fx-flow .out text{font:500 13.5px Inter,system-ui,sans-serif;fill:#0D0D0D}
+.fx-flow .out text.d{font-weight:600;fill:#9C7A35}
+.fx-flow .base{fill:none;stroke:#E6E0D3;stroke-width:1.5}
+.fx-flow .beam{fill:none;stroke:url(#fxGold);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:16 100;stroke-dashoffset:116;opacity:0}
+.fx-flow.fx-on .beam{opacity:1;animation:fx-flow 2.6s cubic-bezier(.45,0,.25,1) infinite;animation-delay:var(--bd,0s)}
+@keyframes fx-flow{0%{stroke-dashoffset:116}70%,100%{stroke-dashoffset:0}}
+.fx-flow .hub circle.core{fill:#0E0E0E}
+.fx-flow .hub circle.ring{fill:none;stroke:#C9A24B;stroke-width:1.5;opacity:.0;transform-origin:center;transform-box:fill-box}
+.fx-flow.fx-on .hub circle.ring{animation:fx-pulse 2.6s ease-out infinite;animation-delay:.9s}
+@keyframes fx-pulse{0%{opacity:.55;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.55)}}
+.fx .fx-flow .out g{opacity:0;transform:translateX(-8px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.fx .fx-flow.fx-on .out g{opacity:1;transform:none}
+.fx .fx-flow.fx-on .out g:nth-child(1){transition-delay:1.3s}.fx .fx-flow.fx-on .out g:nth-child(2){transition-delay:1.55s}.fx .fx-flow.fx-on .out g:nth-child(3){transition-delay:1.8s}
+
+/* ---------- 6. Marquee of what Vinto does ---------- */
+.fx-marquee{position:relative;overflow:hidden;margin-top:44px;padding:18px 0;border-top:1px solid var(--line,#F0EDE6);border-bottom:1px solid var(--line,#F0EDE6);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.fx-track{display:flex;width:max-content;animation:fx-marquee 60s linear infinite}
+.fx-marquee:hover .fx-track{animation-play-state:paused}
+.fx-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap;font:400 italic 26px/1 var(--serif,'Instrument Serif',serif);color:#0D0D0D}
+.fx-track span::after{content:"";width:6px;height:6px;border-radius:50%;background:#C9A24B;box-shadow:0 0 10px rgba(201,162,75,.6)}
+@keyframes fx-marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Hover lift is done in JS (Motion); keep the card's shadow in step ---------- */
+.fx-lift{will-change:transform}
+
+@media (max-width:980px){
+  .fx-flow{max-width:100%;margin-top:24px}
+  .fx-track span{font-size:21px;gap:20px;padding-right:20px}
+  .fx-marquee{margin-top:34px;padding:14px 0}
+}
+
+/* ---------- Still for people who turn motion off ---------- */
+@media (prefers-reduced-motion:reduce){
+  .btn-gold::after,.fx-beam{animation:none;display:none}
+  .fx-track{animation:none}
+  .fx-marquee{overflow-x:auto}
+  .fx .fx-words .fx-w{opacity:1!important;filter:none!important;transform:none!important}
+  .fx-flow .beam{opacity:0!important;animation:none!important}
+  .fx-flow .hub circle.ring{animation:none!important}
+  .fx .fx-flow .out g{opacity:1!important;transform:none!important}
+}

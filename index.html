@@ -298,6 +298,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   .progress{display:none}.thread i{transform:none}.ch::before{border-color:var(--blue)}.btn:hover{transform:none}
 }
 </style>
+<link rel="stylesheet" href="motion-fx.css">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -338,6 +339,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
       <div><b>1</b><span>Private link per client</span></div>
       <div><b>0</b><span>Setup fee</span></div>
     </div>
+    <div class="fx-marquee" aria-label="What Vinto does: Reads the contract, Every date counted, Reminders before each deadline, A private link for every client, Broker review, Showings and feedback, Open house sign-in, Seller net sheet, Compare offers"><div class="fx-track" aria-hidden="true"><span>Reads the contract</span><span>Every date counted</span><span>Reminders before each deadline</span><span>A private link for every client</span><span>Broker review</span><span>Showings and feedback</span><span>Open house sign-in</span><span>Seller net sheet</span><span>Compare offers</span><span>Reads the contract</span><span>Every date counted</span><span>Reminders before each deadline</span><span>A private link for every client</span><span>Broker review</span><span>Showings and feedback</span><span>Open house sign-in</span><span>Seller net sheet</span><span>Compare offers</span></div></div>
   </div>
 </section>
 
@@ -357,6 +359,41 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
         <p class="num"><b>02</b><span class="label">The turn</span></p>
         <h2>Add the contract <em>once.</em></h2>
         <div class="lines"><p class="ln">Forward it, share it, or scan it.</p><p class="ln">That’s the only typing.</p></div>
+        <div class="fx-flow" role="img" aria-label="Email, iPhone or computer: the contract goes into Vinto and comes out as every date, for you to check.">
+          <svg viewBox="0 0 440 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="fxGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDD49A" stop-opacity="0"/><stop offset=".5" stop-color="#E3C47A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient>
+              <filter id="fxSoft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#140F05" flood-opacity=".08"/></filter>
+            </defs>
+            <path class="base" d="M104 40 C 150 40, 150 120, 176 120"/>
+            <path class="base" d="M104 120 L 176 120"/>
+            <path class="base" d="M104 200 C 150 200, 150 120, 176 120"/>
+            <path class="base" d="M236 120 C 256 120, 256 70, 278 70"/>
+            <path class="base" d="M236 120 L 278 120"/>
+            <path class="base" d="M236 120 C 256 120, 256 170, 278 170"/>
+            <path class="beam" pathLength="100" style="--bd:0s" d="M104 40 C 150 40, 150 120, 176 120"/>
+            <path class="beam" pathLength="100" style="--bd:.25s" d="M104 120 L 176 120"/>
+            <path class="beam" pathLength="100" style="--bd:.5s" d="M104 200 C 150 200, 150 120, 176 120"/>
+            <path class="beam" pathLength="100" style="--bd:1.05s" d="M236 120 C 256 120, 256 70, 278 70"/>
+            <path class="beam" pathLength="100" style="--bd:1.2s" d="M236 120 L 278 120"/>
+            <path class="beam" pathLength="100" style="--bd:1.35s" d="M236 120 C 256 120, 256 170, 278 170"/>
+            <g class="src" filter="url(#fxSoft)">
+              <g><rect x="2" y="20" width="102" height="40" rx="12"/><circle cx="20" cy="40" r="4" fill="#C9A24B"/><text x="32" y="45">Email</text></g>
+              <g><rect x="2" y="100" width="102" height="40" rx="12"/><circle cx="20" cy="120" r="4" fill="#C9A24B"/><text x="32" y="125">iPhone</text></g>
+              <g><rect x="2" y="180" width="102" height="40" rx="12"/><circle cx="20" cy="200" r="4" fill="#C9A24B"/><text x="32" y="205">Computer</text></g>
+            </g>
+            <g class="hub">
+              <circle class="ring" cx="206" cy="120" r="30"/>
+              <circle class="core" cx="206" cy="120" r="30" filter="url(#fxSoft)"/>
+              <image href="img/mark.png" x="192" y="106" width="28" height="28"/>
+            </g>
+            <g class="out" filter="url(#fxSoft)">
+              <g><rect x="278" y="52" width="160" height="36" rx="11"/><text x="290" y="75">Due diligence</text><text class="d" x="428" y="75" text-anchor="end">Jan 20</text></g>
+              <g><rect x="278" y="102" width="160" height="36" rx="11"/><text x="290" y="125">Appraisal</text><text class="d" x="428" y="125" text-anchor="end">Jan 26</text></g>
+              <g><rect x="278" y="152" width="160" height="36" rx="11"/><text x="290" y="175">Closing</text><text class="d" x="428" y="175" text-anchor="end">Feb 19</text></g>
+            </g>
+          </svg>
+        </div>
         <div class="mph" data-copy="add" aria-hidden="true"></div>
       </article>
 
@@ -427,7 +464,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
           <p class="sub">Vinto reads it and lists every date for you to check.</p>
           <div class="cd" style="margin-top:5.6cqw">
             <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div class="tx"><b>Forward the email</b><span>To your own Vinto address</span></div></div>
-            <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div><div class="tx"><b>Share the PDF</b><span>From Mail, Files or DocuSign</span></div></div>
+            <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div><div class="tx"><b>Share the PDF</b><span>From Mail, Files or your e-signature email</span></div></div>
             <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg></div><div class="tx"><b>Scan the pages</b><span>With your iPhone camera</span></div></div>
           </div>
           <div class="bk">
@@ -706,5 +743,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 </script>
 <script src="video.js" defer></script>
 <script src="demo.js" defer></script>
+<script src="vendor/motion.mini.js" defer></script>
+<script src="motion-fx.js" defer></script>
 </body>
 </html>
