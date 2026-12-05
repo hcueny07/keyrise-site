@@ -6,12 +6,14 @@
 <title>Upload a document · Vinto</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Vinto web upload (Dec 4, 2026). The first pilot agent said contracts are "computer work": they arrive by email
    from the coordinator / DocuSign. This page lets an agent sign in on a computer, pick the deal (or start one from
    the contract), drop the PDF, and Vinto reads it, the same way the app does. It talks to Supabase directly:
    password sign-in, the agent's own deals (row-level security), storage upload, then ask-property "process". */
-:root{--bg:#F6F7F9;--panel:#FFFFFF;--panel2:#F6F7F9;--line:#E4E7EC;--text:#0B0F14;--text2:#4A5361;--gold:#8A6A1F;--gold2:#C9A24B;--blue:#0B6BD3;--red:#B42318;--green:#1F7A4D}
+:root{--bg:#FBFAF7;--panel:#FFFFFF;--panel2:#F6F1E6;--line:#F0EDE6;--text:#0D0D0D;--text2:#5B5750;--gold:#9C7A35;--gold2:#C9A24B;--blue:#0B6BD3;--red:#B42318;--green:#2E6B4A}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 "Inter",-apple-system,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--blue)}
@@ -19,20 +21,20 @@ a{color:var(--blue)}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
 .brand{font-weight:800;letter-spacing:.18em;font-size:14px;color:var(--text);text-decoration:none}
 .brand b{color:var(--gold)}
-h1{font-size:40px;line-height:1.1;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
-h1 span{background:linear-gradient(90deg,#3DA9FF,#0B6BD3);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font:400 56px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;margin:0 0 14px}
+h1 span{font-style:italic;color:var(--gold)}
 p.sub{color:var(--text2);margin:0 0 28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 50px -36px rgba(11,15,20,.35)}
+.card{background:var(--panel);border:0;border-radius:24px;padding:26px;box-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06)}
 label{display:block;font-size:14px;font-weight:600;color:var(--text2);margin:14px 0 6px}
-input,select{width:100%;background:#fff;color:var(--text);border:1px solid #D3D8DF;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;outline:none}
+input,select{width:100%;background:#fff;color:var(--text);border:1px solid #E6E0D3;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;outline:none}
 input:focus,select:focus{border-color:#3DA9FF;box-shadow:0 0 0 4px rgba(61,169,255,.18)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 26px;font:inherit;font-weight:700;cursor:pointer;background:#0B0F14;color:#fff;width:100%;margin-top:20px;box-shadow:0 12px 26px -14px rgba(11,15,20,.5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 26px;font:inherit;font-weight:700;cursor:pointer;background:#0E0E0E;color:#fff;width:100%;margin-top:20px;border-radius:16px;box-shadow:0 14px 30px -16px rgba(14,14,14,.6)}
 .btn:active{transform:translateY(1px)}
 .btn[disabled]{opacity:.55;cursor:default}
 .ghost{background:transparent;color:var(--text2);border:1px solid var(--line);border-bottom:1px solid var(--line);width:auto;padding:10px 16px;margin:0;font-size:15px}
 .err{color:var(--red);font-size:15px;margin-top:12px;min-height:1.2em}
-.drop{margin-top:18px;border:2px dashed rgba(61,169,255,.6);border-radius:20px;padding:34px 18px;text-align:center;color:var(--text2);cursor:pointer;transition:background .2s,border-color .2s}
-.drop.on{background:rgba(61,169,255,.08);border-color:var(--blue)}
+.drop{margin-top:18px;border:2px dashed #D9CBA6;border-radius:20px;padding:34px 18px;text-align:center;color:var(--text2);cursor:pointer;transition:background .2s,border-color .2s}
+.drop.on{background:#F6F1E6;border-color:#C9A24B}
 .drop b{display:block;color:var(--text);font-size:19px;margin-bottom:4px}
 .file{margin-top:12px;color:var(--text);font-weight:600}
 .steps{list-style:none;padding:0;margin:18px 0 0}
@@ -47,6 +49,7 @@ input:focus,select:focus{border-color:#3DA9FF;box-shadow:0 0 0 4px rgba(61,169,2
 .note{font-size:14px;color:var(--text2);margin-top:18px}
 .who{font-size:14px;color:var(--text2)}
 .hide{display:none}
+@media (max-width:600px){h1{font-size:44px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>

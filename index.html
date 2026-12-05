@@ -12,168 +12,253 @@
 <meta property="og:url" content="https://vintorealty.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FBFAF7">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vinto","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"The daily app for real estate agents: reads the contract, tracks every date, a private client portal and broker file review.","url":"https://vintorealty.com/","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD","description":"Per agent per month"},"publisher":{"@type":"Organization","name":"Cueny Ventures LLC","url":"https://vintorealty.com/","email":"support@vintorealty.com"}}
 </script>
 <style>
-/* Light storybook (Dec 5, 2026, Hudson: "brighter and easier on the eyes ... white or a light color for the
-   background"). White page, near-black text, black main buttons, gold for the brand and the price, bright blue
-   #3DA9FF for motion (the thread, progress bar, focus) and a deeper blue #0B6BD3 for text links (AA on white).
-   The story is the same: one deal in chapters, a phone that stays put and changes screen. Phone screens are shown
-   whole (object-fit: contain), never cropped. */
-:root{--bg:#FFFFFF;--soft:#F6F7F9;--soft-2:#EEF1F5;--line:#E4E7EC;--ink:#0B0F14;--muted:#4A5361;--dim:#5F6875;--black:#0B0F14;--gold:#C9A24B;--gold-2:#E6CB8A;--gold-deep:#8A6A1F;--blue:#3DA9FF;--blue-2:#8FD0FF;--link:#0B6BD3;--blue-soft:rgba(61,169,255,.12);--blue-glow:rgba(61,169,255,.30);--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit}img{display:block;max-width:100%}p{margin:0}button{font-family:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-h1,h2,h3{margin:0}
-.big{font-weight:800;letter-spacing:-.05em;line-height:.98}
-h2.big{font-size:clamp(40px,6vw,72px)}
-.sub{margin:18px auto 0;max-width:40ch;color:var(--muted);font-size:20px;line-height:1.5}
-.grad{background:linear-gradient(95deg,#3DA9FF,#1E8BEA 45%,#0B6BD3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.gold{color:var(--gold-deep)}
-.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+/* Black Card (Dec 5, 2026). Hudson picked Direction A for the app and the website: a warm white page, white cards
+   with soft shadows, black feature cards with gold, Instrument Serif headlines with one italic gold word, small
+   tracked labels, big serif gold numerals in black strips. Bright blue only for the story thread and motion
+   (#3DA9FF) and text links (#0B6BD3). The page tells one deal as a story; the phone on the right changes screen as
+   you scroll. The phone screens are drawn in the same Black Card language (sample data only). */
+:root{--page:#FBFAF7;--card:#FFFFFF;--ink:#0D0D0D;--ink2:#5B5750;--ink3:#76716A;--label:#8A7F6B;--gold:#9C7A35;--gold-hi:#E3C47A;--gold-a:#EDD49A;--gold-b:#C9A24B;--cream:#F6F1E6;--line:#F0EDE6;--line2:#E6E0D3;--blue:#3DA9FF;--link:#0B6BD3;
+  --shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06);--shadow-lg:0 1px 2px rgba(20,16,8,.05),0 30px 60px -20px rgba(20,16,8,.18);
+  --black:radial-gradient(120% 90% at 100% 0%,#2a2418 0%,#0E0E0E 55%);
+  --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}p{margin:0}button{font-family:inherit}h1,h2,h3,h4{margin:0;font-weight:400}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.serif{font-family:var(--serif);font-weight:400}
+em.g{font-family:var(--serif);font-style:italic;color:var(--gold)}
+.label{font:600 12.5px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--label)}
 .center{text-align:center}
 section{padding:120px 0}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
 
-/* Buttons: black main, white secondary */
-.b3{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:650;font-size:17px;letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;white-space:nowrap;user-select:none}
-.b3:hover{transform:translateY(-2px)}
-.b3:active{transform:translateY(0)}
-.b3-main{background:var(--black);color:#fff!important;box-shadow:0 14px 30px -14px rgba(11,15,20,.55)}
-.b3-main:hover{box-shadow:0 18px 34px -14px rgba(11,15,20,.6),0 0 0 4px var(--blue-soft)}
-.b3-line{background:#fff;color:var(--ink)!important;border-color:var(--line)}
-.b3-line:hover{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
-.b3-sm{padding:10px 18px;font-size:15px}
-.play{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--black);color:#fff}
-.b3-main .play{background:#fff;color:var(--black)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:16px;font:600 17px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:0;white-space:nowrap;transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:#14110A!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -14px rgba(201,162,75,.65)}
+.btn-gold:hover{filter:brightness(1.04)}
+.btn-black{background:#0E0E0E;color:#fff!important;box-shadow:0 14px 30px -16px rgba(14,14,14,.6)}
+.btn-white{background:var(--card);color:var(--ink)!important;box-shadow:var(--shadow)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px rgba(227,196,122,.6)}
+.btn-sm{height:42px;padding:0 18px;font-size:15px;border-radius:999px}
+.play{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0E0E0E;color:var(--gold-hi)}
+.btn-ghost .play{background:var(--gold-hi);color:#14110A}
 .play svg{margin-left:2px}
-.fineprint{margin-top:14px;font-size:14.5px;color:var(--dim)}
 
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--blue),var(--blue-2));z-index:70}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--gold-b),var(--blue));z-index:70}
 
-/* Floating header */
+/* Header */
 .top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;pointer-events:none}
-.bar{pointer-events:auto;width:min(980px,calc(100% - 24px));margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 20px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,15,20,.35)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand img{width:28px;height:28px;border-radius:7px}.brand span{font-weight:700;font-size:14px;letter-spacing:.32em}
-.links{display:flex;gap:2px}.links a{color:var(--muted);text-decoration:none;font-size:15.5px;font-weight:500;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
-.links a:hover{background:var(--soft-2);color:var(--ink)}
+.bar{pointer-events:auto;width:min(1040px,calc(100% - 24px));margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 7px 7px 22px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:999px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand img{width:28px;height:28px;border-radius:7px}.brand span{font-weight:700;font-size:13.5px;letter-spacing:.34em}
+.links{display:flex;gap:2px}.links a{color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{background:var(--cream);color:var(--ink)}
 
-/* The cover */
-.hero{padding:180px 0 90px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-10% -10% auto;height:640px;z-index:-1;background:radial-gradient(520px 320px at 30% 10%,rgba(61,169,255,.16),transparent 70%),radial-gradient(520px 320px at 72% 0%,rgba(201,162,75,.16),transparent 70%)}
-.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
-.kicker i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.hero h1{margin-top:26px;font-size:clamp(48px,9.5vw,124px)}
-.hero .sub{font-size:21px}
-.hero .acts{margin-top:38px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.cue{margin:60px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--dim);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
-.cue i{width:2px;height:48px;border-radius:2px;background:linear-gradient(var(--blue),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* Cover */
+.hero{padding:170px 0 90px}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{margin-top:18px;font:400 clamp(60px,8.2vw,112px)/.95 var(--serif);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .sub{margin-top:22px;max-width:30ch;color:var(--ink2);font-size:21px;line-height:1.5}
+.hero .watch{margin-top:30px}
 
-/* The story: chapters + a phone that stays put */
-.story{padding:20px 0 60px;position:relative}
+/* Black card */
+.bcard{background:var(--black);color:#fff;border-radius:28px;padding:34px;position:relative;overflow:hidden;box-shadow:0 30px 60px -24px rgba(14,14,14,.45)}
+.bcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(227,196,122,.14)}
+.blbl{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi);display:flex;align-items:center;gap:9px}
+.blbl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 12px var(--gold-hi)}
+.bcard h2{margin-top:18px;font:400 44px/1.02 var(--serif);letter-spacing:-.01em}
+.bcard h2 em{font-style:italic;color:var(--gold-hi)}
+.bcard p.dim{margin-top:10px;color:rgba(255,255,255,.66);font-size:16.5px}
+.bcard .btn-gold{width:100%;margin-top:26px}
+.bcard .alt{margin-top:14px;display:flex;justify-content:center}
+.bcard .alt a{color:rgba(255,255,255,.82);font-size:15.5px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.bcard .alt a:hover{color:#fff}
+.bcard .alt .play{width:22px;height:22px;background:var(--gold-hi);color:#14110A}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.ticks li{display:grid;grid-template-columns:26px 1fr;color:rgba(255,255,255,.86);font-size:16px}
+.ticks li::before{content:"";width:13px;height:7px;margin-top:7px;border-left:2px solid var(--gold-hi);border-bottom:2px solid var(--gold-hi);transform:rotate(-45deg)}
+
+/* Black strip of numbers */
+.strip{background:#0E0E0E;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:30px 8px;color:#fff;box-shadow:0 30px 60px -30px rgba(14,14,14,.5)}
+.strip div{text-align:center;padding:0 10px}
+.strip div+div{border-left:1px solid rgba(255,255,255,.1)}
+.strip b{display:block;font:400 54px/1 var(--serif);color:var(--gold-hi)}
+.strip span{display:block;margin-top:10px;font:600 11.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* Story */
+.story{padding:30px 0 40px;position:relative}
 .book{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:70px;align-items:start}
 .chapters{position:relative;padding-left:58px}
-.thread{position:absolute;left:14px;top:0;bottom:0;width:3px;border-radius:3px;background:var(--soft-2)}
-.thread i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(var(--blue-2),var(--blue));transform-origin:top;transform:scaleY(var(--t,0))}
+.thread{position:absolute;left:14px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line2)}
+.thread i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(var(--blue),#7CC4FF);transform-origin:top;transform:scaleY(var(--t,0))}
 .ch{position:relative;min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
-.ch::before{content:"";position:absolute;left:-51px;top:50%;width:17px;height:17px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid #D3D8DF;transition:border-color .4s,box-shadow .4s,background .4s}
-.ch.on::before,.ch.past::before{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 6px var(--blue-soft)}
-.num{font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
-.ch h2{margin-top:14px;font-size:clamp(38px,4.6vw,60px);font-weight:800;letter-spacing:-.05em;line-height:1.02}
-.ch h2 .serif{color:var(--link)}
-.lines{margin-top:20px;display:grid;gap:6px;max-width:30ch}
-.ln{font-size:clamp(20px,1.9vw,23px);line-height:1.45;color:var(--muted)}
-.ln b{color:var(--ink);font-weight:600}
-.ln q{color:var(--ink);font-weight:600;quotes:"“" "”"}
-.more{margin-top:20px;font-weight:600;font-size:17px;color:var(--link);text-decoration:none}.more:hover{text-decoration:underline}
-.ch .acts{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-/* line-by-line reveal as each chapter arrives */
-.js .ch .num,.js .ch h2,.js .ch .ln,.js .ch .more,.js .ch .acts,.js .ch .mph{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .ch.seen .num,.js .ch.seen h2,.js .ch.seen .ln,.js .ch.seen .more,.js .ch.seen .acts,.js .ch.seen .mph{opacity:1;transform:none}
+.ch::before{content:"";position:absolute;left:-51px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--page);border:2px solid #CFC7B6;transition:border-color .4s,box-shadow .4s,background .4s}
+.ch.on::before,.ch.past::before{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 6px rgba(61,169,255,.14)}
+.num{display:flex;align-items:baseline;gap:14px}
+.num b{font:400 30px/1 var(--serif);color:var(--gold-b)}
+.ch h2{margin-top:16px;font:400 clamp(44px,5vw,68px)/1 var(--serif);letter-spacing:-.015em}
+.ch h2 em{font-style:italic;color:var(--gold)}
+.lines{margin-top:20px;display:grid;gap:6px;max-width:32ch}
+.ln{font-size:clamp(19px,1.8vw,22px);line-height:1.5;color:var(--ink2)}
+.ln b,.ln q{color:var(--ink);font-weight:600}
+.ln q{quotes:"“" "”"}
+.more{margin-top:20px;font-weight:600;font-size:16.5px;color:var(--link);text-decoration:none}.more:hover{text-decoration:underline}
+.js .ch .num,.js .ch h2,.js .ch .ln,.js .ch .more,.js .ch .mph{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .ch.seen .num,.js .ch.seen h2,.js .ch.seen .ln,.js .ch.seen .more,.js .ch.seen .mph{opacity:1;transform:none}
 .js .ch.seen h2{transition-delay:.08s}
 .js .ch.seen .ln:nth-child(1){transition-delay:.3s}.js .ch.seen .ln:nth-child(2){transition-delay:.6s}.js .ch.seen .ln:nth-child(3){transition-delay:.9s}
-.js .ch.seen .more,.js .ch.seen .acts{transition-delay:1.1s}
+.js .ch.seen .more{transition-delay:1.1s}
 
-/* The phone */
-.stick{position:sticky;top:calc(50vh - 370px);height:740px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.stick .label{margin-bottom:16px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.stick .label b{color:var(--ink)}
-.phone{position:relative;width:310px;border-radius:50px;padding:10px;background:linear-gradient(160deg,#2C3238,#0B0F14);box-shadow:0 50px 80px -40px rgba(11,15,20,.45),0 0 0 1px rgba(11,15,20,.08)}
-.glow{position:absolute;inset:-70px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(61,169,255,.18),rgba(201,162,75,.08) 60%,transparent);filter:blur(8px)}
-.scr{position:relative;border-radius:41px;overflow:hidden;background:#F4F3EF;aspect-ratio:780/1694;container-type:inline-size}
+/* The phone (bezel like the app mockups) */
+.stick{position:sticky;top:calc(50vh - 360px);height:720px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stick .plabel{margin-bottom:22px}
+.stick .plabel b{color:var(--ink)}
+.phone{position:relative;width:300px;border-radius:50px;box-shadow:0 0 0 10px #0b0b0c,0 0 0 11px #3a3a3a,0 50px 90px -30px rgba(20,16,8,.45)}
+.glow{position:absolute;inset:-80px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(201,162,75,.2),rgba(61,169,255,.06) 65%,transparent)}
+.scr{position:relative;border-radius:50px;overflow:hidden;background:var(--page);aspect-ratio:390/844;container-type:inline-size}
 .scr>*{position:absolute;inset:0;width:100%;height:100%}
-.scr img{object-fit:contain;object-position:top;background:#F4F3EF}
 .scr .s{opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .scr .s.on{opacity:1;transform:none}
 
-/* Built screens: the busy lock screen (chapter 1) and closing day (the end) */
-.lock{background:linear-gradient(170deg,#CFE6FA,#EEF3F8 55%,#F7EEDC);color:var(--ink);padding:13cqw 5cqw 0;text-align:center}
-.lock .t{font-size:20cqw;font-weight:700;letter-spacing:-.04em;line-height:1}
-.lock .d{margin-top:2cqw;font-size:5cqw;color:#3A4450;font-weight:500}
+/* Drawn app screens. 1cqw = 1% of the screen width (390 design px = 100cqw). */
+.a{background:var(--page);color:var(--ink);font-family:var(--sans);padding:0 5.6cqw;overflow:hidden}
+.a .sb{height:13.8cqw;display:flex;justify-content:space-between;align-items:center;padding:3.6cqw 3cqw 0;font:600 4.1cqw var(--sans)}
+.a .sb i{width:6.7cqw;height:3.1cqw;border-radius:1cqw;background:var(--ink)}
+.a .eb{font:500 3.1cqw/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--label);margin-top:3.6cqw}
+.a h5{margin:2cqw 0 0;font:400 11.3cqw/1 var(--serif);letter-spacing:-.02em}
+.a h5 em{font-style:italic;color:var(--gold)}
+.a .sub{font-size:3.85cqw;line-height:1.4;color:var(--ink2);margin-top:2.6cqw}
+.a .sub b{color:var(--ink);font-weight:600}
+.a .bk{background:var(--black);border-radius:7.2cqw;padding:5.6cqw;color:#fff;margin-top:5.6cqw;box-shadow:0 5cqw 10cqw -4cqw rgba(14,14,14,.35)}
+.a .bk .l{font:600 2.8cqw var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi);display:flex;align-items:center;gap:2cqw}
+.a .bk .l::before{content:"";width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 2.6cqw var(--gold-hi)}
+.a .bk h6{margin:3.6cqw 0 0;font:400 8.2cqw/1.05 var(--serif)}
+.a .bk p{font-size:3.6cqw;color:rgba(255,255,255,.62);margin-top:1.6cqw}
+.a .gb{margin-top:5cqw;height:13.3cqw;border-radius:4.1cqw;background:linear-gradient(180deg,var(--gold-a),var(--gold-b));display:flex;align-items:center;justify-content:center;font:600 4.1cqw var(--sans);color:#14110A}
+.a .sh{display:flex;justify-content:space-between;align-items:baseline;margin:6.6cqw 0 3cqw;font:600 3.3cqw var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+.a .sh a{font:500 3.6cqw var(--sans);letter-spacing:0;text-transform:none;color:var(--link);text-decoration:none}
+.a .cd{background:#fff;border-radius:5.6cqw;box-shadow:0 .3cqw .6cqw rgba(20,16,8,.04),0 2.6cqw 7.7cqw rgba(20,16,8,.06)}
+.a .it{display:flex;align-items:center;gap:3.6cqw;padding:4.1cqw 4.6cqw}
+.a .it+.it{border-top:1px solid var(--line)}
+.a .ic{width:10.3cqw;height:10.3cqw;border-radius:3.1cqw;background:var(--cream);display:grid;place-items:center;flex:none;color:var(--gold)}
+.a .ic svg{width:5.4cqw;height:5.4cqw}
+.a .tx{flex:1;min-width:0}
+.a .tx b{display:block;font:600 4.1cqw/1.25 var(--sans);letter-spacing:-.01em}
+.a .tx span{display:block;font-size:3.45cqw;color:var(--ink3);margin-top:.8cqw}
+.a .tx s{color:var(--ink3);text-decoration-color:rgba(118,113,106,.5)}
+.a .wh{font:600 3.1cqw var(--sans);color:var(--gold);background:var(--cream);padding:1.5cqw 2.6cqw;border-radius:99px;white-space:nowrap}
+.a .wh.k{background:#0E0E0E;color:var(--gold-hi)}
+.a .wh.ok{background:#EEF4EF;color:#2E6B4A}
+.a .chip{display:inline-block;font:600 2.7cqw var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:1.3cqw 2.3cqw;border-radius:99px;background:#0E0E0E;color:var(--gold-hi)}
+.a .chip.l{background:var(--cream);color:#8A6A1F}
+.a .back{display:flex;align-items:center;gap:1.5cqw;font:500 3.85cqw var(--sans);color:var(--ink2);margin-top:2cqw}
+.a .ad{font:400 11.8cqw/.98 var(--serif);margin-top:3.6cqw;letter-spacing:-.02em}
+.a .mt{font:500 3.3cqw var(--sans);color:var(--ink3);margin-top:2.6cqw;letter-spacing:.04em;text-transform:uppercase}
+.a .st{display:flex;margin-top:4.6cqw;background:#0E0E0E;border-radius:5.6cqw;padding:4.1cqw 1cqw;color:#fff}
+.a .st div{flex:1;text-align:center}
+.a .st div+div{border-left:1px solid rgba(255,255,255,.1)}
+.a .st b{display:block;font:400 7.7cqw/1 var(--serif);color:var(--gold-hi)}
+.a .st span{display:block;font:500 2.8cqw var(--sans);color:rgba(255,255,255,.6);margin-top:1.5cqw;letter-spacing:.06em;text-transform:uppercase}
+.a .tb{position:absolute;left:4.6cqw;right:4.6cqw;bottom:6.6cqw;height:16.9cqw;border-radius:8.5cqw;background:#0E0E0E;display:flex;align-items:center;justify-content:space-around;padding:0 2cqw;box-shadow:0 4cqw 8cqw rgba(0,0,0,.22)}
+.a .tb div{display:flex;flex-direction:column;align-items:center;gap:1cqw;font:500 2.7cqw var(--sans);color:rgba(255,255,255,.5)}
+.a .tb div svg{width:5.4cqw;height:5.4cqw}
+.a .tb div.on{color:var(--gold-hi)}
+.a .tb .pl{width:12.8cqw;height:12.8cqw;border-radius:50%;background:linear-gradient(180deg,var(--gold-a),var(--gold-b));display:grid;place-items:center;color:#14110A;font:300 8cqw/1 var(--sans);box-shadow:0 0 0 1cqw #0E0E0E}
+.a .srch{margin-top:3cqw;height:12.3cqw;border-radius:4.1cqw;background:#fff;box-shadow:0 .3cqw .6cqw rgba(20,16,8,.04),0 2.6cqw 7.7cqw rgba(20,16,8,.06);display:flex;align-items:center;gap:2.6cqw;padding:0 4.1cqw;font-size:3.85cqw;color:var(--ink)}
+.a .srch svg{width:4.6cqw;height:4.6cqw;color:var(--ink3);flex:none}
+.a .bub{margin:5cqw 0 0 auto;max-width:80%;background:#0E0E0E;color:#fff;border-radius:5cqw 5cqw 1.5cqw 5cqw;padding:3.6cqw 4.1cqw;font-size:3.85cqw;line-height:1.4}
+.a .ans{margin-top:4.1cqw;padding:4.6cqw}
+.a .ans .k{font:600 2.8cqw var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
+.a .ans p{margin-top:2cqw;font-size:4.1cqw;line-height:1.45}
+.a .ans p b{font-weight:600}
+.a .ans .src{margin-top:3.6cqw;display:flex;align-items:center;gap:2cqw;font-size:3.3cqw;color:var(--ink3);padding-top:3.1cqw;border-top:1px solid var(--line)}
+.a .ans .src i{width:2cqw;height:2cqw;border-radius:50%;background:var(--gold-b)}
+.a .bar2{height:1.5cqw;border-radius:1cqw;background:rgba(255,255,255,.12);margin-top:4.1cqw;overflow:hidden}
+.a .bar2 i{display:block;height:100%;width:72%;border-radius:inherit;background:linear-gradient(90deg,var(--gold-b),var(--gold-a))}
+.a .btns{display:flex;gap:2cqw;margin-top:3.6cqw}
+.a .btns span{flex:1;height:9.7cqw;border-radius:3.1cqw;display:grid;place-items:center;font:600 3.45cqw var(--sans);background:var(--cream);color:var(--ink)}
+.a .btns span.k{background:#0E0E0E;color:#fff}
+.a .tags{display:flex;flex-wrap:wrap;gap:1.5cqw;margin-top:2.6cqw}
+.a .tags span{font:500 2.9cqw var(--sans);padding:1.2cqw 2.3cqw;border-radius:99px;background:var(--page);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2)}
+.a .tags span.x{background:#FBEDEA;box-shadow:none;color:#9A2B1E}
+.a .tags span.y::before{content:"✓ ";color:#2E6B4A}
+
+/* Lock screen (chapter 1) */
+.lock{background:linear-gradient(175deg,#E9E1D0,#F6F1E6 45%,#FBFAF7);color:var(--ink);padding:16cqw 5cqw 0;text-align:center}
+.lock .t{font:400 23cqw/1 var(--serif);letter-spacing:-.02em}
+.lock .d{margin-top:1.5cqw;font:500 4.1cqw var(--sans);color:var(--ink2)}
 .notes{margin-top:9cqw;display:grid;gap:2.6cqw;text-align:left}
-.note{background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border-radius:5.5cqw;padding:3.4cqw 4cqw;font-size:4.1cqw;line-height:1.3;color:var(--ink);box-shadow:0 2cqw 5cqw -3cqw rgba(11,15,20,.25)}
-.note small{display:flex;justify-content:space-between;font-size:3.4cqw;color:#5F6875;font-weight:600;margin-bottom:.8cqw;text-transform:uppercase;letter-spacing:.04em}
+.note{background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border-radius:5.6cqw;padding:3.4cqw 4.1cqw;font-size:3.85cqw;line-height:1.3;color:var(--ink);box-shadow:0 2cqw 5cqw -3cqw rgba(20,16,8,.25)}
+.note small{display:flex;justify-content:space-between;font-size:3cqw;color:var(--ink3);font-weight:600;margin-bottom:.8cqw;text-transform:uppercase;letter-spacing:.06em}
 .js .s.on .note{animation:pop .5s cubic-bezier(.2,.8,.2,1.2) both}
 .js .s.on .note:nth-child(2){animation-delay:.25s}.js .s.on .note:nth-child(3){animation-delay:.5s}.js .s.on .note:nth-child(4){animation-delay:.75s}.js .s.on .note:nth-child(5){animation-delay:1s}
 @keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
-.closed{background:radial-gradient(90% 50% at 50% 28%,rgba(201,162,75,.18),transparent 70%),#FFFFFF;color:var(--ink);padding:20cqw 7cqw 0;text-align:center}
-.closed .ring{width:30cqw;height:30cqw;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#fff;box-shadow:0 0 0 3cqw rgba(201,162,75,.14)}
-.closed .ring svg{width:14cqw;height:14cqw}
-.closed .k{margin-top:9cqw;font-size:3.8cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
-.closed h4{margin:2cqw 0 0;font-size:9.5cqw;font-weight:800;letter-spacing:-.04em;line-height:1.05}
-.closed .when{margin-top:1.6cqw;font-size:4.4cqw;color:var(--muted)}
-.closed ul{list-style:none;margin:10cqw 0 0;padding:0;display:grid;gap:3cqw;text-align:left}
-.closed li{display:flex;align-items:center;gap:3cqw;padding:3.6cqw 4cqw;border-radius:4.5cqw;background:var(--soft);font-size:4.2cqw}
-.closed li::before{content:"✓";flex:none;display:grid;place-items:center;width:6.5cqw;height:6.5cqw;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:3.6cqw}
 
-/* Phone copies inside chapters, for narrow screens only */
+/* Closing day (the end) */
+.closed{background:var(--black);color:#fff;padding:24cqw 7cqw 0;text-align:center}
+.closed .ring{width:28cqw;height:28cqw;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:#14110A;box-shadow:0 0 0 3cqw rgba(227,196,122,.12),0 0 16cqw rgba(227,196,122,.3)}
+.closed .ring svg{width:13cqw;height:13cqw}
+.closed .k{margin-top:9cqw;font:600 3.1cqw var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi)}
+.closed h4{margin-top:2.6cqw;font:400 11cqw/1 var(--serif)}
+.closed .when{margin-top:2cqw;font-size:4.1cqw;color:rgba(255,255,255,.62)}
+.closed ul{list-style:none;margin:10cqw 0 0;padding:0;display:grid;gap:2.6cqw;text-align:left}
+.closed li{display:flex;align-items:center;gap:3cqw;padding:3.8cqw 4.1cqw;border-radius:4.6cqw;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-size:3.85cqw}
+.closed li::before{content:"✓";flex:none;display:grid;place-items:center;width:6.2cqw;height:6.2cqw;border-radius:50%;background:var(--gold-hi);color:#14110A;font-weight:800;font-size:3.3cqw}
+
 .mph{display:none}
 
 /* Pricing */
-#pricing{background:var(--soft)}
-.toggle{margin:28px auto 0;display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line)}
-.toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;cursor:pointer}
-.toggle button[aria-pressed=true]{background:var(--black);color:#fff}
-.toggle small{margin-left:6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--link)}
-.toggle button[aria-pressed=true] small{color:var(--blue-2)}
-.plan{margin:36px auto 0;max-width:440px;text-align:left;border-radius:28px;padding:36px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(11,15,20,.35);position:relative}
-.plan::before{content:"";position:absolute;left:36px;right:36px;top:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold-2),var(--gold))}
-.plan .k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
-.plan .amt{margin-top:12px;font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1}.plan .amt small{font-size:17px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
-.plan .one{margin-top:10px;color:var(--muted);font-size:16.5px}
-.plan ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:9px;font-size:16.5px}
-.plan li{display:grid;grid-template-columns:26px 1fr}.plan li::before{content:"✓";font-weight:800;color:var(--blue)}
-.plan .b3{width:100%}
-.plan .fineprint{text-align:center;font-size:13.5px}
-.office{margin-top:22px;color:var(--muted);font-size:16px}.office a{color:var(--link);font-weight:600;text-decoration:none}.office a:hover{text-decoration:underline}
+.pgrid{display:grid;grid-template-columns:1fr 460px;gap:64px;align-items:center}
+.pgrid h2{font:400 clamp(52px,6vw,84px)/.98 var(--serif);letter-spacing:-.02em}
+.pgrid h2 em{font-style:italic;color:var(--gold)}
+.pgrid .sub{margin-top:20px;max-width:28ch;color:var(--ink2);font-size:20px}
+.toggle{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);margin-top:22px}
+.toggle button{border:0;background:transparent;color:rgba(255,255,255,.62);font:600 14.5px var(--sans);padding:9px 16px;border-radius:11px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:#fff;color:#0E0E0E}
+.toggle small{margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--gold-hi)}
+.toggle button[aria-pressed=true] small{color:var(--gold)}
+.amt{margin-top:22px;font:400 92px/.9 var(--serif);color:var(--gold-hi);letter-spacing:-.02em}
+.amt small{font:500 17px var(--sans);color:rgba(255,255,255,.62);letter-spacing:0;margin-left:6px}
+.bcard .fine{margin-top:12px;text-align:center;font-size:14px;color:rgba(255,255,255,.55)}
+.office{margin-top:22px;color:var(--ink2);font-size:16px}.office a{color:var(--link);font-weight:600;text-decoration:none}.office a:hover{text-decoration:underline}
 
 /* FAQ */
-.ftabs{margin:28px auto 0;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.ftabs button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;cursor:pointer}
-.ftabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,15,20,.12)}
-.qs{margin:30px auto 0;max-width:740px;display:grid;gap:10px;text-align:left}
-details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;transition:border-color .2s,box-shadow .2s}
-details:hover,details[open]{border-color:rgba(61,169,255,.55);box-shadow:0 0 0 4px var(--blue-soft)}
+.fhead h2{font:400 clamp(48px,5.6vw,76px)/1 var(--serif);letter-spacing:-.02em}
+.fhead h2 em{font-style:italic;color:var(--gold)}
+.ftabs{margin:28px auto 0;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:14px;background:#F1EEE7}
+.ftabs button{border:0;background:transparent;color:var(--ink3);font:500 15px var(--sans);padding:9px 18px;border-radius:11px;cursor:pointer}
+.ftabs button[aria-selected=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.qs{margin:30px auto 0;max-width:760px;display:grid;gap:12px;text-align:left}
+details{background:#fff;border-radius:20px;padding:20px 24px;box-shadow:var(--shadow);transition:box-shadow .2s}
+details[open]{box-shadow:var(--shadow-lg)}
 summary{cursor:pointer;list-style:none;font-size:17.5px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--link);font-size:22px;line-height:1;transition:transform .2s}
+summary::after{content:"+";font:400 28px/0.8 var(--serif);color:var(--gold-b);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{margin-top:10px;color:var(--muted);font-size:16.5px;max-width:65ch}
+details p{margin-top:10px;color:var(--ink2);font-size:16.5px;max-width:65ch}
 
-/* Closing call */
-.last{padding:110px 0 130px;text-align:center}
+/* Closing card */
+.last{padding:40px 0 120px}
+.last .bcard{padding:64px 40px;text-align:center}
+.last .bcard h2{font-size:clamp(48px,6vw,80px);margin-top:20px}
+.last .blbl{justify-content:center}
 .last .acts{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.last .bcard .btn-gold{width:auto;margin-top:0}
+.last .fine{margin-top:16px;color:rgba(255,255,255,.55);font-size:14.5px}
 
-footer{background:var(--soft);border-top:1px solid var(--line);color:var(--muted);padding:34px 0 44px;font-size:14.5px}
+footer{border-top:1px solid var(--line2);color:var(--ink3);padding:34px 0 44px;font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--link)}
 
@@ -184,26 +269,33 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 .mbar{display:none}
 @media (max-width:980px){
   .links{display:none}
+  .hgrid,.pgrid{grid-template-columns:1fr;gap:40px}
   .book{grid-template-columns:1fr}.stick{display:none}
-  .chapters{padding-left:44px}.thread{left:10px}.ch::before{left:-41px;top:46px;margin-top:0}
+  .chapters{padding-left:42px}.thread{left:9px}.ch::before{left:-40px;top:50px;margin-top:0}
   .ch{min-height:0;padding:52px 0}
-  .mph{display:block;margin-top:30px;width:min(270px,76vw);border-radius:44px;padding:9px;background:linear-gradient(160deg,#2C3238,#0B0F14);box-shadow:0 40px 60px -36px rgba(11,15,20,.45)}
-  .mph .scr{border-radius:36px}.mph .scr .s{opacity:1;transform:none}
+  .mph{display:block;margin:34px 0 10px 10px;width:min(262px,72vw);border-radius:44px;box-shadow:0 0 0 9px #0b0b0c,0 0 0 10px #3a3a3a,0 40px 60px -30px rgba(20,16,8,.45)}
+  .mph .scr{border-radius:44px}.mph .scr .s{opacity:1;transform:none}
+  .strip{grid-template-columns:1fr 1fr;row-gap:26px}.strip div:nth-child(3){border-left:0}
 }
 @media (max-width:700px){
-  body{font-size:17px}.wrap{padding:0 20px}section{padding:84px 0}.hero{padding:130px 0 50px}
-  .hero .sub,.sub{font-size:18px}.ln{font-size:19px}
-  .hero .acts .b3{width:100%}
-  .plan{padding:30px 24px}.plan .amt{font-size:54px}
-  .bar{padding-left:14px}.bar .b3-sm{padding:9px 14px;font-size:14px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);font-size:15px;font-weight:600;border-top:1px solid var(--line);transition:transform .25s ease}
-  .mbar.off{transform:translateY(110%)}
-  footer{padding-bottom:90px}
+  body{font-size:17px}.wrap{padding:0 20px}section{padding:84px 0}.hero{padding:120px 0 56px}
+  .hero h1{font-size:64px}.hero .sub{font-size:18.5px}
+  .bcard{padding:26px 22px;border-radius:26px}.bcard h2{font-size:38px}
+  .strip b{font-size:44px}
+  .ch h2{font-size:46px}.ln{font-size:18.5px}
+  .amt{font-size:76px}
+  .last .bcard{padding:44px 22px}.last .acts .btn{width:100%}
+  .bar{padding-left:16px}
+  .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:#0E0E0E;color:#fff;font:600 15px var(--sans);box-shadow:0 16px 30px rgba(0,0,0,.25);transition:transform .25s ease}
+  .mbar span{color:var(--gold-hi)}
+  .mbar .btn{height:42px}
+  .mbar.off{transform:translateY(150%)}
+  footer{padding-bottom:100px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}html{scroll-behavior:auto}
-  .reveal,.js .ch .num,.js .ch h2,.js .ch .ln,.js .ch .more,.js .ch .acts,.js .ch .mph{opacity:1;transform:none}
-  .progress{display:none}.thread i{transform:none}.ch::before{border-color:var(--blue)}.b3:hover{transform:none}.cue i{display:none}
+  .reveal,.js .ch .num,.js .ch h2,.js .ch .ln,.js .ch .more,.js .ch .mph{opacity:1;transform:none}
+  .progress{display:none}.thread i{transform:none}.ch::before{border-color:var(--blue)}.btn:hover{transform:none}
 }
 </style>
 </head>
@@ -215,25 +307,37 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
     <nav class="links" aria-label="Main">
       <a href="#story">The story</a>
       <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq">Questions</a>
       <a href="brokers.html">For brokers</a>
     </nav>
-    <a class="b3 b3-main b3-sm" href="start.html">Start free trial</a>
+    <a class="btn btn-black btn-sm" href="start.html">Start free trial</a>
   </div>
 </header>
 
 <main>
 <section class="hero">
-  <div class="wrap">
-    <span class="kicker"><i aria-hidden="true"></i>The daily app for real estate agents</span>
-    <h1 class="big">Every deal.<br><span class="grad">Vinto</span> tracks it.</h1>
-    <p class="sub">Add the contract once. Vinto keeps every date, every client and every detail on track.</p>
-    <div class="acts">
-      <a class="b3 b3-main" href="start.html">Start your 10-day free trial</a>
-      <a class="b3 b3-line" data-watch href="video/vinto-how-to.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a>
+  <div class="wrap hgrid">
+    <div>
+      <p class="label">The daily app for real estate agents</p>
+      <h1>Every deal,<br><em>handled.</em></h1>
+      <p class="sub">Add the contract once. Vinto keeps every date, every client and every detail on track.</p>
+      <div class="watch"><a class="btn btn-white" data-watch href="video/vinto-how-to.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a></div>
     </div>
-    <p class="fineprint">Card required. $0 today. Cancel anytime before day 10.</p>
-    <a class="cue" href="#story" aria-label="Start the story"><span>Scroll to begin</span><i aria-hidden="true"></i></a>
+    <div class="bcard">
+      <p class="blbl">10 days free</p>
+      <h2>Start your <em>free trial</em></h2>
+      <p class="dim">Every feature. Card required, $0 today. Cancel anytime before day 10.</p>
+      <a class="btn btn-gold" href="start.html">Start your 10-day free trial</a>
+      <p class="alt"><a href="#pricing">$11.99 per agent a month · No setup fee</a></p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="strip reveal">
+      <div><b>10</b><span>Days free</span></div>
+      <div><b>$0</b><span>Due today</span></div>
+      <div><b>1</b><span>Private link per client</span></div>
+      <div><b>0</b><span>Setup fee</span></div>
+    </div>
   </div>
 </section>
 
@@ -243,68 +347,68 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
       <div class="thread" aria-hidden="true"><i id="thread"></i></div>
 
       <article class="ch" data-s="busy">
-        <p class="num">Chapter 1 · Before</p>
-        <h2>Your deal lives in <span class="serif">twelve places.</span></h2>
+        <p class="num"><b>01</b><span class="label">Before</span></p>
+        <h2>Your deal lives in <em>twelve places.</em></h2>
         <div class="lines"><p class="ln">Dates in a text thread.</p><p class="ln">The contract in your email.</p><p class="ln">A client asking, <b>“where are we?”</b></p></div>
         <div class="mph" data-copy="busy" aria-hidden="true"></div>
       </article>
 
-      <article class="ch" data-s="list">
-        <p class="num">Chapter 2 · The turn</p>
-        <h2>Add the contract <span class="serif">once.</span></h2>
+      <article class="ch" data-s="add">
+        <p class="num"><b>02</b><span class="label">The turn</span></p>
+        <h2>Add the contract <em>once.</em></h2>
         <div class="lines"><p class="ln">Forward it, share it, or scan it.</p><p class="ln">That’s the only typing.</p></div>
-        <div class="mph" data-copy="list" aria-hidden="true"></div>
+        <div class="mph" data-copy="add" aria-hidden="true"></div>
       </article>
 
       <article class="ch" data-s="dates">
-        <p class="num">Chapter 3</p>
-        <h2>Vinto <span class="serif">reads it.</span></h2>
+        <p class="num"><b>03</b><span class="label">The reading</span></p>
+        <h2>Vinto <em>reads it.</em></h2>
         <div class="lines"><p class="ln">Every date, counted from the Binding Agreement Date.</p><p class="ln"><b>Due diligence. Financing. Appraisal. Closing.</b></p></div>
         <div class="mph" data-copy="dates" aria-hidden="true"></div>
       </article>
 
       <article class="ch" data-s="today">
-        <p class="num">Chapter 4</p>
-        <h2>You confirm. <span class="serif">Vinto reminds.</span></h2>
-        <div class="lines"><p class="ln">Check each date against the contract.</p><p class="ln">Each morning, Today shows what needs you.</p></div>
+        <p class="num"><b>04</b><span class="label">Every morning</span></p>
+        <h2>You confirm. <em>Vinto reminds.</em></h2>
+        <div class="lines"><p class="ln">Check each date against the contract.</p><p class="ln">Today shows what needs you.</p></div>
         <div class="mph" data-copy="today" aria-hidden="true"></div>
       </article>
 
       <article class="ch" data-s="ask">
-        <p class="num">Chapter 5</p>
-        <h2>Ask <span class="serif">anything.</span></h2>
+        <p class="num"><b>05</b><span class="label">Answers</span></p>
+        <h2>Ask <em>anything.</em></h2>
         <div class="lines"><p class="ln"><q>When is the inspection deadline?</q></p><p class="ln">Answers come from your own documents.</p></div>
         <div class="mph" data-copy="ask" aria-hidden="true"></div>
       </article>
 
       <article class="ch" data-s="portal">
-        <p class="num">Chapter 6</p>
-        <h2>Your client <span class="serif">stops asking.</span></h2>
+        <p class="num"><b>06</b><span class="label">Your client</span></p>
+        <h2>Your client <em>stops asking.</em></h2>
         <div class="lines"><p class="ln">One private link. No app, no password.</p><p class="ln">What happens next, in plain words.</p></div>
         <a class="more" href="portal.html#demo=buyer" target="_blank" rel="noopener">Open a live sample →</a>
         <div class="mph" data-copy="portal" aria-hidden="true"></div>
       </article>
 
       <article class="ch" data-s="broker">
-        <p class="num">Chapter 7</p>
-        <h2>Bring your <span class="serif">office along.</span></h2>
+        <p class="num"><b>07</b><span class="label">Your office</span></p>
+        <h2>Bring your <em>office along.</em></h2>
         <div class="lines"><p class="ln">Try it on your own deals first.</p><p class="ln">Your broker gets files already checked.</p></div>
         <a class="more" href="brokers.html">For brokers →</a>
         <div class="mph" data-copy="broker" aria-hidden="true"></div>
       </article>
 
       <article class="ch" data-s="closed" id="the-end">
-        <p class="num">The end</p>
-        <h2>Closing day. <span class="serif">Nothing missed.</span></h2>
+        <p class="num"><b>08</b><span class="label">The end</span></p>
+        <h2>Closing day. <em>Nothing missed.</em></h2>
         <div class="lines"><p class="ln">Every date confirmed. Every client informed.</p></div>
-        <div class="acts"><a class="b3 b3-main" href="start.html">Start your 10-day free trial</a><a class="b3 b3-line" data-watch href="video/vinto-how-to.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a></div>
         <div class="mph" data-copy="closed" aria-hidden="true"></div>
       </article>
     </div>
 
     <div class="stick" aria-hidden="true">
-      <p class="label" id="label"><b>Chapter 1</b> of 7</p>
+      <p class="label plabel" id="label"><b>Chapter 1</b> of 7</p>
       <div class="phone"><div class="glow"></div><div class="scr" id="scr">
+
         <div class="s lock on" data-s="busy">
           <div class="t">9:41</div><div class="d">Sunday, November 29</div>
           <div class="notes">
@@ -315,15 +419,119 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
             <div class="note"><small><span>Messages</span><span>2h</span></small><b>Maya Rivera</b><br>Where are we?</div>
           </div>
         </div>
-        <img class="s" data-s="list" src="img/light-add.jpg" alt="" width="780" height="1696" loading="lazy">
-        <img class="s" data-s="dates" src="img/light-dates.jpg" alt="" width="780" height="1696" loading="lazy">
-        <img class="s" data-s="today" src="img/light-today.jpg" alt="" width="780" height="1696" loading="lazy">
-        <img class="s" data-s="ask" src="img/light-ask.jpg" alt="" width="780" height="1696" loading="lazy">
-        <img class="s" data-s="portal" src="img/light-portal.jpg" alt="" width="780" height="1694" loading="lazy">
-        <img class="s" data-s="broker" src="img/light-office.jpg" alt="" width="780" height="1696" loading="lazy">
+
+        <div class="s a" data-s="add">
+          <div class="sb">9:41<i></i></div>
+          <p class="eb">New deal</p>
+          <h5>Add the <em>contract</em></h5>
+          <p class="sub">Vinto reads it and lists every date for you to check.</p>
+          <div class="cd" style="margin-top:5.6cqw">
+            <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div class="tx"><b>Forward the email</b><span>To your own Vinto address</span></div></div>
+            <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div><div class="tx"><b>Share the PDF</b><span>From Mail, Files or DocuSign</span></div></div>
+            <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg></div><div class="tx"><b>Scan the pages</b><span>With your iPhone camera</span></div></div>
+          </div>
+          <div class="bk">
+            <p class="l">Reading now</p>
+            <h6>123 Sample Lane</h6>
+            <p>Purchase agreement · 14 pages</p>
+            <div class="bar2"><i></i></div>
+          </div>
+          <div class="tb"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Deals</div><span class="pl">+</span><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14.6c2 .4 3.4 2 4 4.4"/></svg>Clients</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Office</div></div>
+        </div>
+
+        <div class="s a" data-s="dates">
+          <div class="sb">9:41<i></i></div>
+          <div class="back"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6"/></svg>Deals</div>
+          <div style="margin-top:4.6cqw"><span class="chip">Under contract</span></div>
+          <div class="ad">123 Sample Lane</div>
+          <p class="mt">Maya Rivera · Buyer</p>
+          <div class="st"><div><b>25</b><span>To close</span></div><div><b>6</b><span>Dates</span></div><div><b>Mon</b><span>Next up</span></div></div>
+          <p class="sh">Dates <a>Check each one</a></p>
+          <div class="cd">
+            <div class="it"><div class="tx"><b><s>Binding agreement</s></b><span>Thu, Nov 26</span></div><span class="wh ok">Done</span></div>
+            <div class="it"><div class="tx"><b>Due diligence ends</b><span>Mon, Dec 7</span></div><span class="wh k">2 days</span></div>
+            <div class="it"><div class="tx"><b>Appraisal</b><span>Wed, Dec 16</span></div><span class="wh">11 days</span></div>
+            <div class="it"><div class="tx"><b>Financing</b><span>Sat, Dec 19</span></div><span class="wh">14 days</span></div>
+            <div class="it"><div class="tx"><b>Closing</b><span>Wed, Dec 30</span></div><span class="wh">25 days</span></div>
+          </div>
+        </div>
+
+        <div class="s a" data-s="today">
+          <div class="sb">9:41<i></i></div>
+          <p class="eb">Saturday, December 5</p>
+          <h5>Good morning,<br><em>Alex</em></h5>
+          <p class="sub"><b>2 things</b> need you · next closing in 25 days</p>
+          <div class="bk">
+            <p class="l">Needs you now</p>
+            <h6>Confirm due diligence</h6>
+            <p>123 Sample Lane · ends Mon, Dec 7</p>
+            <div class="gb">Check it</div>
+          </div>
+          <p class="sh">Today <a>This week</a></p>
+          <div class="cd">
+            <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="tx"><b>Open house</b><span>48 Magnolia Ct · 1–3 PM</span></div><span class="wh">Today</span></div>
+          </div>
+          <div class="tb"><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Deals</div><span class="pl">+</span><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14.6c2 .4 3.4 2 4 4.4"/></svg>Clients</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Office</div></div>
+        </div>
+
+        <div class="s a" data-s="ask">
+          <div class="sb">9:41<i></i></div>
+          <p class="eb">Ask Vinto</p>
+          <h5>Ask <em>anything</em></h5>
+          <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>123 Sample Lane</div>
+          <div class="bub">When is the inspection deadline?</div>
+          <div class="cd ans">
+            <p class="k">From your documents</p>
+            <p>Your due diligence period, the window for inspections, ends <b>Monday, December 7</b>.</p>
+            <div class="src"><i></i>Signed purchase agreement · check against the contract</div>
+          </div>
+          <p class="sh">Try asking</p>
+          <div class="tags" style="margin-top:0"><span>What closes this month?</span><span>Who is the lender?</span><span>What’s due this week?</span></div>
+          <div class="tb"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Deals</div><span class="pl">+</span><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14.6c2 .4 3.4 2 4 4.4"/></svg>Clients</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Office</div></div>
+        </div>
+
+        <div class="s a" data-s="portal">
+          <div class="sb">9:41<i></i></div>
+          <p class="eb">Vinto · Vinto Demo Realty</p>
+          <h5>Hi Maya,<br><em>here’s where things stand.</em></h5>
+          <p class="sub">123 Sample Lane</p>
+          <div class="st"><div><b>25</b><span>Days to closing</span></div><div><b>Mon</b><span>Next step</span></div></div>
+          <p class="sh">What happens next</p>
+          <div class="cd" style="padding:4.6cqw">
+            <div class="tx"><b>Due diligence ends</b><span>Mon, Dec 7 · in 2 days</span></div>
+            <p style="font-size:3.6cqw;line-height:1.45;color:var(--ink2);margin-top:3cqw">Your window to inspect the home and decide. Tell your agent what matters most.</p>
+          </div>
+          <p class="sh">Your checklist <a>2 of 5 done</a></p>
+          <div class="cd">
+            <div class="it"><div class="tx"><b><s>Send earnest money</s></b><span>Done Nov 29</span></div><span class="wh ok">Done</span></div>
+            <div class="it"><div class="tx"><b>Book the home inspection</b><span>Before Mon, Dec 7</span></div><span class="wh">To do</span></div>
+            <div class="it"><div class="tx"><b>Shop for home insurance</b><span>Before closing</span></div><span class="wh">To do</span></div>
+          </div>
+        </div>
+
+        <div class="s a" data-s="broker">
+          <div class="sb">9:41<i></i></div>
+          <p class="eb">Broker review · 2 waiting</p>
+          <h5>Ready for <em>review</em></h5>
+          <div class="cd" style="margin-top:5cqw;padding:4.6cqw">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div class="tx"><b>48 Magnolia Ct</b><span>Listing · sent today</span></div><span class="wh ok">Complete</span></div>
+            <div class="tags"><span class="y">Listing agreement</span><span class="y">Seller disclosure</span><span class="y">Lead paint</span></div>
+            <div class="btns"><span class="k">Approve</span><span>Send back</span></div>
+          </div>
+          <div class="cd" style="margin-top:3cqw;padding:4.6cqw">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div class="tx"><b>123 Sample Lane</b><span>Buyer · sent yesterday</span></div><span class="wh">1 missing</span></div>
+            <div class="tags"><span class="y">Purchase agreement</span><span class="x">Wiring notice</span></div>
+            <div class="btns"><span>Approve</span><span class="k">Send back</span></div>
+          </div>
+          <div class="cd" style="margin-top:3cqw">
+            <div class="it"><div class="tx"><b>77 Cedar Row</b><span>Listing · approved Monday</span></div><span class="wh k">Approved</span></div>
+          </div>
+          <p style="font-size:3.3cqw;color:var(--ink3);margin-top:4.1cqw;text-align:center">Every decision is kept in the file’s history.</p>
+        </div>
+
         <div class="s closed" data-s="closed">
           <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
-          <p class="k">Closed</p><h4>123 Sample Lane</h4><p class="when">Thu, Dec 24</p>
+          <p class="k">Closed</p><h4>123 Sample Lane</h4><p class="when">Wed, Dec 30</p>
           <ul><li>6 of 6 dates confirmed</li><li>Maya’s checklist done</li><li>File approved by your broker</li></ul>
         </div>
       </div></div>
@@ -331,26 +539,28 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   </div>
 </section>
 
-<section id="pricing" style="padding-top:60px">
-  <div class="wrap center">
-    <h2 class="big reveal">Simple <span class="serif gold">pricing.</span></h2>
-    <p class="sub reveal" style="--d:.06s">One price per agent. Every feature.</p>
-    <div class="toggle reveal" role="group" aria-label="Billing" id="bill"><button type="button" aria-pressed="true" data-b="m">Monthly</button><button type="button" aria-pressed="false" data-b="y">Yearly<small>2 MONTHS FREE</small></button></div>
-    <div class="plan reveal" style="--d:.08s">
-      <span class="k">Per agent</span>
-      <div class="amt" id="amt">$11.99<small id="per">/ month</small></div>
-      <p class="one">10 days free. No setup fee. Cancel anytime.</p>
-      <ul><li>Every Vinto feature</li><li>A client portal for every client</li><li>Broker review when your office joins</li></ul>
-      <a class="b3 b3-main" href="start.html">Start your 10-day free trial</a>
-      <p class="fineprint">Card required. $0 today. Cancel anytime before day 10.</p>
+<section id="pricing">
+  <div class="wrap pgrid">
+    <div>
+      <p class="label reveal">Pricing</p>
+      <h2 class="reveal" style="--d:.04s;margin-top:16px">One price.<br><em>Every feature.</em></h2>
+      <p class="sub reveal" style="--d:.08s">Per agent, month to month. Bring your team when you’re ready.</p>
+      <p class="office reveal" style="--d:.1s">Setting up a whole office? <a data-demo href="mailto:support@vintorealty.com?subject=Vinto%20for%20our%20office">Talk to us</a>.</p>
     </div>
-    <p class="office reveal">Setting up a whole office? <a data-demo href="mailto:support@vintorealty.com?subject=Vinto%20for%20our%20office">Talk to us</a>.</p>
+    <div class="bcard reveal" style="--d:.06s">
+      <p class="blbl">Per agent</p>
+      <div class="toggle" role="group" aria-label="Billing" id="bill"><button type="button" aria-pressed="true" data-b="m">Monthly</button><button type="button" aria-pressed="false" data-b="y">Yearly<small>2 MONTHS FREE</small></button></div>
+      <div class="amt" id="amt">$11.99<small id="per">/ month</small></div>
+      <ul class="ticks"><li>10 days free, then month to month</li><li>No setup fee</li><li>A private client link for every client</li><li>Broker review when your office joins</li></ul>
+      <a class="btn btn-gold" href="start.html">Start your 10-day free trial</a>
+      <p class="fine">Card required. $0 today. Cancel anytime before day 10.</p>
+    </div>
   </div>
 </section>
 
 <section id="faq" style="padding-top:40px">
   <div class="wrap center">
-    <h2 class="big reveal">Questions.</h2>
+    <div class="fhead"><p class="label reveal">Questions</p><h2 class="reveal" style="--d:.04s;margin-top:14px">Good to <em>know.</em></h2></div>
     <div class="ftabs reveal" role="tablist" aria-label="Question topics" id="ftabs">
       <button role="tab" aria-selected="true" data-f="start">Getting started</button>
       <button role="tab" aria-selected="false" data-f="privacy">Privacy</button>
@@ -372,13 +582,16 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 
 <section class="last">
   <div class="wrap">
-    <h2 class="big reveal">Your next deal, <span class="serif gold">handled.</span></h2>
-    <div class="acts reveal" style="--d:.06s"><a class="b3 b3-main" href="start.html">Start your 10-day free trial</a><a class="b3 b3-line" data-watch href="video/vinto-how-to.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a></div>
-    <p class="fineprint reveal" style="--d:.1s">Card required. $0 today. Cancel anytime before day 10.</p>
+    <div class="bcard reveal">
+      <p class="blbl">Your next contract</p>
+      <h2>Your next deal, <em>handled.</em></h2>
+      <div class="acts"><a class="btn btn-gold" href="start.html">Start your 10-day free trial</a><a class="btn btn-ghost" data-watch href="video/vinto-how-to.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a></div>
+      <p class="fine">Card required. $0 today. Cancel anytime before day 10. No setup fee.</p>
+    </div>
   </div>
 </section>
 </main>
-<div class="mbar off" id="mbar"><span>10 days free</span><a class="b3 b3-main b3-sm" href="start.html">Start free trial</a></div>
+<div class="mbar off" id="mbar"><span>10 days free</span><a class="btn btn-gold btn-sm" href="start.html">Start free trial</a></div>
 
 <footer>
   <div class="wrap">

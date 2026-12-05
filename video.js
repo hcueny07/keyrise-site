@@ -42,4 +42,6 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   [].forEach.call(document.querySelectorAll('[data-watch]'), function (a) { a.addEventListener('click', open); });
   window.VintoWatch = { open: open, close: close };
+  // vintorealty.com/#how (linked from the trial pages and emails) opens the walkthrough right away.
+  if (location.hash === '#how') open();
 })();
