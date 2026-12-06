@@ -419,7 +419,7 @@ footer a { color: var(--gold); text-decoration: none; }
     // Sellers: the to-do list the agent controls before photos and go-live (Dec 5; the prep checklist fills
     // sellerTasks later: [{label, due, done}]).
     if (seller && d.sellerTasks && d.sellerTasks.length) {
-      html += '<section class="card"><div class="eyebrow">Before go-live</div><h2>Your <em>to-do list</em></h2><p class="sub">From your agent. Each one is ticked off here as it’s done.</p><ul class="stasks">';
+      html += '<section class="card"><div class="eyebrow">Before go-live</div><h2>Your to-do <em>list</em></h2><p class="sub">From your agent. Each one is ticked off here as it’s done.</p><ul class="stasks">';
       d.sellerTasks.forEach(function (x) { html += '<li class="' + (x.done ? 'done' : '') + '"><span>' + (x.done ? '✓ ' : '') + esc(x.label) + '</span>' + (x.due && !x.done ? '<small>' + esc(fmt(x.due)) + '</small>' : '') + '</li>'; });
       html += '</ul></section>';
     }

@@ -41,10 +41,10 @@
     var at = 0;
     for (var i = 0; i < steps.length; i++) if (steps[i][0] === j.step) at = i;
     var html = '<section class="card" id="journeyCard"><div class="eyebrow">Your ' + (j.side === 'Buyer' ? 'home search' : 'home sale') + ', step by step</div>' +
-      '<h2>Step ' + (at + 1) + ' of ' + steps.length + ': <em>' + esc(steps[at][1]) + '</em></h2>' +
+      '<h2><span>Step ' + (at + 1) + ' of ' + steps.length + ':</span> <em>' + esc(steps[at][1]) + '</em></h2>' +
       '<div class="jbar" aria-hidden="true">' + steps.map(function (s, k) { return '<i class="' + (k < at ? 'done' : k === at ? 'now' : '') + '"></i>'; }).join('') + '</div>' +
       '<p class="sub"><b>What happens now:</b> ' + esc(steps[at][2]) + '</p>';
-    if (at < steps.length - 1) html += '<p class="sub"><b>Next:</b> ' + esc(steps[at + 1][1]) + '.</p>';
+    if (at < steps.length - 1) html += '<p class="sub"><b>Next:</b> <span>' + esc(steps[at + 1][1]) + '</span></p>';
     html += '<details class="jall"><summary>See every step</summary><ol>' + steps.map(function (s, k) {
       return '<li class="' + (k < at ? 'done' : k === at ? 'now' : '') + '"><b>' + esc(s[1]) + (k === at ? ' · you are here' : '') + '</b><span>' + esc(s[2]) + '</span></li>';
     }).join('') + '</ol></details></section>';
