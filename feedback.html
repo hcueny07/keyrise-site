@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showing feedback · Vinto</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Showing feedback (Dec 5, 2026, roadmap item 2). A buyer's agent opens this from the "Feedback on <street>?" email
+   (feedback-request function). Three questions, about 30 seconds, no sign-in. The private token in the address
+   (#t=…) is the only key. Answers go to the listing agent only (showing-feedback function); the seller sees them
+   only if the agent shares them, and never with names. #t=…&stop=1 stops all feedback requests from Vinto.
+   #demo shows a sample with made-up data. Black Card look, self-contained. */
+:root{--bg:#FBFAF7;--line:#F0EDE6;--text:#0D0D0D;--text2:#5B5750;--text3:#8A7F6B;--gold:#9C7A35;--goldSoft:#F6F1E6;--red:#B3261E;--blue:#0B6BD3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:22px 20px 80px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.34em;font-size:13px;margin-bottom:40px}
+.brand img{width:28px;height:28px;border-radius:8px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--text3);font:600 12px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#C9A24B;box-shadow:0 0 10px rgba(201,162,75,.8)}
+h1{font:400 52px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:14px 0 10px}
+h1 em{font-style:italic;color:var(--gold)}
+@media (max-width:560px){h1{font-size:42px}}
+.lead{color:var(--text2);margin:0 0 26px}
+.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06);margin-bottom:16px}
+.q{font:600 12px/1.45 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin:0 0 14px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale button,.opts button{font:inherit;border:1px solid #E6E0D3;background:#fff;color:var(--text);border-radius:14px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.scale button{height:58px;font:400 28px/1 "Instrument Serif",Georgia,serif}
+.scale button:active,.opts button:active{transform:scale(.97)}
+.scale .ends{display:flex;justify-content:space-between;grid-column:1/-1;font-size:13px;color:var(--text3);margin-top:2px}
+.opts{display:grid;gap:8px}
+.opts button{padding:15px 16px;text-align:left;font-weight:500}
+.scale button.on,.opts button.on{background:#0E0E0E;border-color:#0E0E0E;color:#E3C47A}
+textarea{width:100%;min-height:110px;border:1px solid #E6E0D3;border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;resize:vertical;outline:none}
+textarea:focus,button:focus-visible{border-color:#3DA9FF;box-shadow:0 0 0 3px rgba(61,169,255,.2);outline:none}
+.count{font-size:13px;color:var(--text3);text-align:right;margin-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;border:0;border-radius:16px;padding:17px 22px;font:inherit;font-weight:600;cursor:pointer;background:linear-gradient(180deg,#EDD49A,#C9A24B);color:#14110A;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.btn[disabled]{opacity:.5;cursor:default}
+.err{color:var(--red);font-size:15px;margin-top:12px;min-height:1.2em}
+.ink{background:radial-gradient(120% 90% at 100% 0%,#2a2418 0%,#0E0E0E 55%);color:#fff;border-radius:28px;padding:30px;box-shadow:0 30px 60px -24px rgba(14,14,14,.45)}
+.ink h2{font:400 40px/1.05 "Instrument Serif",Georgia,serif;margin:12px 0 8px}
+.ink h2 em{font-style:italic;color:#E3C47A}
+.ink p{color:rgba(255,255,255,.7);margin:0}
+.ink .eyebrow{color:#E3C47A}
+.fine{font-size:13px;color:var(--text3);margin-top:22px;line-height:1.6}
+.fine a{color:var(--text3)}
+.center{text-align:center;padding:80px 0;color:var(--text2)}
+.demo-bar{background:#0E0E0E;color:#E3C47A;font-size:13px;text-align:center;padding:9px 12px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="img/mark.png" alt=""><span>VINTO</span></div>
+  <div id="app"><div class="center">Loading…</div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var FN = 'https://ovwsmktnufozcyaqaqfz.supabase.co/functions/v1/showing-feedback';
+  var KEY = 'sb_publishable_IvKFJC5hSi_ydgtLY5wk-A_FeJHikgb';
+  var app = document.getElementById('app');
+  var hash = new URLSearchParams(location.hash.slice(1));
+  var t = hash.get('t') || '';
+  var demo = hash.has('demo');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var day = function (k) { var d = new Date(k + 'T12:00:00'); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
+  function call(body) {
+    if (demo) return new Promise(function (ok) { setTimeout(function () { ok(body.action === 'load' ? { street: '48 Magnolia Ct', shownOn: new Date(Date.now() - 864e5).toISOString().slice(0, 10), agent: 'Alex Morgan', brokerage: 'Vinto Demo Realty', answered: false, stopped: false } : { ok: true }); }, 250); });
+    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(Object.assign({ t: t }, body)) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.error || 'Something went wrong.'); return j; }); });
+  }
+  function done(title, text) {
+    app.innerHTML = '<div class="ink"><div class="eyebrow">Showing feedback</div><h2>' + title + '</h2><p>' + text + '</p></div>';
+  }
+
+  if (demo) { var b = document.createElement('div'); b.className = 'demo-bar'; b.textContent = 'Sample page with made-up data. Nothing is sent.'; document.body.insertBefore(b, document.body.firstChild); }
+  if (!demo && !/^[a-f0-9]{32}$/.test(t)) { app.innerHTML = '<div class="center">This link isn’t complete. Open it again from the email.</div>'; return; }
+
+  if (hash.get('stop') === '1') {
+    call({ action: 'stop' }).then(function () { done('You’re <em>all set.</em>', 'You won’t get feedback requests from Vinto again. Listing agents can still reach you directly.'); })
+      .catch(function (e) { app.innerHTML = '<div class="center">' + esc(e.message) + '</div>'; });
+    return;
+  }
+
+  call({ action: 'load' }).then(function (d) {
+    if (d.answered) return done('Thank <em>you.</em>', 'We already have your feedback on ' + esc(d.street) + '. The listing agent has it.');
+    var interest = 0, price = '';
+    app.innerHTML =
+      '<div class="eyebrow">Showing feedback</div>' +
+      '<h1>How did <em>' + esc(d.street) + '</em> show?</h1>' +
+      '<p class="lead">You showed it ' + esc(day(d.shownOn)) + '. Three quick questions for ' + (d.agent ? esc(d.agent) : 'the listing agent') + (d.brokerage ? ', ' + esc(d.brokerage) : '') + '. About 30 seconds.</p>' +
+      '<form id="f" novalidate>' +
+        '<div class="card"><p class="q">1 · How interested were your buyers?</p><div class="scale" id="sc">' +
+          [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + ' out of 5">' + n + '</button>'; }).join('') +
+          '<div class="ends"><span>Not for them</span><span>Very interested</span></div></div></div>' +
+        '<div class="card"><p class="q">2 · What did they think of the price?</p><div class="opts" id="op">' +
+          '<button type="button" data-p="high">A bit high</button><button type="button" data-p="right">About right</button><button type="button" data-p="value">Good value</button></div></div>' +
+        '<div class="card"><p class="q">3 · Anything else? (optional)</p><textarea id="c" maxlength="600" placeholder="What did they like? What held them back?"></textarea><div class="count" id="cn">0 / 600</div>' +
+          '<label class="hp" aria-hidden="true">Website<input id="hp" tabindex="-1" autocomplete="off"></label></div>' +
+        '<button class="btn" id="go" type="submit" disabled>Send feedback</button><div class="err" id="err" role="alert"></div>' +
+      '</form>' +
+      '<p class="fine">Goes only to the listing agent. If they share it with their seller, it’s shown without any names. ' +
+        '<a href="#t=' + esc(t) + '&amp;stop=1" onclick="setTimeout(function(){location.reload()},0)">Don’t want feedback requests from Vinto?</a></p>';
+    var go = document.getElementById('go');
+    var ready = function () { go.disabled = !(interest && price); };
+    document.getElementById('sc').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      interest = +b.dataset.n;
+      [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      ready();
+    });
+    document.getElementById('op').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      price = b.dataset.p;
+      [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      ready();
+    });
+    var c = document.getElementById('c');
+    c.addEventListener('input', function () { document.getElementById('cn').textContent = c.value.length + ' / 600'; });
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!interest || !price) return;
+      go.disabled = true; go.textContent = 'Sending…';
+      call({ action: 'answer', interest: interest, price: price, comment: c.value, website: document.getElementById('hp').value })
+        .then(function () { done('Thank <em>you.</em>', 'Your feedback on ' + esc(d.street) + ' went to the listing agent. That’s all.'); })
+        .catch(function (err) { document.getElementById('err').textContent = err.message; go.disabled = false; go.textContent = 'Send feedback'; });
+    });
+  }).catch(function (e) { app.innerHTML = '<div class="center">' + esc(e.message) + '</div>'; });
+})();
+</script>
+</body>
+</html>
