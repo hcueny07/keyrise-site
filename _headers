@@ -1,0 +1,10 @@
+# Security headers (Dec 6 security review). Netlify applies these to every page.
+# Allowed outside hosts: Google Fonts, Vinto's Supabase project, cdnjs (QR code on the open-house page). Stripe
+# Checkout is a full-page redirect (navigation is not limited by CSP). Inline scripts stay allowed because every page
+# carries its own small script; frame-ancestors/X-Frame-Options stop other sites from framing Vinto pages.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ovwsmktnufozcyaqaqfz.supabase.co; media-src 'self' blob:; connect-src 'self' https://ovwsmktnufozcyaqaqfz.supabase.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' https://checkout.stripe.com
