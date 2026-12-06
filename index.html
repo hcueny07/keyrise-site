@@ -302,6 +302,12 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   .reveal,.js .ch .num,.js .ch h2,.js .ch .ln,.js .ch .more,.js .ch .mph{opacity:1;transform:none}
   .progress{display:none}.thread i{transform:none}.ch::before{border-color:var(--blue)}.btn:hover{transform:none}
 }
+.vcomp{padding:56px 0}.vcomp-g{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.vcomp h2{font:400 clamp(40px,4.6vw,64px)/1 var(--serif);letter-spacing:-.015em}.vcomp h2 em{font-style:italic;color:var(--gold)}
+.vcomp .sub{margin-top:16px;color:var(--ink2);font-size:19px;line-height:1.5;max-width:36ch}.vcomp-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.vcomp-list{list-style:none;margin:0;padding:22px 24px;background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06);display:grid;gap:14px;font-size:16px;line-height:1.45;color:var(--ink2)}
+.vcomp-list b{color:var(--ink)}
+@media (max-width:860px){.vcomp-g{grid-template-columns:1fr;gap:28px}}
 </style>
 <link rel="stylesheet" href="motion-fx.css">
 </head>
@@ -540,6 +546,22 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   </div>
 </section>
 
+<section id="computer" class="vcomp">
+  <div class="wrap vcomp-g">
+    <div>
+      <p class="label">On your computer too</p>
+      <h2 class="reveal" style="margin-top:14px">Your phone, <em>and your desk.</em></h2>
+      <p class="sub">Sign in at your Vinto portal from any computer: the same deals, dates, clients and documents as your iPhone. Drag a contract in, and it's read the same way.</p>
+      <div class="vcomp-acts"><a class="btn btn-black" data-portal="/" href="https://vinto-app.netlify.app">Sign in to your portal</a><a class="btn btn-white" href="support.html#computer">How it works</a></div>
+    </div>
+    <ul class="vcomp-list">
+      <li><b>Same account.</b> Sign in with the email and password you use on your iPhone.</li>
+      <li><b>Drag and drop.</b> Drop a PDF anywhere and pick the deal.</li>
+      <li><b>Built for a big screen.</b> A deals table, a pipeline board and a three-column deal page.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="pricing">
   <div class="wrap pgrid">
     <div>
@@ -701,5 +723,6 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 <script src="demo.js" defer></script>
 <script src="vendor/motion.mini.js" defer></script>
 <script src="motion-fx.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
