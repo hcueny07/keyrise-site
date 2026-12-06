@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monday recap · Vinto</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Stop the Monday recap (Dec 6, right-hand man). Opened from the "Stop the Monday recap" link in the agent's Monday
+   email (agent-recap function). No sign-in: the private token (#t=...) is the key. Opening the page changes nothing
+   (link scanners open links in emails); the button posts to agent-recap, which turns agent_settings.weekly_recap off. */
+:root{--bg:#FBFAF7;--text:#0D0D0D;--text2:#5B5750;--text3:#8A7F6B;--gold:#9C7A35;--red:#B3261E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:22px 20px 80px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.34em;font-size:13px;margin-bottom:40px}
+.brand img{width:28px;height:28px;border-radius:8px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--text3);font:600 12px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#C9A24B;box-shadow:0 0 10px rgba(201,162,75,.8)}
+h1{font:400 48px/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:14px 0 12px}
+h1 em{font-style:italic;color:var(--gold)}
+@media (max-width:560px){h1{font-size:40px}}
+.lead{color:var(--text2);margin:0 0 26px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;border:0;border-radius:16px;padding:17px 22px;font:inherit;font-weight:600;cursor:pointer;background:#0D0D0D;color:#fff}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(61,169,255,.35)}
+.err{color:var(--red);font-size:15px;margin-top:12px;min-height:1.2em}
+.fine{font-size:13px;color:var(--text3);margin-top:22px;line-height:1.6}
+.fine a{color:var(--text3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="img/mark.png" alt=""><span>VINTO</span></div>
+  <main id="app">
+    <span class="eyebrow">Monday recap</span>
+    <h1>Stop the <em>Monday</em> email?</h1>
+    <p class="lead">You won’t get the 7 AM Monday recap anymore. Everything in it stays on Today in the app, and you can turn it back on any time in Vinto › Office › Reminders and settings.</p>
+    <button class="btn" id="stop" type="button">Stop the Monday recap</button>
+    <p class="err" id="err" role="alert"></p>
+  </main>
+  <p class="fine">Cueny Ventures LLC · <a href="/">vintorealty.com</a> · <a href="/support.html">Get help</a></p>
+</div>
+<script>
+(function () {
+  var FN = 'https://ovwsmktnufozcyaqaqfz.supabase.co/functions/v1/agent-recap';
+  var m = /[#&]t=([0-9a-f-]{36})/i.exec(location.hash || '');
+  var token = m ? m[1] : '';
+  // Keep the token out of history and screenshots once read.
+  if (token && history.replaceState) history.replaceState(null, '', location.pathname);
+  var btn = document.getElementById('stop');
+  var err = document.getElementById('err');
+  var app = document.getElementById('app');
+  if (!token) {
+    btn.disabled = true;
+    err.textContent = 'This link is missing its key. Turn the recap off in Vinto › Office › Reminders and settings.';
+    return;
+  }
+  btn.addEventListener('click', function () {
+    btn.disabled = true;
+    btn.textContent = 'Stopping…';
+    err.textContent = '';
+    fetch(FN + '?unsub=' + encodeURIComponent(token), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
+      .then(function () {
+        app.innerHTML = '<span class="eyebrow">Monday recap</span><h1>You’re <em>off</em> the Monday recap.</h1><p class="lead">No more Monday emails. Turn it back on any time in Vinto › Office › Reminders and settings.</p>';
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Stop the Monday recap';
+        err.textContent = 'That didn’t go through. Try again, or turn it off in Vinto › Office › Reminders and settings.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
