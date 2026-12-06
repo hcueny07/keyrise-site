@@ -32,7 +32,7 @@
 .fx-flow svg{display:block;width:100%;height:auto;overflow:visible}
 .fx-flow .src rect,.fx-flow .out rect{fill:#fff;stroke:#E9E4D8;stroke-width:1}
 .fx-flow .src text,.fx-flow .out text{font:500 13.5px Inter,system-ui,sans-serif;fill:#0D0D0D}
-.fx-flow .out text.d{font-weight:600;fill:#9C7A35}
+.fx-flow .out text.d{font-weight:600;fill:#86672A}
 .fx-flow .base{fill:none;stroke:#E6E0D3;stroke-width:1.5}
 .fx-flow .beam{fill:none;stroke:url(#fxGold);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:16 100;stroke-dashoffset:116;opacity:0}
 .fx-flow.fx-on .beam{opacity:1;animation:fx-flow 2.6s cubic-bezier(.45,0,.25,1) infinite;animation-delay:var(--bd,0s)}
