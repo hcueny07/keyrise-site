@@ -11,6 +11,7 @@ Agents can sign up on their own and bring their team or brokerage in later.
 - [Help](https://vintorealty.com/support.html): getting started and how to reach support
 - [Georgia real estate agents by the numbers (2026)](https://vintorealty.com/georgia-agent-stats.html): sourced statistics about agents' work in Georgia and the U.S., each linked to its original source
 - [Privacy Policy](https://vintorealty.com/privacy.html): what the app stores and who can see it
+- [Terms of Service](https://vintorealty.com/terms.html): the terms for using Vinto, in plain words
 
 ## Contact
 
