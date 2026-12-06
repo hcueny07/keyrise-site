@@ -39,7 +39,7 @@ a{color:inherit}img{display:block;max-width:100%}p{margin:0}button{font-family:i
 em.g{font-family:var(--serif);font-style:italic;color:var(--gold)}
 .label{font:600 12.5px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--label)}
 .center{text-align:center}
-section{padding:120px 0}
+section{padding:84px 0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
 
 /* Buttons */
@@ -102,12 +102,12 @@ section{padding:120px 0}
 .strip span{display:block;margin-top:10px;font:600 11.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 
 /* Story */
-.story{padding:30px 0 40px;position:relative}
+.story{padding:10px 0 20px;position:relative}
 .book{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:70px;align-items:start}
 .chapters{position:relative;padding-left:58px}
 .thread{position:absolute;left:14px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line2)}
 .thread i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(var(--blue),#7CC4FF);transform-origin:top;transform:scaleY(var(--t,0))}
-.ch{position:relative;min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.ch{position:relative;min-height:48vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
 .ch::before{content:"";position:absolute;left:-51px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--page);border:2px solid #CFC7B6;transition:border-color .4s,box-shadow .4s,background .4s}
 .ch.on::before,.ch.past::before{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 6px rgba(61,169,255,.14)}
 .num{display:flex;align-items:baseline;gap:14px}
@@ -254,7 +254,7 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin-top:10px;color:var(--ink2);font-size:16.5px;max-width:65ch}
 
 /* Closing card */
-.last{padding:40px 0 120px}
+.last{padding:30px 0 90px}
 .last .bcard{padding:64px 40px;text-align:center}
 .last .bcard h2{font-size:clamp(48px,6vw,80px);margin-top:20px}
 .last .blbl{justify-content:center}
@@ -276,13 +276,14 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   .hgrid,.pgrid{grid-template-columns:1fr;gap:40px}
   .book{grid-template-columns:1fr}.stick{display:none}
   .chapters{padding-left:42px}.thread{left:9px}.ch::before{left:-40px;top:50px;margin-top:0}
-  .ch{min-height:0;padding:52px 0}
-  .mph{display:block;margin:34px 0 10px 10px;width:min(262px,72vw);border-radius:44px;box-shadow:0 0 0 9px #0b0b0c,0 0 0 10px #3a3a3a,0 40px 60px -30px rgba(20,16,8,.45)}
+  .ch{min-height:0;padding:30px 0}
+  .mph{display:block;margin:22px 0 6px 10px;width:min(210px,58vw);border-radius:44px;box-shadow:0 0 0 9px #0b0b0c,0 0 0 10px #3a3a3a,0 40px 60px -30px rgba(20,16,8,.45)}
   .mph .scr{border-radius:44px}.mph .scr .s{opacity:1;transform:none}
+  .mph[data-copy="busy"],.mph[data-copy="closed"]{display:none}
   .strip{grid-template-columns:1fr 1fr;row-gap:26px}.strip div:nth-child(3){border-left:0}
 }
 @media (max-width:700px){
-  body{font-size:17px}.wrap{padding:0 20px}section{padding:84px 0}.hero{padding:120px 0 56px}
+  body{font-size:17px}.wrap{padding:0 20px}section{padding:60px 0}.hero{padding:110px 0 40px}
   .hero h1{font-size:64px}.hero .sub{font-size:18.5px}
   .bcard{padding:26px 22px;border-radius:26px}.bcard h2{font-size:38px}
   .strip b{font-size:44px}
