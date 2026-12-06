@@ -1,0 +1,150 @@
+{
+ "_note": "Spanish for clients whose agent picked Español (Dec 6, RHM-D). Plain, warm US Spanish. Georgia terms: contrato de compraventa (purchase and sale agreement), fecha de cierre (closing), período de diligencia debida (due diligence), depósito de garantía (earnest money), abogado de cierre (closing attorney), tasación (appraisal), recorrido final (final walkthrough). Dates are always the agent-confirmed ones. Used by: client-digest, the app's stay-in-touch drafts (src/clientLang.ts) and the private link (website portal-i18n.js keeps a copy).",
+ "labels": {
+  "Binding Agreement Date": "Fecha del contrato vinculante",
+  "Binding agreement": "Contrato vinculante",
+  "Earnest money due": "Fecha límite del depósito de garantía",
+  "Earnest money": "Depósito de garantía",
+  "Due diligence ends": "Fin del período de diligencia debida",
+  "Due diligence": "Período de diligencia debida",
+  "Inspection": "Inspección",
+  "Home inspection": "Inspección de la casa",
+  "Appraisal": "Tasación",
+  "Appraisal contingency": "Contingencia de tasación",
+  "Appraisal contingency ends": "Fin de la contingencia de tasación",
+  "Financing contingency": "Contingencia de financiamiento",
+  "Financing contingency ends": "Fin de la contingencia de financiamiento",
+  "Financing contingency ends (loan commitment)": "Fin de la contingencia de financiamiento (aprobación del préstamo)",
+  "Loan commitment": "Aprobación final del préstamo",
+  "Survey": "Agrimensura",
+  "HOA documents": "Documentos de la HOA",
+  "Final walkthrough": "Recorrido final",
+  "Closing": "Cierre",
+  "Closing day": "Día del cierre",
+  "Possession": "Entrega de la casa",
+  "Move-in": "Mudanza",
+  "Open house": "Casa abierta",
+  "Listing photos": "Fotos del anuncio",
+  "Photos": "Fotos",
+  "Go live": "Publicación del anuncio",
+  "Listing goes live": "El anuncio se publica",
+  "Listing agreement expires": "Vence el acuerdo de venta",
+  "Buyer agreement expires": "Vence el acuerdo con el comprador",
+  "Pre-approval letter expires": "Vence la carta de preaprobación"
+ },
+ "portal": {
+  "Pre-approval letter": "Carta de preaprobación",
+  "Photo ID": "Identificación con foto",
+  "Proof of funds": "Comprobante de fondos",
+  "Homeowner’s insurance binder": "Póliza de seguro de vivienda",
+  "Something else": "Otro documento",
+  "Set up power, water, gas and internet in your name from closing day": "Pon la luz, el agua, el gas y el internet a tu nombre desde el día del cierre",
+  "Get your homeowner’s insurance binder to your lender": "Envía la póliza de seguro de vivienda a tu prestamista",
+  "Final walkthrough with your agent": "Recorrido final con tu agente",
+  "Bring a photo ID to closing": "Lleva una identificación con foto al cierre",
+  "Certified funds: the amount and how to send it, confirmed by calling the closing attorney": "Fondos certificados: el monto y cómo enviarlos, confirmados llamando al abogado de cierre",
+  "Get every key, garage remote and code at closing": "Recibe todas las llaves, controles del garaje y códigos en el cierre",
+  "Schedule utilities to stop the day after closing": "Programa que los servicios se corten el día después del cierre",
+  "Leave keys, garage remotes, mailbox key and codes for the buyer": "Deja llaves, controles del garaje, llave del buzón y códigos para el comprador",
+  "Your payoff and where your proceeds go, confirmed by calling the closing attorney": "Tu saldo del préstamo y adónde va tu dinero, confirmados llamando al abogado de cierre",
+  "Cancel your homeowner’s insurance after closing, not before": "Cancela tu seguro de vivienda después del cierre, no antes",
+  "Forward your mail and update your address": "Reenvía tu correo y actualiza tu dirección",
+  "Protect your money.": "Protege tu dinero.",
+  "We will never email you wiring instructions or changes. Before sending money, call the closing attorney at a number you looked up yourself.": "Nunca te enviaremos por correo instrucciones de transferencia ni cambios. Antes de enviar dinero, llama al abogado de cierre a un número que tú mismo buscaste.",
+  "Before closing day": "Antes del día del cierre",
+  "checklist": "cierre",
+  "closing": "cierre",
+  "From your lender and attorney": "De tu prestamista y tu abogado",
+  "word": "reciente",
+  "Appraisal received": "Tasación recibida",
+  "Appraisal ordered": "Tasación pedida",
+  "Appraisal not ordered yet": "La tasación aún no se ha pedido",
+  "Clear to close": "Aprobado para cerrar",
+  "Not clear to close yet": "Aún no está aprobado para cerrar",
+  "Closing time confirmed": "Hora del cierre confirmada",
+  "Lender": "Prestamista",
+  "Closing attorney": "Abogado de cierre",
+  "How are we doing?": "¿Cómo lo estamos haciendo?",
+  "How did we do?": "¿Cómo lo hicimos?",
+  "Couldn’t save. Try again.": "No se guardó. Intenta de nuevo.",
+  "Bedrooms and baths": "Habitaciones y baños",
+  "That one’s for your agent, so I sent it to them. They’ll answer here.": "Esa pregunta es para tu agente, así que se la envié. Te responderá aquí.",
+  "That one’s for your agent. Text or call them, or use “Message your agent” below.": "Esa pregunta es para tu agente. Escríbele o llámale, o usa “Escríbele a tu agente” abajo.",
+  "Documents from your agent": "Documentos de tu agente",
+  "Guides and papers to keep": "Guías y papeles para guardar",
+  "Open": "Abrir",
+  "Fin del período de revisión": "Fin del período de diligencia debida",
+  "Your closing": "Tu lista para el",
+  "All set for": "Todo listo para el",
+  "The latest": "Lo más",
+  "Documents your agent asked for": "Documentos que pidió tu agente",
+  "Tap Upload next to each one. A PDF or a photo, up to 10 MB. Only your agent sees them.": "Toca Subir junto a cada uno. Un PDF o una foto, hasta 10 MB. Solo tu agente los ve.",
+  "Upload": "Subir",
+  "Sent": "Enviado",
+  "Ask": "Preguntar",
+  "All sent.": "Todo enviado.",
+  "Thank you!": "¡Gracias!"
+ },
+ "patterns": {
+  "^After-closing check-in: (.+)$": "Seguimiento después del cierre: $1",
+  "^Check-in: (.+)$": "Seguimiento: $1",
+  "^Lender · (.+)$": "Prestamista · $1",
+  "^Closing attorney · (.+)$": "Abogado de cierre · $1",
+  "^Closing time confirmed \\((.+)\\)$": "Hora del cierre confirmada ($1)",
+  "^(\\d+) to send$": "$1 por enviar"
+ },
+ "digest": {
+  "eyebrow": "TU SEMANA · {street}",
+  "hi": "Hola {first}, así van las cosas.",
+  "thisWeek": "Esta semana:",
+  "comingUp": "Lo que viene:",
+  "nothing": "No hay nada pendiente esta semana. ¡Disfrútala!",
+  "closing": "Cierre:",
+  "seeAll": "Ver todo tu calendario",
+  "wire": "<b>Alerta de fraude:</b> nunca envíes dinero solo porque te lo pide un correo. Llama a tu abogado de cierre a un número que ya conoces para confirmarlo.",
+  "questions": "¿Preguntas? Solo responde a este correo. Le llega directo a {agent}{phone}.",
+  "why": "Recibes esta actualización de los lunes porque {agent} la activó para tu casa. Responde “stop” y la desactivará.",
+  "subject": "Tu semana: {street}",
+  "there": "hola"
+ },
+ "touch": {
+  "binder": {
+   "subject": "Tu carpeta de la casa: {street}",
+   "body": "{hi} Felicidades otra vez por {street}. Reuní en un solo lugar todos los papeles de tu cierre. Guárdala en un lugar seguro; te servirá para los impuestos y el día que vendas."
+  },
+  "review": {
+   "subject": "Un pequeño favor",
+   "body": "{hi} Espero que ya te estés acomodando en {street}. Si quedaste contento con todo el proceso, ¿me dejarías una reseña corta? Significa mucho y ayuda a otras familias a encontrarme. ¡Gracias!"
+  },
+  "home_value": {
+   "subject": "¿Cómo va {street}?",
+   "body": "{hi} Solo quería saludarte y ver cómo va todo en {street}. Si alguna vez tienes curiosidad por saber cuánto vale tu casa hoy, con gusto te preparo un análisis rápido. Sin compromiso."
+  },
+  "anniversary": {
+   "subject": "¡Feliz aniversario de tu casa!",
+   "body": "{hi} ¡Feliz aniversario número {years} en {street}! Espero que haya sido todo lo que querías. Avísame si en algo te puedo ayudar."
+  },
+  "holiday": {
+   "subject": "Felices fiestas",
+   "body": "{hi} Pensando en ti en estas fechas y deseando que las fiestas en {street} sean maravillosas. ¡Te deseo un excelente año nuevo!"
+  },
+  "referral": {
+   "subject": "Una pequeña petición",
+   "body": "{hi} Fue un gusto ayudarte con {street}. Si algún amigo o compañero de trabajo está pensando en comprar o vender, me encantaría que me lo presentaras. Lo voy a cuidar muy bien."
+  },
+  "settled": {
+   "subject": "¿Cómo va la casa nueva?",
+   "body": "{hi} Ya llevas unos tres meses en {street}. ¡Espero que ya se sienta como hogar! Si alguien que conoces está pensando en mudarse, te agradecería mucho que me lo presentaras."
+  },
+  "homestead": {
+   "subject": "No olvides tu exención de vivienda principal",
+   "body": "{hi} Un recordatorio ahora que eres dueño de {street}: la exención de vivienda principal (homestead) de Georgia puede bajar tus impuestos de propiedad, y la fecha límite para solicitarla con tu condado es el 1 de abril{year}. {where}. Solo toma unos minutos y se solicita una sola vez mientras vivas ahí."
+  },
+  "assessment": {
+   "subject": "Tu aviso de valuación de la propiedad",
+   "body": "{hi} Ya llegó el aviso anual de valuación de tu condado para {street}. Si quieres apelar el valor, el último día para presentarlo es el {lastDay}; el aviso explica cómo hacerlo. Apelar o no es tu decisión. Si te ayuda, con gusto te comparto ventas recientes cercanas."
+  },
+  "hi": "Hola {first}:",
+  "hiNoName": "¡Hola!"
+ }
+}
