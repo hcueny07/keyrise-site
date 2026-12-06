@@ -74,7 +74,7 @@ textarea:focus,button:focus-visible{border-color:#3DA9FF;box-shadow:0 0 0 3px rg
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var day = function (k) { var d = new Date(k + 'T12:00:00'); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
   function call(body) {
-    if (demo) return new Promise(function (ok) { setTimeout(function () { ok(body.action === 'load' ? { street: '48 Magnolia Ct', shownOn: new Date(Date.now() - 864e5).toISOString().slice(0, 10), agent: 'Alex Morgan', brokerage: 'Vinto Demo Realty', answered: false, stopped: false } : { ok: true }); }, 250); });
+    if (demo) return new Promise(function (ok) { setTimeout(function () { ok(body.action === 'load' ? { street: '48 Magnolia Ct', shownOn: new Date(Date.now() - 864e5).toISOString().slice(0, 10), agent: 'Taylor Brooks', brokerage: 'Vinto Demo Realty', answered: false, stopped: false } : { ok: true }); }, 250); });
     return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(Object.assign({ t: t }, body)) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.error || 'Something went wrong.'); return j; }); });
   }
@@ -104,7 +104,7 @@ textarea:focus,button:focus-visible{border-color:#3DA9FF;box-shadow:0 0 0 3px rg
           '<div class="ends"><span>Not for them</span><span>Very interested</span></div></div></div>' +
         '<div class="card"><p class="q">2 · What did they think of the price?</p><div class="opts" id="op">' +
           '<button type="button" data-p="high">A bit high</button><button type="button" data-p="right">About right</button><button type="button" data-p="value">Good value</button></div></div>' +
-        '<div class="card"><p class="q">3 · Anything else? (optional)</p><textarea id="c" maxlength="600" placeholder="What did they like? What held them back?"></textarea><div class="count" id="cn">0 / 600</div>' +
+        '<div class="card"><p class="q">3 · Anything else? (optional)</p><textarea id="c" maxlength="600" placeholder="What did they like? What held them back?" aria-label="Anything else? (optional)"></textarea><div class="count" id="cn">0 / 600</div>' +
           '<label class="hp" aria-hidden="true">Website<input id="hp" tabindex="-1" autocomplete="off"></label></div>' +
         '<button class="btn" id="go" type="submit" disabled>Send feedback</button><div class="err" id="err" role="alert"></div>' +
       '</form>' +

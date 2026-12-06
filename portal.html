@@ -198,6 +198,7 @@ footer a { color: var(--gold); text-decoration: none; }
   // ---------- Español ----------
   var LANG = (function () { try { var s = localStorage.getItem('vinto-lang'); if (s) return s; } catch (e) {} return /^es/i.test(navigator.language || '') ? 'es' : 'en'; })();
   var LOC = LANG === 'es' ? 'es-US' : 'en-US';
+  try { document.documentElement.lang = LANG === 'es' ? 'es' : 'en'; } catch (e) {}
   var ES = {
     'Questions': 'Preguntas', 'Ask about your deal': 'Pregunta sobre tu compra o venta', 'When is closing?': '¿Cuándo es el cierre?', 'What is due diligence?': '¿Qué es el período de diligencia?', 'Who is my lender?': '¿Quién es mi prestamista?', 'What do I bring to closing?': '¿Qué llevo al cierre?', 'How do I wire money safely?': '¿Cómo transfiero dinero de forma segura?', 'Send to my agent': 'Enviar a mi agente', 'I don’t know that one. Send it to your agent and they’ll answer here.': 'No sé esa. Envíasela a tu agente y te responderá aquí.',
     'Send a document': 'Enviar un documento', 'Share a file with your agent': 'Comparte un archivo con tu agente', 'A pre-approval letter or a signed form. PDF or photo, up to 10 MB. Never send bank account numbers or wiring details here.': 'Una carta de preaprobación o un formulario firmado. PDF o foto, hasta 10 MB. Nunca envíes aquí identificaciones, datos bancarios o de transferencias.',
@@ -264,6 +265,7 @@ footer a { color: var(--gold); text-decoration: none; }
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) { var v = tx(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
     Array.prototype.forEach.call(root.querySelectorAll('[placeholder]'), function (el) { el.placeholder = tx(el.placeholder); });
+    Array.prototype.forEach.call(root.querySelectorAll('[aria-label]'), function (el) { el.setAttribute('aria-label', tx(el.getAttribute('aria-label'))); });
   }
   function langButton() { return '<button id="langBtn" type="button">' + (LANG === 'es' ? 'English' : 'Español') + '</button>'; }
 
@@ -353,7 +355,7 @@ footer a { color: var(--gold); text-decoration: none; }
     // Ask about my deal (idea 50): answered in the browser from this deal's own dates, team and checklist. No AI.
     if (d.stage !== 'Closed') html += '<section class="card" id="qaCard"><div class="eyebrow">Questions</div><h2>Ask about your deal</h2>' +
       '<div class="chips" id="qaChips">' + ['When is closing?', 'What is due diligence?', 'Who is my lender?', 'What do I bring to closing?', 'How do I wire money safely?'].map(function (q) { return '<button type="button" class="ghost qa" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join(' ') + '</div>' +
-      '<form id="qaForm" class="ask" style="margin-top:10px"><textarea id="qaText" maxlength="200" placeholder="Type a question…"></textarea><button type="submit">Ask</button></form><div class="qaA" id="qaA"></div></section>';
+      '<form id="qaForm" class="ask" style="margin-top:10px"><textarea id="qaText" maxlength="200" placeholder="Type a question…" aria-label="Type a question…"></textarea><button type="submit">Ask</button></form><div class="qaA" id="qaA"></div></section>';
 
     // Your team (filled in after load; hidden until the agent's account supports it)
     html += '<section class="card" id="teamCard" style="display:none"><div class="eyebrow">Your team</div><h2>Who’s helping you</h2><div id="team"></div></section>';
@@ -373,7 +375,7 @@ footer a { color: var(--gold); text-decoration: none; }
     var reqs = ex.requests || [];
     if (reqs.length && d.stage !== 'Closed') {
       var openR = reqs.filter(function (x) { return !x.done; }).length;
-      html += '<section class="card"><div class="eyebrow">Documents your agent asked for</div><h2>' + (openR ? openR + ' to send' : 'All sent. <em>Thank you!</em>') + '</h2><p class="sub">Tap Upload next to each one. A PDF or a photo, up to 10 MB. Only your agent sees them.</p><div style="margin-top:8px">';
+      html += '<section class="card"><div class="eyebrow">Documents your agent asked for</div><h2>' + (openR ? openR + ' to send' : 'All sent. <em>Thank you!</em>') + '</h2><p class="sub">Tap Upload next to each one. A PDF or a photo, up to 10 MB. Only your agent and their office see them.</p><div style="margin-top:8px">';
       reqs.forEach(function (x) {
         html += '<div class="req' + (x.done ? ' on' : '') + '"><span class="lbl">' + esc(x.label) + '</span>' + (x.done ? '<span class="got">Sent</span>' : '<label class="upbtn">Upload<input type="file" class="reqFile" data-item="' + esc(x.id) + '" accept="application/pdf,image/jpeg,image/png,image/heic"></label>') + '</div><div class="saved reqMsg" data-for="' + esc(x.id) + '"></div>';
       });
@@ -382,7 +384,7 @@ footer a { color: var(--gold); text-decoration: none; }
 
     // Send a document to your agent (idea 17). Never wiring or bank details: those go only by phone to the attorney.
     if (d.stage !== 'Closed') html += '<section class="card" id="upCard"><div class="eyebrow">Send a document</div><h2>Share a file with your agent</h2><p class="sub">A pre-approval letter or a signed form. PDF or photo, up to 10 MB. Never send bank account numbers or wiring details here.</p>' +
-      '<input type="file" id="upFile" accept="application/pdf,image/jpeg,image/png,image/heic" style="margin-top:10px"><div class="saved" id="upMsg" style="margin-top:8px"></div></section>';
+      '<input type="file" id="upFile" aria-label="Share a file with your agent" accept="application/pdf,image/jpeg,image/png,image/heic" style="margin-top:10px"><div class="saved" id="upMsg" style="margin-top:8px"></div></section>';
 
     // 3. Buyers: showing tour with ratings and commute
     if (buyer && d.tour && d.tour.homes && d.tour.homes.length) {
@@ -395,7 +397,7 @@ footer a { color: var(--gold); text-decoration: none; }
           '<div class="links"><a href="' + maps(h.address) + '" target="_blank" rel="noopener">Map</a>' +
           (d.commute ? '<a href="' + drive(h.address, d.commute) + '" target="_blank" rel="noopener">Drive to ' + esc(String(d.commute).split(',')[0]) + '</a>' : '') + '</div>' +
           '<div class="stars" role="group" aria-label="Rate this home">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-s="' + n + '" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '"' + (n <= starsOf(r) ? ' class="on"' : '') + '>★</button>'; }).join('') + '</div>' +
-          '<textarea class="note" placeholder="Anything to remember? (optional)">' + esc(r.note || '') + '</textarea></div>';
+          '<textarea class="note" placeholder="Anything to remember? (optional)" aria-label="Anything to remember? (optional)">' + esc(r.note || '') + '</textarea></div>';
       });
       if (d.tour.homes.length > 1) html += '<div class="eyebrow" style="margin-top:22px">Your ranking</div><p class="sub">Your favorite on top. Use the arrows to move a home.</p><ol class="rank" id="rank"></ol>';
       html += '</section>';
@@ -452,15 +454,15 @@ footer a { color: var(--gold); text-decoration: none; }
       html += '<section class="card" id="afterCard" style="display:none"><div class="eyebrow">Welcome home</div><h2>Your agent, <em>for life</em></h2><p class="sub">Questions about the house, a home value update or a friend who’s moving? Your agent is one tap away.</p>' +
         '<button class="ghost" type="button" id="askValue">What’s my home worth now?</button>' +
         '<form id="refer" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:6px">Refer a friend</div>' +
-        '<input class="note" id="refName" maxlength="80" placeholder="Their name">' +
-        '<input class="note" id="refContact" maxlength="120" placeholder="Their phone or email">' +
-        '<textarea class="note" id="refNote" maxlength="300" placeholder="Buying, selling, or just curious? (optional)"></textarea>' +
+        '<input class="note" id="refName" maxlength="80" placeholder="Their name" aria-label="Their name">' +
+        '<input class="note" id="refContact" maxlength="120" placeholder="Their phone or email" aria-label="Their phone or email">' +
+        '<textarea class="note" id="refNote" maxlength="300" placeholder="Buying, selling, or just curious? (optional)" aria-label="Buying, selling, or just curious? (optional)"></textarea>' +
         '<button class="ghost" type="submit">Send to my agent</button> <span class="saved" id="refSaved"></span></form></section>';
     }
 
     // Message your agent (shows once the agent's account supports it)
     html += '<section class="card" id="msgCard" style="display:none"><div class="eyebrow">Questions?</div><h2>Message your agent</h2><p class="sub">Ask anything about your move. Your agent gets it in Vinto and the answer shows up here.</p><div class="thread" id="thread"></div>' +
-      '<form class="ask" id="askForm"><textarea id="askText" maxlength="1000" placeholder="Type a question…"></textarea><button type="submit">Send</button></form></section>';
+      '<form class="ask" id="askForm"><textarea id="askText" maxlength="1000" placeholder="Type a question…" aria-label="Type a question…"></textarea><button type="submit">Send</button></form></section>';
 
     // County public records (sellers only; filled in after load, hidden if there's none)
     if (seller) html += '<section class="card" id="pubCard" style="display:none"><div class="eyebrow">Public records (county)</div><h2>What the county has on file</h2><p class="sub">From the county’s tax records, not the MLS. They may be outdated. Tell your agent if anything looks wrong.</p><div class="facts" id="pubFacts"></div></section>';
@@ -478,7 +480,7 @@ footer a { color: var(--gold); text-decoration: none; }
     var pulsePhase = pulseFor(d);
     if (PULSE && pulsePhase) html += '<section class="card" id="pulseCard"><div class="eyebrow">Quick check-in</div><h2>' + (pulsePhase === 'after' ? 'How did we do?' : 'How are we doing?') + '</h2><p class="sub">Only your agent sees this.</p>' +
       '<div class="chips" id="pulseBtns">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="ghost" data-n="' + n + '">' + n + '</button>'; }).join(' ') + '</div><p class="sub">1 = not great · 5 = great</p>' +
-      '<form id="pulseForm" class="ask" style="display:none;margin-top:10px"><textarea id="pulseNote" maxlength="300" placeholder="Anything we could do better? (optional)"></textarea><button type="submit">Send</button></form><div class="qaA" id="pulseDone"></div></section>';
+      '<form id="pulseForm" class="ask" style="display:none;margin-top:10px"><textarea id="pulseNote" maxlength="300" placeholder="Anything we could do better? (optional)" aria-label="Anything we could do better? (optional)"></textarea><button type="submit">Send</button></form><div class="qaA" id="pulseDone"></div></section>';
 
     html += '<p class="empty" style="text-align:center;margin-top:22px">Updated ' + new Date(d.updated || Date.now()).toLocaleString(LOC, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '. Questions? Text your agent anytime.</p>';
     html += '</div></main>';

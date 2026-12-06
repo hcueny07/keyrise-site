@@ -86,7 +86,7 @@ input:focus{border-color:#3DA9FF;box-shadow:0 0 0 3px rgba(61,169,255,.2)}
     if (!d || !d.street) { app.innerHTML = '<div class="center">This listing isn’t taking offers through this link anymore. Send it to the listing agent directly.</div>'; return; }
     app.innerHTML = '<div class="eyebrow">Submit an offer</div><h1>' + esc(d.street) + ',<br><em>your offer.</em></h1>' +
       '<p class="lead">Drop the signed offer as a PDF. It goes straight to ' + esc(d.agent) + ', the listing agent.</p>' +
-      '<form id="f"><div class="card"><p class="q">You</p><input type="text" id="nm" maxlength="80" placeholder="Your name" autocomplete="name"><div class="gap"></div><input type="email" id="em" maxlength="200" placeholder="Your email" autocomplete="email"></div>' +
+      '<form id="f"><div class="card"><p class="q">You</p><input type="text" id="nm" maxlength="80" placeholder="Your name" aria-label="Your name" autocomplete="name"><div class="gap"></div><input type="email" id="em" maxlength="200" placeholder="Your email" aria-label="Your email" autocomplete="email"></div>' +
       '<div class="card"><p class="q">The offer</p><label class="file" id="drop"><b id="fn">Choose the PDF</b><span>Up to 15 MB</span><input type="file" id="pdf" accept="application/pdf"></label></div>' +
       '<input class="hp" type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="btn" type="submit">Send the offer</button><div class="err" id="err"></div></form>' +

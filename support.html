@@ -126,12 +126,12 @@ p,li{max-width:65ch}
   </div>
 </section>
 
-<section id="computer" style="padding-bottom:0">
+<section id="computer" style="padding-bottom:0" data-portal-on hidden>
   <div class="wrap">
     <span class="eyebrow">On your computer</span>
     <h2 style="margin-top:14px">Vinto in your web browser.</h2>
     <div class="places">
-      <div class="place"><b>Sign in</b><span>Go to your Vinto portal (the <a data-portal="/" href="https://vinto-app.netlify.app">Sign in</a> button at the top of this site) and use the same email and password as your iPhone.</span></div>
+      <div class="place"><b>Sign in</b><span>Go to your Vinto portal (the <a data-portal="/" href="https://app.vintorealty.com">Sign in</a> button at the top of this site) and use the same email and password as your iPhone.</span></div>
       <div class="place"><b>Add a contract</b><span>Drag a PDF onto the window, or press U. Pick the deal, and Vinto reads it the same way it does on your phone.</span></div>
       <div class="place"><b>Find anything</b><span>Press / to search deals, clients and tools. Press N to start a new deal.</span></div>
       <div class="place"><b>Print a deal</b><span>On a deal, choose Printable deal sheet, then your browser's Print.</span></div>
@@ -179,6 +179,7 @@ p,li{max-width:65ch}
       <details><summary>How do I send a file to my broker?</summary><p>Open the deal and tap Documents. Contract check shows what is still missing. When it’s complete, open Broker review and send it.</p></details>
       <details><summary>How do I add signature boxes for e-signing?</summary><p>Open the deal, tap Documents, then “Add boxes and share”. Upload the result to your e-signature service and choose to turn the PDF’s fields into signature fields.</p></details>
       <details><summary>Where do property details come from?</summary><p>From the documents you add and from public county records. Vinto is not connected to an MLS.</p></details>
+      <details id="cancel"><summary>How do I cancel?</summary><p>Use the billing page link in your Vinto receipt email from Stripe (sign in with the same email), or email <a href="mailto:support@vintorealty.com?subject=Cancel%20my%20Vinto%20subscription">support@vintorealty.com</a> from the email on your account. Cancel during the 10-day trial and you’re never charged. After that, you keep Vinto until the end of the period you’ve paid for, and you aren’t charged again.</p></details>
       <details><summary>Can I get a copy of my data, or have it deleted?</summary><p>Yes. To delete your account, open Office in the app and tap Delete my account; it is deleted within 30 days and we email you when it’s done. For a copy of your data, email us. See the <a href="privacy.html" style="color:var(--gold)">privacy policy</a>.</p></details>
     </div>
     <span class="eyebrow" style="display:block;margin-top:56px">Every step of the job</span>
@@ -208,7 +209,7 @@ p,li{max-width:65ch}
   </div>
 </section>
 
-<footer><div class="wrap"><p>© <span id="y">2026</span> Cueny Ventures LLC · Vinto</p><nav><a href="./">Home</a><a href="brokers.html">For brokers</a><a href="integrations.html">Works with your tools</a><a href="privacy.html">Privacy</a><a href="mailto:support@vintorealty.com">Contact</a></nav></div></footer>
+<footer><div class="wrap"><p>© <span id="y">2026</span> Cueny Ventures LLC · Vinto</p><nav><a href="./">Home</a><a href="brokers.html">For brokers</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@vintorealty.com">Contact</a></nav></div></footer>
 
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 <script>

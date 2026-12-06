@@ -97,8 +97,8 @@ input:focus{border-color:#3DA9FF;box-shadow:0 0 0 3px rgba(61,169,255,.2)}
       (lender ? '<div class="card"><p class="q">The appraisal</p>' + pick('appraisal', [['not_ordered', 'Not ordered yet'], ['ordered', 'Ordered'], ['received', 'Back'], ['na', 'Not needed']]) + '</div>' : '') +
       '<div class="card"><p class="q">' + (lender ? 'Clear to close?' : 'Ready to close?') + '</p>' + pick('clearToClose', [[true, 'Yes'], [false, 'Not yet']]) + '</div>' +
       '<div class="card"><p class="q">Closing time confirmed?</p>' + pick('closingConfirmed', [[true, 'Yes'], [false, 'Not yet']]) +
-      '<div class="gap"></div><input type="text" id="ct" maxlength="60" placeholder="Day and time (optional)" value="' + esc(a.closingTime || '') + '"></div>' +
-      '<div class="card"><p class="q">Anything you need?</p><textarea id="needs" maxlength="500" placeholder="A document, a signature, an answer (optional)">' + esc(a.needs || '') + '</textarea></div>' +
+      '<div class="gap"></div><input type="text" id="ct" maxlength="60" placeholder="Day and time (optional)" aria-label="Closing day and time (optional)" value="' + esc(a.closingTime || '') + '"></div>' +
+      '<div class="card"><p class="q">Anything you need?</p><textarea id="needs" maxlength="500" placeholder="A document, a signature, an answer (optional)" aria-label="Anything you need?">' + esc(a.needs || '') + '</textarea></div>' +
       '<button class="btn" type="submit">Send update</button><div class="err" id="err"></div></form>' +
       '<p class="fine">Only ' + esc(d.agent) + ' sees your notes. A short status line may show on their client’s private page if they choose. Prefer email? Just reply to it.</p>';
     Array.prototype.forEach.call(app.querySelectorAll('.pick'), function (g) {

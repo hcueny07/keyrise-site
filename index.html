@@ -298,6 +298,17 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   .mbar.off{transform:translateY(150%)}
   footer{padding-bottom:100px}
 }
+/* Small phones (Dec 6 audit): logo, Help and the trial button fit in the bar at 375 and 320 px without clipping. */
+@media (max-width:400px){
+  .bar{gap:6px;padding:6px 6px 6px 14px}
+  .brand{gap:8px}.brand span{letter-spacing:.22em}
+  .mhelp{padding:0 8px}
+  .bar .btn-sm{padding:0 14px;font-size:14px;white-space:nowrap}
+}
+@media (max-width:340px){
+  .brand span{letter-spacing:.14em;font-size:12.5px}
+  .bar .btn-sm{padding:0 12px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}html{scroll-behavior:auto}
   .reveal,.js .ch .num,.js .ch h2,.js .ch .ln,.js .ch .more,.js .ch .mph{opacity:1;transform:none}
@@ -338,7 +349,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
     <p class="hfine">$0 today · $11.99 a month after · No setup fee</p>
   </div>
   <div class="wrap" style="margin-top:72px">
-    <div class="fx-marquee" aria-label="What Vinto does: Leads answered fast, Who to call today, Listing presentations, Launch checklist, Showing feedback, Monday seller updates, Offers side by side, Every date read for you to check, What changed?, Repair requests, A private link for every client, Broker review, Money coming in, Year-end packet"><div class="fx-track" aria-hidden="true"><span>Leads answered fast</span><span>Who to call today</span><span>Listing presentations</span><span>Launch checklist</span><span>Showing feedback</span><span>Monday seller updates</span><span>Offers side by side</span><span>Every date read for you to check</span><span>What changed?</span><span>Repair requests</span><span>A private link for every client</span><span>Broker review</span><span>Money coming in</span><span>Year-end packet</span><span>Leads answered fast</span><span>Who to call today</span><span>Listing presentations</span><span>Launch checklist</span><span>Showing feedback</span><span>Monday seller updates</span><span>Offers side by side</span><span>Every date read for you to check</span><span>What changed?</span><span>Repair requests</span><span>A private link for every client</span><span>Broker review</span><span>Money coming in</span><span>Year-end packet</span></div></div>
+    <div class="fx-marquee" aria-label="Leads answered fast, Every date, checked by you, Clients always informed, One app for the whole deal"><div class="fx-track" aria-hidden="true"><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span></div></div>
   </div>
 </section>
 
@@ -443,7 +454,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
           <div class="cd ans">
             <p class="k">Drafted for you</p>
             <p>Hi Morgan, thanks for asking about 48 Magnolia Ct. I&rsquo;d be glad to show it to you. Does Saturday afternoon work?</p>
-            <div class="src"><i></i>You read it and send it. Nothing goes out on its own.</div>
+            <div class="src"><i></i>You read it and send it. Nothing goes out unless you send it or turn on &ldquo;Send these for me.&rdquo;</div>
           </div>
           <p class="sh">Follow-up plan <a>4 weeks</a></p>
           <div class="tags" style="margin-top:0"><span class="y">Day 1</span><span>Day 3</span><span>Day 7</span><span>Day 14</span><span>Day 28</span></div>
@@ -549,13 +560,13 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   </div>
 </section>
 
-<section id="computer" class="vcomp">
+<section id="computer" class="vcomp" data-portal-on hidden>
   <div class="wrap vcomp-g">
     <div>
       <p class="label">On your computer too</p>
       <h2 class="reveal" style="margin-top:14px">Your phone, <em>and your desk.</em></h2>
       <p class="sub">Sign in at your Vinto portal from any computer: the same deals, dates, clients and documents as your iPhone. Drag a contract in, and it's read the same way.</p>
-      <div class="vcomp-acts"><a class="btn btn-black" data-portal="/" href="https://vinto-app.netlify.app">Sign in to your portal</a><a class="btn btn-white" href="support.html#computer">How it works</a></div>
+      <div class="vcomp-acts"><a class="btn btn-black" data-portal="/" href="https://app.vintorealty.com">Sign in to your portal</a><a class="btn btn-white" href="support.html#computer">How it works</a></div>
     </div>
     <ul class="vcomp-list">
       <li><b>Same account.</b> Sign in with the email and password you use on your iPhone.</li>
@@ -592,7 +603,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
       <details><summary>Who can use Vinto?</summary><p>Licensed real estate agents. Try it on your own deals, then bring your team or broker in when you’re ready.</p></details>
       <details><summary>How does the free trial work?</summary><p>Add a card and pay $0 today. After 10 days it’s $11.99 a month. Cancel before day 10 and you’re never charged.</p></details>
       <details><summary>Is my data used to train AI?</summary><p>No. The AI runs under terms that forbid it, and you confirm every date against the contract.</p></details>
-      <details><summary>Who sees my deals?</summary><p>You do. Your broker sees files you send for review. Clients never see prices or commission.</p></details>
+      <details><summary>Who sees my deals?</summary><p>You, and anyone you share a deal with. If you join an office, your broker and office admins can see the deals and files you keep there. Clients never see prices or commission.</p></details>
       <details><summary>Can I cancel?</summary><p>Anytime. Month to month, and your data is yours.</p></details>
     </div>
   </div>
@@ -614,7 +625,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 <footer>
   <div class="wrap">
     <p>© <span id="y">2026</span> Cueny Ventures LLC · Vinto</p>
-    <nav><a href="brokers.html">For brokers</a><a href="roi.html">Savings calculator</a><a href="upload.html">Upload a document</a><a href="support.html">Help</a><a href="integrations.html">Works with your tools</a><a href="privacy.html">Privacy</a><a data-demo href="mailto:support@vintorealty.com?subject=Vinto">Talk to us</a></nav>
+    <nav><a href="brokers.html">For brokers</a><a href="roi.html">Savings calculator</a><a href="upload.html">Upload a document</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a data-demo href="mailto:support@vintorealty.com?subject=Vinto">Talk to us</a></nav>
   </div>
 </footer>
 

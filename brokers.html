@@ -64,7 +64,7 @@ section{padding:100px 0}
 .qfoot{font-size:12.5px;color:var(--muted);padding:12px 8px 2px;display:flex;justify-content:space-between;gap:10px}
 .qfoot button{background:none;border:0;color:var(--gold);font-weight:600;cursor:pointer;font-size:12.5px}
 
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}.three.four{grid-template-columns:repeat(2,1fr)}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
 .card .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .card h3{margin-top:12px}.card p{margin-top:8px;color:var(--muted);font-size:15.5px}
@@ -78,7 +78,7 @@ section{padding:100px 0}
 .cta{text-align:center}.cta p{margin:16px auto 0;max-width:560px;color:var(--muted-d);font-size:18px}.cta .actions{justify-content:center}
 footer{background:var(--obsidian);color:rgba(255,255,255,.5);padding:34px 0 44px;font-size:14px;border-top:1px solid var(--edge-s)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer nav{display:flex;gap:22px}footer a{color:rgba(255,255,255,.72);text-decoration:none}
-@media (max-width:900px){.hgrid,.side{grid-template-columns:1fr;gap:40px}.three,.steps3{grid-template-columns:1fr}.nav a:not(.btn){display:none}section{padding:76px 0}}
+@media (max-width:900px){.hgrid,.side{grid-template-columns:1fr;gap:40px}.three,.three.four,.steps3{grid-template-columns:1fr}.nav a:not(.btn){display:none}section{padding:76px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style id="bright-dec4">
@@ -109,7 +109,7 @@ p,li{max-width:65ch}
 <section class="dark hero">
   <header class="top"><div class="wrap">
     <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
-    <nav class="nav"><a href="./">Home</a><a href="./#portal">Client portal</a><a href="./#pricing">Pricing</a><a href="support.html">Help</a><a class="btn btn-gold" data-watch href="video/vinto-how-to.mp4">Watch how it works</a></nav>
+    <nav class="nav"><a href="./">Home</a><a href="./#story">Client portal</a><a href="./#pricing">Pricing</a><a href="support.html">Help</a><a class="btn btn-gold" data-watch href="video/vinto-how-to.mp4">Watch how it works</a></nav>
   </div></header>
   <div class="wrap hgrid">
     <div>
@@ -130,19 +130,11 @@ p,li{max-width:65ch}
   <div class="wrap">
     <span class="eyebrow">What you get</span>
     <h2 style="margin-top:16px;max-width:720px">Your office, on <em class="s">one screen.</em></h2>
-    <div class="three">
-      <div class="card"><span class="k">Review queue</span><h3>Files arrive checked.</h3><p>You set the required documents for listings and for buyers. Vinto checks each file against them before the agent can send it to you.</p></div>
-      <div class="card"><span class="k">Office view</span><h3>Every agent’s dates.</h3><p>See what is due this week across the office without asking anyone. Each agent still sees only their own deals.</p></div>
-      <div class="card"><span class="k">License in the loop</span><h3>A record of every AI draft.</h3><p>Who approved it and when, in a monthly list. Wire instructions and bank details are kept away from AI.</p></div>
-      <div class="card"><span class="k">Onboarding</span><h3>New agents get a guide.</h3><p>A first deal laid out step by step, linked to your own training files.</p></div>
-      <div class="card"><span class="k">Your standards</span><h3>Your checklists and vendors.</h3><p>Listing steps, required documents, preferred vendors and office resources, the same for every agent.</p></div>
-      <div class="card"><span class="k">Control</span><h3>Your office, your list.</h3><p>You add your agents by email, and you can turn off an agent’s access in one tap.</p></div>
-      <div class="card"><span class="k">Lead routing</span><h3>Leads go where you say.</h3><p>New leads from agent pages and open houses go to you, round robin to chosen agents, or to a shared pool agents claim.</p></div>
-      <div class="card"><span class="k">Team activity</span><h3>Who is following up.</h3><p>Leads received, first-reply time, follow-ups done, showings, deals opened and closed, per agent, this month or last.</p></div>
-      <div class="card"><span class="k">Coordinator seat</span><h3>Your coordinator, built in.</h3><p>An agent names the office coordinator once, and every new deal is shared with them to upload documents and keep dates.</p></div>
-      <div class="card"><span class="k">Reminders</span><h3>Licenses and trust account.</h3><p>Agents whose license or CE hours are coming due, earnest money held on open deals, and a monthly reconciliation reminder.</p></div>
-      <div class="card"><span class="k">Templates</span><h3>One checklist per deal type.</h3><p>Office default to-dos for buyer, listing, new construction, lease and referral deals, with dates counted from the contract.</p></div>
-      <div class="card"><span class="k">Ads</span><h3>Firm name on every ad.</h3><p>Graphics, posts and emails carry the firm name and phone, and listing copy gets a fair-housing word check before it goes out.</p></div>
+    <div class="three four">
+      <div class="card"><span class="k">Review</span><h3>Files arrive checked.</h3><p>Vinto checks each file against your office’s required documents before an agent can send it to you. You approve it, or send it back with a note.</p></div>
+      <div class="card"><span class="k">Visibility</span><h3>The whole office at a glance.</h3><p>What is due this week, who is following up, and which deals need you, without asking anyone.</p></div>
+      <div class="card"><span class="k">Standards</span><h3>Your way, for every agent.</h3><p>Your checklists, documents and vendors, the same for everyone, with a step-by-step guide for new agents.</p></div>
+      <div class="card"><span class="k">Control</span><h3>A licensed agent in the loop.</h3><p>Agents approve every AI draft, and you keep the record. You add or remove agents by email.</p></div>
     </div>
   </div>
 </section>
@@ -174,12 +166,12 @@ p,li{max-width:65ch}
   <div class="wrap">
     <span class="eyebrow">$11.99 per agent / month or $119.90 / year · No setup fee</span>
     <h2 style="margin-top:16px">See it with your <em class="s">own</em> file.</h2>
-    <p>Month to month, with 30 days' notice to cancel. Your transaction files belong to your brokerage.</p>
+    <p>Month to month. Cancel anytime. Your transaction files belong to your brokerage.</p>
     <div class="actions" style="margin-top:30px"><a class="btn btn-gold" data-watch href="video/vinto-how-to.mp4">Watch how it works →</a><a class="btn btn-glass" href="roi.html">What status updates cost your office</a></div>
   </div>
 </section>
 
-<footer><div class="wrap"><p>© <span id="y">2026</span> Cueny Ventures LLC · Vinto</p><nav><a href="./">Home</a><a href="roi.html">Savings calculator</a><a href="upload.html">Upload a document</a><a href="support.html">Help</a><a href="integrations.html">Works with your tools</a><a href="privacy.html">Privacy</a><a data-demo href="#">Talk to us</a></nav></div></footer>
+<footer><div class="wrap"><p>© <span id="y">2026</span> Cueny Ventures LLC · Vinto</p><nav><a href="./">Home</a><a href="roi.html">Savings calculator</a><a href="upload.html">Upload a document</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a data-demo href="#">Talk to us</a></nav></div></footer>
 
 <script>
 (function () {

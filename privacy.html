@@ -19,7 +19,7 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
     <nav class="nav">
-      <a href="./#real">The app</a>
+      <a href="./#story">The app</a>
       <a href="brokers.html">For brokers</a>
       <a href="./#pricing">Pricing</a>
       <a href="upload.html">Upload a document</a><a href="support.html">Help</a>
@@ -30,7 +30,7 @@
 <main class="doc"><div class="wrap">
 <span class="eyebrow">Vinto</span>
 <h1>Privacy Policy</h1>
-<p class="meta">Effective December 3, 2026</p>
+<p class="meta">Effective December 7, 2026</p>
 <p>Vinto is a private app for licensed real estate agents, on their own or through their brokerage or team. This policy explains what the app stores, why, and who can see it.</p>
 
 <h2>Who we are</h2>
@@ -44,16 +44,24 @@
 <li><strong>Device permissions the agent turns on:</strong> calendar (for showing reminders), contacts (to pick a client; only the contact the agent picks is saved), camera and photos (to scan documents and business cards), Face ID (to unlock the app; the face data never leaves the phone), and notifications.</li>
 <li><strong>Usage and crash information:</strong> how much the AI is used, for billing limits, and crash reports with names, phone numbers, emails, addresses and dollar amounts removed.</li>
 <li><strong>Agents' mailing lists:</strong> the names and email addresses an agent adds for their own email updates (such as Just Listed or Just Sold), and who has asked not to get them.</li>
-<li><strong>Billing:</strong> brokerages and teams are billed by invoice through our payment processor. We see the plan, amount and billing email, never a full card number.</li>
+<li><strong>Emails agents forward to Vinto:</strong> contracts and other documents, lead emails (each one becomes a lead record with the person's name, contact details and message), and emails from showing services, lenders and closing attorneys, which Vinto uses to keep a log of showing appointments and update the deal.</li>
+<li><strong>Language choice:</strong> the language (English or Spanish) an agent picks for a client's private link.</li>
+<li><strong>Billing:</strong> an agent who signs up on their own pays by card through Stripe Checkout, Stripe's secure payment page. Vinto never sees or stores the full card number; we see the plan, the amount, the billing email and the card's brand and last four digits. Brokerages and teams may be billed by invoice instead.</li>
 </ul>
 
 <h2>Clients, guests and visitors to Vinto pages</h2>
-<p>Agents can share a few Vinto web pages with other people. What someone enters on these pages goes only to the agent who shared the page.</p>
+<p>Agents can share a few Vinto web pages with other people. What someone enters on these pages goes to the agent who shared the page. If the agent belongs to an office, that office's broker and admins can see it too.</p>
 <ul>
-<li><strong>Client portal:</strong> a private link that shows a buyer or seller their own timeline, to-dos and team. Questions, check-offs and any documents the client sends go to their agent. We note when the portal was last opened so the agent knows the client saw an update. Prices and commission are never shown on it.</li>
+<li><strong>Client portal:</strong> a private link that shows a buyer or seller their own timeline, to-dos and team. Questions, check-offs and any documents the client sends go to their agent. If the agent turns it on for that deal, a client's question may be answered by AI (Anthropic's Claude) using only the deal's confirmed dates, checklist and partner updates; anything else goes to the agent. We note when the portal was last opened so the agent knows the client saw an update. Prices and commission are never shown on it.</li>
 <li><strong>Open house sign-in:</strong> a guest's name, email, phone and whether they have an agent go to the hosting agent. If the guest asks to hear about homes, they're added to that agent's mailing list.</li>
 <li><strong>Agent pages:</strong> a message sent from an agent's page (name, contact details and the message) goes to that agent, who may add the person to their mailing list.</li>
 <li><strong>Partner pages:</strong> a lender, closing attorney or other agent can see a transaction's dates and the agent's contact details. These pages never show client names, prices or notes.</li>
+<li><strong>Partner check-in:</strong> if the agent turns it on, the lender and closing attorney on a deal get a weekly email with a private link. What they enter (appraisal, clear to close, closing time, anything they need) goes to the agent's deal.</li>
+<li><strong>Offer page:</strong> a buyer's agent can send an offer through a listing's private offer link. Their name, email and the offer PDF go to the listing agent, and the offer is read by AI so its terms appear on the listing.</li>
+<li><strong>Showing feedback:</strong> a buyer's agent who showed a listing can answer three questions on a private link. The answers go to the listing agent, who chooses what the seller can see.</li>
+<li><strong>Uploads from clients and others on a deal:</strong> files a client or another party sends go to the agent's files for that deal. They are not read by AI, except a pre-approval letter the agent asked for, which may be read to fill in the buyer's details. Photo IDs are never sent to AI.</li>
+<li><strong>Listing presentation:</strong> a seller can open the listing plan the agent sends. The agent sees when it was opened.</li>
+<li><strong>"Your home" email:</strong> if the agent turns it on for a past client, that client gets a monthly email about their home (the area's price trend as a percent, a seasonal tip, their home anniversary). It shows no dollar amounts, replies go to the agent, and every email has a link to stop it.</li>
 </ul>
 <p>Email updates are sent by the agent, either from the agent's own email account or through Vinto's email service on the agent's behalf, and every one tells you how to stop getting them. To have your information removed, ask the agent or email support@vintorealty.com.</p>
 
@@ -61,7 +69,7 @@
 <p>To improve Vinto and fix problems, the app records basic activity events, for example when a feature is opened or used. Each event contains only the agent's account, their brokerage, the name of the feature and the time. Events never include client names, contact details, property addresses, prices, or the contents of documents or messages. We use this information only to understand which features help agents and to find bugs. We do not sell it or use it for advertising. Usage events are kept for 24 months and then deleted.</p>
 
 <h2>How we use it</h2>
-<p>Only to run the app for the agent and their brokerage: organizing transactions, sending deadline reminders and notifications, and answering the agent's questions with AI. Cueny Ventures does not sell data, show ads, or email anyone in an agent's lists for its own marketing.</p>
+<p>Only to run the app for the agent and their brokerage: organizing transactions, sending deadline reminders and notifications, a Monday recap email to the agent (which they can turn off from the email), and answering the agent's questions with AI. Cueny Ventures does not sell data, show ads, or email anyone in an agent's lists for its own marketing.</p>
 
 <h2>Who can see it</h2>
 <ul>
@@ -74,12 +82,13 @@
 <h2>Service providers</h2>
 <ul>
 <li><strong>Supabase</strong> stores the app's data in an encrypted cloud database.</li>
-<li><strong>Anthropic</strong> provides the AI (Claude) that reads contracts and answers questions. The contract pages and questions sent for reading can include client names and prices. Bank account, card and Social Security numbers typed into a question or note are removed first, and files named like wiring instructions or bank paperwork are never sent. Numbers printed inside a contract or a scan are not removed, so agents shouldn't upload checks, IDs or bank statements for reading. Under its commercial terms Anthropic may not train its models on the app's data, and it keeps what it receives for up to 30 days for safety review before deleting it. Each agent is asked before AI is used, and a brokerage can turn AI off for its whole office. A brokerage can turn AI off for its whole office.</li>
-<li><strong>Resend</strong> sends and receives email for the app: messages to support, documents an agent forwards to Vinto, and weekly updates.</li>
+<li><strong>Anthropic</strong> provides the AI (Claude) that reads contracts and answers questions. The contract pages and questions sent for reading can include client names and prices. Bank account, card and Social Security numbers typed into a question or note are removed first, and files named like wiring instructions or bank paperwork are never sent. Numbers printed inside a contract or a scan are not removed, so agents shouldn't upload checks, IDs or bank statements for reading. Under its commercial terms Anthropic may not train its models on the app's data, and it keeps what it receives for up to 30 days for safety review before deleting it. The AI also helps sort an email an agent forwards when Vinto's own rules can't tell what it is (a showing, a lender update, a signed document). Each agent is asked before AI is used, and a brokerage can turn AI off for its whole office.</li>
+<li><strong>Resend</strong> sends and receives email for the app: messages to support, emails an agent forwards to Vinto, weekly updates and recaps, check-ins, and the emails an agent sends to clients through Vinto.</li>
 <li><strong>Expo</strong> delivers notifications to the agent's phone. Notifications show only a street name, never a client's name or message.</li>
 <li><strong>Sentry</strong> receives crash reports, with personal details removed.</li>
 <li><strong>Public property records and address lookups:</strong> to fill in property facts, the app sends a property's address, never a client's name, to public county record sites and address-lookup services.</li>
 <li><strong>Google Fonts</strong> serves the typefaces on Vinto's web pages, so Google's servers see a visitor's internet address when a page loads.</li>
+<li><strong>Cloudflare (cdnjs)</strong> serves the QR-code tool on the open-house sign-in page, so Cloudflare's servers see a visitor's internet address when that page loads.</li>
 <li><strong>An agent's own AI assistant:</strong> if an agent connects Vinto to their own AI assistant, what that assistant reads is handled under the agent's own account with that company.</li>
 <li><strong>BoldTrail (kvCORE):</strong> if a brokerage connects its own BoldTrail account, the agent's contacts and open-house sign-ins are exchanged with that account only.</li>
 <li><strong>Google (Gmail):</strong> support email is answered from a Google Workspace or Gmail mailbox.</li>
@@ -102,7 +111,7 @@
 <footer>
   <div class="wrap">
     <p>© 2026 Cueny Ventures LLC · Vinto</p>
-    <nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="mailto:support@vintorealty.com">Contact</a></nav>
+    <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="mailto:support@vintorealty.com">Contact</a></nav>
   </div>
 </footer>
 <script src="site.js" defer></script>
