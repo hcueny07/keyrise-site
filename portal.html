@@ -246,9 +246,11 @@ footer a { color: var(--gold); text-decoration: none; }
     'Share HOA contact info and documents (if any)': 'Comparte el contacto y documentos de la HOA (si hay)', 'Tell us about recent repairs and any warranties': 'Cuéntanos sobre reparaciones recientes y garantías',
     'Fill in your home handoff guide on your portal': 'Llena tu guía de entrega en tu portal', 'Fill in your home handoff guide below': 'Llena tu guía de entrega abajo', 'Leave keys, garage remotes and manuals for the buyer': 'Deja llaves, controles del garaje y manuales para el comprador'
   };
+  // Words shared with i18n-es.json (dates, team roles) are left out of ES on purpose so the JSON wording wins (Dec 6);
+  // keep these patterns from catching them first ("Due diligence ends" is not "Due <date>").
   var PATTERNS = [
     [/^Hi (.+),$/, 'Hola $1,'], [/^days to closing · (.+)$/, 'días para el cierre · $1'], [/^(\d+) things? left$/, function (m, n) { return n === '1' ? 'Queda 1' : 'Quedan ' + n; }],
-    [/^Due (.+)$/, 'Vence $1'], [/^(\d+) days to your home anniversary$/, 'Faltan $1 días para el aniversario de tu casa'], [/^Call (\+?[\d ().-]+)$/, 'Llamar $1'], [/^Drive to (.+)$/, 'Ruta a $1'], [/^Your showing tour(.*)$/, 'Tu recorrido de visitas$1'], [/^You · (.+)$/, 'Tú · $1'], [/^Your agent · (.+)$/, 'Tu agente · $1'],
+    [/^Due (?!diligence ends$)(.+)$/, 'Vence $1'], [/^(\d+) days to your home anniversary$/, 'Faltan $1 días para el aniversario de tu casa'], [/^Call (\+?[\d ().-]+)$/, 'Llamar $1'], [/^Drive to (.+)$/, 'Ruta a $1'], [/^Your showing tour(.*)$/, 'Tu recorrido de visitas$1'], [/^You · (.+)$/, 'Tú · $1'], [/^Your agent · (.+)$/, 'Tu agente · $1'],
     [/^Updated (.+)\. Questions\? Text your agent anytime\.$/, 'Actualizado $1. ¿Preguntas? Escríbele a tu agente cuando quieras.']
   ];
   function tx(s) {
