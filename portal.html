@@ -478,7 +478,7 @@ footer a { color: var(--gold); text-decoration: none; }
     // Satisfaction pulse (idea 74): one question at the midpoint and after closing. The answer goes to the agent
     // only, as a private portal message (no new database table). Off until tested: PULSE = false.
     var pulsePhase = pulseFor(d);
-    if (PULSE && pulsePhase) html += '<section class="card" id="pulseCard"><div class="eyebrow">Quick check-in</div><h2>' + (pulsePhase === 'after' ? 'How did we do?' : 'How are we doing?') + '</h2><p class="sub">Only your agent sees this.</p>' +
+    if (PULSE && pulsePhase) html += '<section class="card" id="pulseCard"><div class="eyebrow">Quick check-in</div><h2>' + (pulsePhase === 'after' ? 'How did we do?' : 'How are we doing?') + '</h2><p class="sub">Only your agent and their office see this.</p>' +
       '<div class="chips" id="pulseBtns">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="ghost" data-n="' + n + '">' + n + '</button>'; }).join(' ') + '</div><p class="sub">1 = not great · 5 = great</p>' +
       '<form id="pulseForm" class="ask" style="display:none;margin-top:10px"><textarea id="pulseNote" maxlength="300" placeholder="Anything we could do better? (optional)" aria-label="Anything we could do better? (optional)"></textarea><button type="submit">Send</button></form><div class="qaA" id="pulseDone"></div></section>';
 
