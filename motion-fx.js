@@ -84,8 +84,14 @@
     var mo = new MutationObserver(function (list) {
       list.forEach(function (m) {
         var el = m.target;
-        if (el.classList.contains('on') && !(m.oldValue || '').split(' ').includes('on')) {
-          M.animate(el, { opacity: [0, 1], transform: ['translateY(18px) scale(.985)', 'none'], filter: ['blur(6px)', 'blur(0px)'] }, { duration: 0.75, ease: ease });
+        var was = (m.oldValue || '').split(' ').includes('on'), now = el.classList.contains('on');
+        // Dec 5 fix: the animation used to leave opacity 1 on the screen it showed, so scrolling back UP the story the
+        // later screens stayed on top. Stop and clear it whenever a screen hands off, so the CSS (.s / .s.on) decides.
+        if (was && !now) { if (el._fx && el._fx.stop) el._fx.stop(); el.style.opacity = ''; el.style.transform = ''; el.style.filter = ''; }
+        if (now && !was) {
+          el._fx = M.animate(el, { opacity: [0, 1], transform: ['translateY(18px) scale(.985)', 'none'], filter: ['blur(6px)', 'blur(0px)'] }, { duration: 0.75, ease: ease });
+          var done = function () { if (el.classList.contains('on')) { el.style.opacity = ''; el.style.transform = ''; el.style.filter = ''; } };
+          if (el._fx && el._fx.finished && el._fx.finished.then) el._fx.finished.then(done, done); else if (el._fx && el._fx.then) el._fx.then(done, done);
         }
       });
     });

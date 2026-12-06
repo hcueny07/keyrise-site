@@ -68,6 +68,10 @@ section{padding:120px 0}
 /* Cover */
 .hero{padding:170px 0 90px}
 .hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hsolo{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hsolo .sub{margin-left:auto;margin-right:auto;max-width:34ch}
+.hacts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.hfine{margin-top:16px;color:var(--ink3,#76716A);font-size:14px;letter-spacing:.01em}
 .hero h1{margin-top:18px;font:400 clamp(60px,8.2vw,112px)/.95 var(--serif);letter-spacing:-.02em}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero .sub{margin-top:22px;max-width:30ch;color:var(--ink2);font-size:21px;line-height:1.5}
@@ -317,33 +321,18 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 
 <main>
 <section class="hero">
-  <div class="wrap hgrid">
-    <div>
-      <p class="label">The daily app for real estate agents</p>
-      <h1>Every deal,<br><em>handled.</em></h1>
-      <p class="sub">Add the contract once. Vinto keeps every date, every client and every detail on track.</p>
-      <div class="watch"><a class="btn btn-white" data-watch href="video/vinto-how-to.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a></div>
-    </div>
-    <div class="bcard">
-      <p class="blbl">10 days free</p>
-      <h2>Start your <em>free trial</em></h2>
-      <p class="dim">Every feature. Card required, $0 today. Cancel anytime before day 10.</p>
-      <a class="btn btn-gold" href="start.html">Start your 10-day free trial</a>
-      <p class="alt"><a href="#pricing">$11.99 per agent a month · No setup fee</a></p>
-    </div>
+  <div class="wrap hsolo">
+    <h1>Every deal,<br><em>handled.</em></h1>
+    <p class="sub">Add the contract once. Vinto keeps every date on track.</p>
+    <div class="hacts"><a class="btn btn-gold" href="start.html">Start your 10-day free trial</a><a class="btn btn-white" data-watch href="video/vinto-how-to.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a></div>
+    <p class="hfine">$0 today · $11.99 a month after · No setup fee</p>
   </div>
-  <div class="wrap" style="margin-top:56px">
-    <div class="strip reveal">
-      <div><b>10</b><span>Days free</span></div>
-      <div><b>$0</b><span>Due today</span></div>
-      <div><b>1</b><span>Private link per client</span></div>
-      <div><b>0</b><span>Setup fee</span></div>
-    </div>
+  <div class="wrap" style="margin-top:72px">
     <div class="fx-marquee" aria-label="What Vinto does: Reads the contract, Every date counted, Reminders before each deadline, A private link for every client, Broker review, Showings and feedback, Open house sign-in, Seller net sheet, Compare offers"><div class="fx-track" aria-hidden="true"><span>Reads the contract</span><span>Every date counted</span><span>Reminders before each deadline</span><span>A private link for every client</span><span>Broker review</span><span>Showings and feedback</span><span>Open house sign-in</span><span>Seller net sheet</span><span>Compare offers</span><span>Reads the contract</span><span>Every date counted</span><span>Reminders before each deadline</span><span>A private link for every client</span><span>Broker review</span><span>Showings and feedback</span><span>Open house sign-in</span><span>Seller net sheet</span><span>Compare offers</span></div></div>
   </div>
 </section>
 
-<section class="story" id="story" aria-label="The story of one deal, in seven chapters">
+<section class="story" id="story" aria-label="The story of one deal, in six chapters">
   <div class="wrap book">
     <div class="chapters" id="chapters">
       <div class="thread" aria-hidden="true"><i id="thread"></i></div>
@@ -351,14 +340,14 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
       <article class="ch" data-s="busy">
         <p class="num"><b>01</b><span class="label">Before</span></p>
         <h2>Your deal lives in <em>twelve places.</em></h2>
-        <div class="lines"><p class="ln">Dates in a text thread.</p><p class="ln">The contract in your email.</p><p class="ln">A client asking, <b>“where are we?”</b></p></div>
+        <div class="lines"><p class="ln">Texts, emails, and a client asking <b>“where are we?”</b></p></div>
         <div class="mph" data-copy="busy" aria-hidden="true"></div>
       </article>
 
       <article class="ch" data-s="add">
         <p class="num"><b>02</b><span class="label">The turn</span></p>
         <h2>Add the contract <em>once.</em></h2>
-        <div class="lines"><p class="ln">Forward it, share it, or scan it.</p><p class="ln">That’s the only typing.</p></div>
+        <div class="lines"><p class="ln">Forward it, share it, or scan it.</p></div>
         <div class="fx-flow" role="img" aria-label="Email, iPhone or computer: the contract goes into Vinto and comes out as every date, for you to check.">
           <svg viewBox="0 0 440 240" aria-hidden="true">
             <defs>
@@ -400,42 +389,27 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
       <article class="ch" data-s="dates">
         <p class="num"><b>03</b><span class="label">The reading</span></p>
         <h2>Vinto <em>reads it.</em></h2>
-        <div class="lines"><p class="ln">Every date, counted from the Binding Agreement Date.</p><p class="ln"><b>Due diligence. Financing. Appraisal. Closing.</b></p></div>
+        <div class="lines"><p class="ln">Every date, counted for you to check.</p></div>
         <div class="mph" data-copy="dates" aria-hidden="true"></div>
       </article>
 
       <article class="ch" data-s="today">
         <p class="num"><b>04</b><span class="label">Every morning</span></p>
         <h2>You confirm. <em>Vinto reminds.</em></h2>
-        <div class="lines"><p class="ln">Check each date against the contract.</p><p class="ln">Today shows what needs you.</p></div>
+        <div class="lines"><p class="ln">Each morning, only what needs you.</p></div>
         <div class="mph" data-copy="today" aria-hidden="true"></div>
       </article>
 
-      <article class="ch" data-s="ask">
-        <p class="num"><b>05</b><span class="label">Answers</span></p>
-        <h2>Ask <em>anything.</em></h2>
-        <div class="lines"><p class="ln"><q>When is the inspection deadline?</q></p><p class="ln">Answers come from your own documents.</p></div>
-        <div class="mph" data-copy="ask" aria-hidden="true"></div>
-      </article>
-
-      <article class="ch" data-s="portal">
-        <p class="num"><b>06</b><span class="label">Your client</span></p>
+            <article class="ch" data-s="portal">
+        <p class="num"><b>05</b><span class="label">Your client</span></p>
         <h2>Your client <em>stops asking.</em></h2>
-        <div class="lines"><p class="ln">One private link. No app, no password.</p><p class="ln">What happens next, in plain words.</p></div>
+        <div class="lines"><p class="ln">One private link shows them what’s next.</p></div>
         <a class="more" href="portal.html#demo=buyer" target="_blank" rel="noopener">Open a live sample →</a>
         <div class="mph" data-copy="portal" aria-hidden="true"></div>
       </article>
 
-      <article class="ch" data-s="broker">
-        <p class="num"><b>07</b><span class="label">Your office</span></p>
-        <h2>Bring your <em>office along.</em></h2>
-        <div class="lines"><p class="ln">Try it on your own deals first.</p><p class="ln">Your broker gets files already checked.</p></div>
-        <a class="more" href="brokers.html">For brokers →</a>
-        <div class="mph" data-copy="broker" aria-hidden="true"></div>
-      </article>
-
-      <article class="ch" data-s="closed" id="the-end">
-        <p class="num"><b>08</b><span class="label">The end</span></p>
+            <article class="ch" data-s="closed" id="the-end">
+        <p class="num"><b>06</b><span class="label">The end</span></p>
         <h2>Closing day. <em>Nothing missed.</em></h2>
         <div class="lines"><p class="ln">Every date confirmed. Every client informed.</p></div>
         <div class="mph" data-copy="closed" aria-hidden="true"></div>
@@ -443,7 +417,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
     </div>
 
     <div class="stick" aria-hidden="true">
-      <p class="label plabel" id="label"><b>Chapter 1</b> of 7</p>
+      <p class="label plabel" id="label"><b>Chapter 1</b> of 5</p>
       <div class="phone"><div class="glow"></div><div class="scr" id="scr">
 
         <div class="s lock on" data-s="busy">
@@ -581,14 +555,14 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
     <div>
       <p class="label reveal">Pricing</p>
       <h2 class="reveal" style="--d:.04s;margin-top:16px">One price.<br><em>Every feature.</em></h2>
-      <p class="sub reveal" style="--d:.08s">Per agent, month to month. Bring your team when you’re ready.</p>
+      <p class="sub reveal" style="--d:.08s">Per agent, month to month.</p>
       <p class="office reveal" style="--d:.1s">Setting up a whole office? <a data-demo href="mailto:support@vintorealty.com?subject=Vinto%20for%20our%20office">Talk to us</a>.</p>
     </div>
     <div class="bcard reveal" style="--d:.06s">
       <p class="blbl">Per agent</p>
       <div class="toggle" role="group" aria-label="Billing" id="bill"><button type="button" aria-pressed="true" data-b="m">Monthly</button><button type="button" aria-pressed="false" data-b="y">Yearly<small>2 MONTHS FREE</small></button></div>
       <div class="amt" id="amt">$11.99<small id="per">/ month</small></div>
-      <ul class="ticks"><li>10 days free, then month to month</li><li>No setup fee</li><li>A private client link for every client</li><li>Broker review when your office joins</li></ul>
+      <ul class="ticks"><li>10 days free</li><li>No setup fee, cancel anytime</li><li>Every feature included</li></ul>
       <a class="btn btn-gold" href="start.html">Start your 10-day free trial</a>
       <p class="fine">Card required. $0 today. Cancel anytime before day 10.</p>
     </div>
@@ -598,21 +572,13 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 <section id="faq" style="padding-top:40px">
   <div class="wrap center">
     <div class="fhead"><p class="label reveal">Questions</p><h2 class="reveal" style="--d:.04s;margin-top:14px">Good to <em>know.</em></h2></div>
-    <div class="ftabs reveal" role="tablist" aria-label="Question topics" id="ftabs">
-      <button role="tab" aria-selected="true" data-f="start">Getting started</button>
-      <button role="tab" aria-selected="false" data-f="privacy">Privacy</button>
-      <button role="tab" aria-selected="false" data-f="plans">Plans</button>
-    </div>
+    
     <div class="qs reveal" id="qs">
-      <details data-f="start"><summary>Who can use Vinto?</summary><p>Licensed real estate agents. Try it on your own deals, then bring your team or broker in when you’re ready.</p></details>
-      <details data-f="start"><summary>How does the free trial work?</summary><p>Add a card and pay $0 today. After 10 days it’s $11.99 a month. Cancel before day 10 and you’re never charged.</p></details>
-      <details data-f="start"><summary>What phones does it run on?</summary><p>iPhone. The client portal works in any browser.</p></details>
-      <details data-f="start"><summary>Does it replace my office’s compliance tool?</summary><p>No. It works alongside the tools your office already uses.</p></details>
-      <details data-f="privacy" hidden><summary>Is my data used to train AI?</summary><p>No. The AI runs under terms that forbid it, and you confirm every date against the contract.</p></details>
-      <details data-f="privacy" hidden><summary>Who sees my deals?</summary><p>You do. Your broker sees files you send for review. Clients never see prices or commission.</p></details>
-      <details data-f="plans" hidden><summary>Why do you need a card for the trial?</summary><p>So Vinto keeps working on day 11 without a gap. You’re not charged during the 10 days, and you can cancel anytime.</p></details>
-      <details data-f="plans" hidden><summary>Is there a setup fee?</summary><p>No. $11.99 per agent per month, or $119.90 a year.</p></details>
-      <details data-f="plans" hidden><summary>Can I cancel?</summary><p>Anytime. Month to month, and your data is yours.</p></details>
+      <details><summary>Who can use Vinto?</summary><p>Licensed real estate agents. Try it on your own deals, then bring your team or broker in when you’re ready.</p></details>
+      <details><summary>How does the free trial work?</summary><p>Add a card and pay $0 today. After 10 days it’s $11.99 a month. Cancel before day 10 and you’re never charged.</p></details>
+      <details><summary>Is my data used to train AI?</summary><p>No. The AI runs under terms that forbid it, and you confirm every date against the contract.</p></details>
+      <details><summary>Who sees my deals?</summary><p>You do. Your broker sees files you send for review. Clients never see prices or commission.</p></details>
+      <details><summary>Can I cancel?</summary><p>Anytime. Month to month, and your data is yours.</p></details>
     </div>
   </div>
 </section>
@@ -662,7 +628,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
     var name = chapters[i].dataset.s;
     screens.forEach(function (s) { s.classList.toggle('on', s.dataset.s === name); });
     chapters.forEach(function (c, k) { c.classList.toggle('on', k === i); c.classList.toggle('past', k < i); });
-    label.innerHTML = i === chapters.length - 1 ? '<b>The end</b>' : '<b>Chapter ' + (i + 1) + '</b> of 7';
+    label.innerHTML = i === chapters.length - 1 ? '<b>The end</b>' : '<b>Chapter ' + (i + 1) + '</b> of ' + (chapters.length - 1);
   }
 
   // Scroll: the progress bar, the blue thread down the story, and which chapter is in the middle of the screen.
@@ -700,7 +666,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   });
 
   // FAQ tabs
-  $('#ftabs').addEventListener('click', function (e) {
+  if ($('#ftabs')) $('#ftabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     $$('#ftabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
     $$('#qs details').forEach(function (d) { d.hidden = d.dataset.f !== b.dataset.f; });
