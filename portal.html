@@ -123,6 +123,19 @@ h2 { font-size: 21px; letter-spacing: -0.02em; font-weight: 600; margin: 6px 0 0
 .shield { border: 1.5px solid #E7B9B3; }
 .shieldsteps { margin: 12px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.55; }
 .shieldsteps li { margin-bottom: 6px; }
+.pin { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: #0E0E0E; color: #F4F1EA; font-size: 15px; line-height: 1.5; }
+.pin b { color: #E3C47A; }
+.req { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line2); }
+.req .lbl { font-weight: 500; }
+.req.on .lbl { color: var(--faint, #8A857A); text-decoration: line-through; text-decoration-color: #C9A24B; }
+.req .got { font-size: 13px; font-weight: 600; color: #2E7D57; white-space: nowrap; }
+.upbtn { flex: none; display: inline-block; padding: 8px 16px; border-radius: 999px; background: #0E0E0E; color: #E3C47A; font-weight: 600; font-size: 14px; cursor: pointer; }
+.upbtn input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.reqMsg { font-size: 13px; }
+.pu { display: grid; grid-template-columns: minmax(0, 8em) minmax(0, 1fr); gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line2); }
+.pu small { grid-column: 2; color: var(--faint, #8A857A); font-size: 12.5px; }
+.thinking { color: var(--faint, #8A857A); }
+.aiNote { font-size: 12.5px; color: var(--faint, #8A857A); margin-top: 6px; }
 .warn { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #FBECEA; color: #7A1A12; font-size: 14px; }
 label.f { display: block; font-size: 13.5px; font-weight: 600; margin-top: 14px; }
 label.f small { font-weight: 400; color: var(--faint); }
@@ -175,7 +188,7 @@ footer a { color: var(--gold); text-decoration: none; }
   var LOC = LANG === 'es' ? 'es-US' : 'en-US';
   var ES = {
     'Questions': 'Preguntas', 'Ask about your deal': 'Pregunta sobre tu compra o venta', 'When is closing?': '¿Cuándo es el cierre?', 'What is due diligence?': '¿Qué es el período de diligencia?', 'Who is my lender?': '¿Quién es mi prestamista?', 'What do I bring to closing?': '¿Qué llevo al cierre?', 'How do I wire money safely?': '¿Cómo transfiero dinero de forma segura?', 'Send to my agent': 'Enviar a mi agente', 'I don’t know that one. Send it to your agent and they’ll answer here.': 'No sé esa. Envíasela a tu agente y te responderá aquí.',
-    'Send a document': 'Enviar un documento', 'Share a file with your agent': 'Comparte un archivo con tu agente', 'A pre-approval letter or a signed form. PDF or photo, up to 10 MB. Never send IDs, bank account or wiring details here.': 'Una carta de preaprobación o un formulario firmado. PDF o foto, hasta 10 MB. Nunca envíes aquí identificaciones, datos bancarios o de transferencias.',
+    'Send a document': 'Enviar un documento', 'Share a file with your agent': 'Comparte un archivo con tu agente', 'A pre-approval letter or a signed form. PDF or photo, up to 10 MB. Never send bank account numbers or wiring details here.': 'Una carta de preaprobación o un formulario firmado. PDF o foto, hasta 10 MB. Nunca envíes aquí identificaciones, datos bancarios o de transferencias.',
     'Your home binder': 'Tu carpeta de la casa', 'Everything about': 'Todo sobre', 'your home': 'tu casa', 'Closed': 'Cerrada', 'Anniversary': 'Aniversario', 'Happy home anniversary!': '¡Feliz aniversario de tu casa!', 'Keep these papers somewhere safe:': 'Guarda estos papeles en un lugar seguro:', 'Settlement statement': 'Estado de cierre', 'Recorded deed (the closing attorney mails it after recording)': 'Escritura registrada (el abogado de cierre la envía después de registrarla)', 'Owner’s title insurance policy': 'Póliza de seguro de título del dueño', 'Survey, if one was done': 'Agrimensura, si se hizo', 'Home warranty, manuals and receipts': 'Garantía de la casa, manuales y recibos', 'Your agent can email you copies of the closing papers they have. Your team and the house details stay on this page.': 'Tu agente puede enviarte por correo copias de los papeles de cierre que tiene. Tu equipo y los detalles de la casa se quedan en esta página.',
     'Public records (county)': 'Registros públicos (condado)', 'What the county has on file': 'Lo que el condado tiene registrado', 'From the county’s tax records, not the MLS. They may be outdated. Tell your agent if anything looks wrong.': 'De los registros de impuestos del condado, no del MLS. Pueden estar desactualizados. Dile a tu agente si algo parece incorrecto.', 'County': 'Condado', 'Parcel ID': 'Número de parcela', 'Acres': 'Acres', 'Subdivision': 'Subdivisión', 'Zoning': 'Zonificación', 'Tax year': 'Año fiscal', 'Year built': 'Año de construcción',
     'What happens next': 'Lo que sigue', 'What it is': 'Qué es', 'What you do': 'Qué haces tú', 'After that:': 'Después:', 'Protect your money': 'Protege tu dinero', 'Before you wire anything': 'Antes de transferir dinero', 'Wire fraud is the biggest scam in home buying. Criminals send fake “updated” instructions that look real. Your agent will never send you wiring instructions.': 'El fraude de transferencias es la mayor estafa al comprar casa. Los delincuentes envían instrucciones “actualizadas” falsas que parecen reales. Tu agente nunca te enviará instrucciones de transferencia.', 'Call the closing attorney at a number you already know, like the one above. Never use a number from an email or text.': 'Llama al abogado de cierre a un número que ya conoces, como el de arriba. Nunca uses un número de un correo o mensaje.', 'Confirm the amount and the account out loud before you send.': 'Confirma en voz alta el monto y la cuenta antes de enviar.', 'Treat any change to wiring instructions as fraud until the attorney confirms it by phone.': 'Trata cualquier cambio en las instrucciones como fraude hasta que el abogado lo confirme por teléfono.', 'Call the attorney again the same day to confirm the money arrived.': 'Vuelve a llamar al abogado el mismo día para confirmar que llegó el dinero.', 'If something feels off:': 'Si algo no se ve bien:', 'call your bank right away and ask them to recall the wire, then report it at ic3.gov.': 'llama a tu banco de inmediato para pedir que recuperen la transferencia y repórtalo en ic3.gov.', 'From your agent, not from an email.': 'De tu agente, no de un correo.', 'Nothing yet. Your agent is tracking this date and will tell you if anything is needed.': 'Nada por ahora. Tu agente sigue esta fecha y te avisará si se necesita algo.', 'You’re all done. Your agent is still here for anything about the home.': 'Todo listo. Tu agente sigue aquí para cualquier cosa sobre la casa.', 'Your home is on the market. Showings and buyer feedback show up below.': 'Tu casa está en venta. Las visitas y comentarios aparecen abajo.', 'We’re finding your home. Rate each home after you see it so your agent knows what you like.': 'Estamos buscando tu casa. Califica cada casa después de verla para que tu agente sepa lo que te gusta.', 'Your agent will add the next step here as soon as it’s set.': 'Tu agente agregará el siguiente paso aquí en cuanto esté listo.', 'Your window to inspect the home and decide.': 'Tu periodo para inspeccionar la casa y decidir.', 'Go to the inspection, read the report and tell your agent what matters most. Repair requests have to be made before this date.': 'Ve a la inspección, lee el informe y dile a tu agente qué es lo más importante. Las solicitudes de reparación deben hacerse antes de esta fecha.', 'Buyers inspect the home now and may ask for repairs.': 'Los compradores inspeccionan la casa ahora y pueden pedir reparaciones.', 'Keep the home easy to access. Your agent brings any request to you right away.': 'Mantén la casa fácil de visitar. Tu agente te traerá cualquier solicitud de inmediato.', 'The lender’s appraiser checks the home’s value.': 'El tasador del prestamista revisa el valor de la casa.', 'Nothing needed from you. The lender orders it and your agent watches for the result.': 'No necesitas hacer nada. El prestamista la pide y tu agente espera el resultado.', 'The buyer’s lender checks the home’s value.': 'El prestamista del comprador revisa el valor de la casa.', 'Make the home easy to access for the appraiser.': 'Facilita el acceso a la casa para el tasador.', 'Your lender finishes approving your loan.': 'Tu prestamista termina de aprobar tu préstamo.', 'Answer your lender quickly. Don’t open new credit, change jobs or make big purchases until after closing.': 'Responde rápido a tu prestamista. No abras crédito nuevo, no cambies de trabajo ni hagas compras grandes hasta después del cierre.', 'The buyer’s lender finishes approving their loan.': 'El prestamista del comprador termina de aprobar su préstamo.', 'Nothing needed from you. Your agent tracks the buyer’s loan.': 'No necesitas hacer nada. Tu agente sigue el préstamo del comprador.', 'Your good-faith deposit goes to the holder named in the contract.': 'Tu depósito de garantía va a quien lo guarda según el contrato.', 'Send it by this date. Call the holder at a number you already know to confirm how to pay. Never use instructions from an email alone.': 'Envíalo antes de esta fecha. Llama a quien lo guarda a un número que ya conoces para confirmar cómo pagar. Nunca uses instrucciones solo de un correo.', 'The buyer’s good-faith deposit is due.': 'Vence el depósito de garantía del comprador.', 'Nothing needed from you. Your agent confirms it was received.': 'No necesitas hacer nada. Tu agente confirma que se recibió.', 'A final look at the home before closing.': 'Una última revisión de la casa antes del cierre.', 'Check that agreed repairs are done and everything works.': 'Revisa que las reparaciones acordadas estén hechas y que todo funcione.', 'The buyer takes a final look at the home.': 'El comprador revisa la casa por última vez.', 'Leave the home clean, empty and with the agreed items in place.': 'Deja la casa limpia, vacía y con lo acordado en su lugar.', 'The keys change hands.': 'Se entregan las llaves.', 'Plan your move around this date.': 'Planea tu mudanza para esta fecha.', 'The buyer takes the keys.': 'El comprador recibe las llaves.', 'Be fully moved out by this date.': 'Termina de mudarte antes de esta fecha.', 'You sign the final papers with the closing attorney and the home changes hands.': 'Firmas los documentos finales con el abogado de cierre y la casa cambia de dueño.', 'Bring a photo ID. Confirm any wire instructions by phone only, at a number you already know.': 'Trae una identificación con foto. Confirma cualquier instrucción de transferencia solo por teléfono, a un número que ya conoces.', 'Bring a photo ID. Your agent confirms the time and place with you.': 'Trae una identificación con foto. Tu agente confirma contigo la hora y el lugar.',
@@ -257,8 +270,12 @@ footer a { color: var(--gold); text-decoration: none; }
 
 
   function load() {
-    rpc('client_status', { t: token }).then(function (d) {
+    // Dec 6 (W-E, schema-73): the closing checklist, document requests, partner updates and AI answers come from
+    // client_extras. Before it exists the call fails quietly and the page looks as it did.
+    Promise.all([rpc('client_status', { t: token }), rpc('client_extras', { t: token }).catch(function () { return null; })]).then(function (r) {
+      var d = r[0];
       if (!d) { app.innerHTML = '<div class="center">This link isn’t active anymore. Ask your agent for a new one.</div>'; return; }
+      d.extras = r[1] || null;
       render(d);
       rpc('client_seen', { t: token }).catch(function () {});
     }).catch(function () { app.innerHTML = '<div class="center">We couldn’t load your portal right now. Please try again in a minute.</div>'; });
@@ -279,6 +296,18 @@ footer a { color: var(--gold); text-decoration: none; }
 
     // Trust pack: what happens next, and the wire-fraud shield while the home is under contract
     html += whatNext(d, buyer, seller);
+    var ex = d.extras || {}, special = {};
+    (ex.closing || []).concat(ex.requests || []).forEach(function (x) { special[x.id] = 1; });
+    // Closing checklist the agent wrote (Dec 6), pinned warning first, in Hudson's exact words.
+    if ((ex.closing || []).length && d.stage !== 'Closed') {
+      var openC = ex.closing.filter(function (x) { return !x.done; }).length;
+      html += '<section class="card"><div class="eyebrow">Before closing day</div><h2>' + (openC ? 'Your closing <em>checklist</em>' : 'All set for <em>closing</em>') + '</h2>' +
+        '<div class="pin"><b>Protect your money.</b> We will never email you wiring instructions or changes. Before sending money, call the closing attorney at a number you looked up yourself.</div><div style="margin-top:10px">';
+      ex.closing.forEach(function (x) {
+        html += '<div class="check' + (x.done ? ' on' : '') + '" data-item="' + esc(x.id) + '" role="checkbox" aria-checked="' + (x.done ? 'true' : 'false') + '" tabindex="0"><span class="box"></span><span class="lbl">' + esc(x.label) + (x.due ? '<small>Due ' + fmt(x.due) + '</small>' : '') + '</span></div>';
+      });
+      html += '</div></section>';
+    }
     if (d.stage === 'Under contract' || (d.closing && daysUntil(d.closing) >= 0 && daysUntil(d.closing) <= 45)) html += wireShield();
 
     // 1. Deal tracker
@@ -293,6 +322,19 @@ footer a { color: var(--gold); text-decoration: none; }
     } else html += '<p class="empty">Your agent will add your dates here as soon as they’re set.</p>';
     html += '</section>';
 
+    // Lender / attorney answers the agent chose to share (Dec 6). Status only; their notes stay with the agent.
+    var pu = ex.partnerUpdates || [];
+    if (pu.length) {
+      html += '<section class="card"><div class="eyebrow">From your lender and attorney</div><h2>The latest <em>word</em></h2>';
+      pu.forEach(function (p) {
+        var bits = [p.appraisal === 'received' ? 'Appraisal received' : p.appraisal === 'ordered' ? 'Appraisal ordered' : p.appraisal === 'not_ordered' ? 'Appraisal not ordered yet' : '',
+          p.clearToClose === true ? 'Clear to close' : p.clearToClose === false ? 'Not clear to close yet' : '',
+          p.closingConfirmed ? 'Closing time confirmed' + (p.closingTime ? ': ' + p.closingTime : '') : ''].filter(Boolean);
+        html += '<div class="pu"><b>' + esc(p.role) + '</b><span>' + esc(bits.join(' · ') || 'Checked in') + '</span>' + (p.at ? '<small>' + esc(new Date(p.at).toLocaleDateString(LOC, { weekday: 'short', month: 'short', day: 'numeric' })) + '</small>' : '') + '</div>';
+      });
+      html += '</section>';
+    }
+
     // Ask about my deal (idea 50): answered in the browser from this deal's own dates, team and checklist. No AI.
     if (d.stage !== 'Closed') html += '<section class="card" id="qaCard"><div class="eyebrow">Questions</div><h2>Ask about your deal</h2>' +
       '<div class="chips" id="qaChips">' + ['When is closing?', 'What is due diligence?', 'Who is my lender?', 'What do I bring to closing?', 'How do I wire money safely?'].map(function (q) { return '<button type="button" class="ghost qa" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join(' ') + '</div>' +
@@ -302,7 +344,7 @@ footer a { color: var(--gold); text-decoration: none; }
     html += '<section class="card" id="teamCard" style="display:none"><div class="eyebrow">Your team</div><h2>Who’s helping you</h2><div id="team"></div></section>';
 
     // 2. What we need from you
-    var items = d.items || [];
+    var items = (d.items || []).filter(function (x) { return !special[x.id]; });
     if (items.length) {
       var open = items.filter(function (x) { return !x.done; }).length;
       html += '<section class="card"><div class="eyebrow">What we need from you</div><h2>' + (open ? open + ' thing' + (open === 1 ? '' : 's') + ' left' : 'All done. Thank you!') + '</h2><p class="sub">Tap to check off. Your agent sees it right away. Send documents to your agent directly, never by replying to an unknown email.</p><div style="margin-top:8px">';
@@ -312,8 +354,19 @@ footer a { color: var(--gold); text-decoration: none; }
       html += '</div></section>';
     }
 
+    // Documents the agent asked for (Dec 6): one upload button each; the file lands in the deal and on the agent's Today.
+    var reqs = ex.requests || [];
+    if (reqs.length && d.stage !== 'Closed') {
+      var openR = reqs.filter(function (x) { return !x.done; }).length;
+      html += '<section class="card"><div class="eyebrow">Documents your agent asked for</div><h2>' + (openR ? openR + ' to send' : 'All sent. <em>Thank you!</em>') + '</h2><p class="sub">Tap Upload next to each one. A PDF or a photo, up to 10 MB. Only your agent sees them.</p><div style="margin-top:8px">';
+      reqs.forEach(function (x) {
+        html += '<div class="req' + (x.done ? ' on' : '') + '"><span class="lbl">' + esc(x.label) + '</span>' + (x.done ? '<span class="got">Sent</span>' : '<label class="upbtn">Upload<input type="file" class="reqFile" data-item="' + esc(x.id) + '" accept="application/pdf,image/jpeg,image/png,image/heic"></label>') + '</div><div class="saved reqMsg" data-for="' + esc(x.id) + '"></div>';
+      });
+      html += '</div></section>';
+    }
+
     // Send a document to your agent (idea 17). Never wiring or bank details: those go only by phone to the attorney.
-    if (d.stage !== 'Closed') html += '<section class="card" id="upCard"><div class="eyebrow">Send a document</div><h2>Share a file with your agent</h2><p class="sub">A pre-approval letter or a signed form. PDF or photo, up to 10 MB. Never send IDs, bank account or wiring details here.</p>' +
+    if (d.stage !== 'Closed') html += '<section class="card" id="upCard"><div class="eyebrow">Send a document</div><h2>Share a file with your agent</h2><p class="sub">A pre-approval letter or a signed form. PDF or photo, up to 10 MB. Never send bank account numbers or wiring details here.</p>' +
       '<input type="file" id="upFile" accept="application/pdf,image/jpeg,image/png,image/heic" style="margin-top:10px"><div class="saved" id="upMsg" style="margin-top:8px"></div></section>';
 
     // 3. Buyers: showing tour with ratings and commute
@@ -709,6 +762,22 @@ footer a { color: var(--gold); text-decoration: none; }
       rpc('client_team', { t: token }).then(function (t) { teamCache = t; }).catch(function () {});
       var ask = function (q) {
         var a = answerDeal(q, d, teamCache), box = document.getElementById('qaA');
+        // Dec 6 (W-E): what the page's own rules can't answer goes to Vinto (only this deal's confirmed facts) or, for
+        // anything else, straight to the agent. Schools, safety and neighborhood questions always go to the agent.
+        if (!a && token && d.extras && d.extras.askAi) {
+          box.innerHTML = '<p class="q">' + esc(q) + '</p><p class="thinking">' + (LANG === 'es' ? 'Buscando en tu transacción…' : 'Checking your deal…') + '</p>';
+          fetch(BASE.replace('/rest/v1/rpc/', '/functions/v1/client-answer'), { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token, q: q }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              if (j && j.route === 'answer') box.innerHTML = '<p class="q">' + esc(q) + '</p><p>' + esc(j.answer) + '</p><p class="aiNote">From your deal’s own dates and checklists. Your agent can always say more.</p>';
+              else {
+                box.innerHTML = '<p class="q">' + esc(q) + '</p><p>' + (j && j.sent ? 'That one’s for your agent, so I sent it to them. They’ll answer here.' : esc((j && j.error) || 'That one’s for your agent. Text or call them, or use “Message your agent” below.')) + '</p>';
+                if (j && j.sent) rpc('client_messages_for', { t: token }).then(renderThread).catch(function () {});
+              }
+            })
+            .catch(function () { box.innerHTML = '<p class="q">' + esc(q) + '</p><p>That didn’t go through. Please send it to your agent below.</p>'; });
+          return;
+        }
         box.innerHTML = '<p class="q">' + esc(q) + '</p><p>' + esc(a || 'I don’t know that one. Send it to your agent and they’ll answer here.') + '</p>' + (a ? '' : (document.getElementById('msgCard') && document.getElementById('msgCard').style.display !== 'none' ? '<button type="button" class="ghost" id="qaSend">Send to my agent</button>' : ''));
         translate(box);
         var send = document.getElementById('qaSend');
@@ -717,6 +786,27 @@ footer a { color: var(--gold); text-decoration: none; }
       qaF.addEventListener('submit', function (e) { e.preventDefault(); var q = document.getElementById('qaText').value.trim(); if (q) ask(q); });
       Array.prototype.forEach.call(document.querySelectorAll('.qa'), function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-q')); }); });
     }
+    Array.prototype.forEach.call(document.querySelectorAll('.reqFile'), function (inp) {
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0], id = inp.getAttribute('data-item'), msg = document.querySelector('.reqMsg[data-for="' + id + '"]');
+        if (!f || !msg) return;
+        if (!token) { msg.textContent = 'Sample only: nothing was uploaded.'; inp.value = ''; return; }
+        if (f.size > 10 * 1024 * 1024) { msg.textContent = 'That file is over 10 MB.'; return; }
+        msg.textContent = 'Sending…';
+        var rd = new FileReader();
+        rd.onload = function () {
+          var b64 = String(rd.result).split(',')[1] || '';
+          fetch(BASE.replace('/rest/v1/rpc/', '/functions/v1/portal-upload'), { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token, item: id, name: f.name, mime: f.type, data: b64 }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              if (j && j.ok) { msg.textContent = 'Sent! Your agent has it.'; var row = inp.closest('.req'); if (row) { row.classList.add('on'); var l = inp.closest('.upbtn'); if (l) l.outerHTML = '<span class="got">Sent</span>'; } }
+              else { msg.textContent = (j && j.error) || 'That didn’t send. Please try again.'; inp.value = ''; }
+            })
+            .catch(function () { msg.textContent = 'That didn’t send. Please try again.'; });
+        };
+        rd.readAsDataURL(f);
+      });
+    });
     var up = document.getElementById('upFile');
     if (up) up.addEventListener('change', function () {
       var f = up.files && up.files[0], msg = document.getElementById('upMsg');
@@ -809,6 +899,12 @@ footer a { color: var(--gold); text-decoration: none; }
       guide: seller ? { answers: { trash_day: 'Trash Tuesday, recycling every other Friday', paint: 'Walls: Sherwin-Williams Agreeable Gray. Trim: Pure White' }, submitted: null } : null,
       facts: seller ? [{ label: 'Bedrooms and baths', value: '5 bedrooms, 4 baths' }, { label: 'Year built', value: '2008' }] : [{ label: 'Bedrooms and baths', value: '4 bedrooms, 3 baths' }, { label: 'Garage', value: '2-car attached' }, { label: 'HOA', value: 'Swim and tennis community' }],
       updated: new Date().toISOString()
+    };
+    d.extras = seller ? { closing: [], requests: [{ id: 'r1', label: 'HOA documents', docKind: 'hoa', done: false }], askAi: false, partnerUpdates: [] } : {
+      closing: [{ id: 'c1', label: 'Set up power, water, gas and internet in your name from closing day', done: true }, { id: 'c2', label: 'Get your homeowner’s insurance binder to your lender', done: false }, { id: 'c3', label: 'Bring a photo ID to closing', done: false }],
+      requests: [{ id: 'r1', label: 'Pre-approval letter', docKind: 'preapproval', done: true }, { id: 'r2', label: 'Homeowner’s insurance binder', docKind: 'insurance', done: false }],
+      askAi: false,
+      partnerUpdates: [{ role: 'Lender', appraisal: 'received', clearToClose: false, closingConfirmed: false, at: new Date(Date.now() - 86400000).toISOString() }]
     };
     if (kind === 'closed') { d.stage = 'Closed'; d.closing = key(-30); d.dates.forEach(function (x) { x.done = true; }); d.items.forEach(function (x) { x.done = true; }); d.tour = null; }
     render(d);

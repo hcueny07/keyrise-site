@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /sample/
 Disallow: /upload.html
+Disallow: /checkin.html
+Disallow: /offer-upload.html
 
 Sitemap: https://vintorealty.com/sitemap.xml

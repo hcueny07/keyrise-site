@@ -64,6 +64,7 @@ h2 em { font-style: italic; color: var(--gold); }
 .links a { font: 600 15px var(--sans); text-decoration: none; padding: 12px 18px; border-radius: 14px; }
 .links a.gold { background: linear-gradient(180deg, #EDD49A, #C9A24B); color: #14110A; }
 .links a.plain { background: var(--cream); color: var(--text); }
+.pdf { display: inline-block; margin-top: 14px; padding: 11px 18px; border-radius: 999px; background: #0E0E0E; color: #E3C47A; font-weight: 600; font-size: 15px; text-decoration: none; }
 .fine { text-align: center; color: var(--faint); font-size: 12.5px; line-height: 1.5; margin: 22px auto 10px; max-width: 520px; }
 .center { text-align: center; padding: 90px 20px; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) { .fade { animation: up .5s ease both; } .fade:nth-child(2) { animation-delay: .06s } .fade:nth-child(3) { animation-delay: .12s } @keyframes up { from { opacity: 0; transform: translateY(10px) } } }
@@ -85,7 +86,7 @@ h2 em { font-style: italic; color: var(--gold); }
   function rpc(fn) { return fetch(SB + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token }) }); }
   var DEMO = { street: '77 Cedar Row', city: 'Cumming, GA 30040', agent: { name: 'Alex Sample', title: 'REALTOR®', phone: '(555) 010-0100', brokerage: 'Vinto Demo Realty', brokeragePhone: '(555) 010-0000', photoUrl: '' },
     facts: [{ label: 'Beds / baths', value: '4 / 3' }, { label: 'Square feet', value: '2,450' }, { label: 'Year built', value: '2004' }, { label: 'Lot size', value: '0.42 acres' }],
-    cma: { suggested: '$600,000', range: '$585,000 – $615,000', count: '6', avgPpsf: '$244', avgDom: '18 days', comps: ['12 Elm Ct · $605,000 · 2,500 sq ft', '9 Oak St · $598,000 · 2,410 sq ft', '31 Birch Ln · $589,000 · 2,380 sq ft'] },
+    cma: { suggested: '$600,000', range: '$585,000 – $615,000', file: null },
     prices: [{ price: 585000, net: 290315 }, { price: 600000, net: 304400 }, { price: 615000, net: 318485 }], commissionPct: 6, payoff: 250000,
     timeline: [{ label: 'Staging and cleaning done', date: key(4) }, { label: 'Seller’s disclosure signed', date: key(6) }, { label: 'Photos taken', date: key(6) }, { label: 'Listing description written', date: key(7) }, { label: 'Sign and lockbox installed', date: key(8) }, { label: 'Launch posts ready', date: key(8) }, { label: 'Live on the market', date: key(9) }],
     plan: ['Professional photos before the home goes live', 'Coming soon and just listed posts, plus a social graphic', 'An open house the first weekend', 'Every showing logged, with the buyer agents’ feedback', 'A seller update every Monday: showings, feedback, open house guests', 'Your own private link with every date and what’s next'],
@@ -102,9 +103,9 @@ h2 em { font-style: italic; color: var(--gold); }
     var c = d.cma, cma = c ? (
       (c.suggested ? '<div class="big"><b>' + esc(c.suggested) + '</b><span>suggested list price</span></div>' : '') +
       (c.range ? '<div class="row" style="margin-top:12px"><span>Price range</span><span>' + esc(c.range) + '</span></div>' : '') +
-      (c.comps || []).map(function (x, i) { return '<div class="row"><span>Comparable sale ' + (i + 1) + '</span><span>' + esc(x) + '</span></div>'; }).join('') +
-      (c.avgPpsf ? '<div class="row"><span>Average price per sq ft</span><span>' + esc(c.avgPpsf) + '</span></div>' : '') +
-      (c.avgDom ? '<div class="row"><span>Average days on market</span><span>' + esc(c.avgDom) + '</span></div>' : '')) : '';
+      // Dec 6 (Hudson OK'd): no MLS comparables on this page. Only the agent's price and range, and the agent's own CMA
+      // PDF as an attachment (a signed link to their upload, from Vinto's storage only).
+      (c.file && /^https:\/\/ovwsmktnufozcyaqaqfz\.supabase\.co\/storage\/v1\/object\/sign\//.test(c.file.url || '') ? '<a class="pdf" href="' + esc(c.file.url) + '" target="_blank" rel="noopener">Open the full market analysis (PDF)</a>' : '')) : '';
     var tl = (d.timeline || []).map(function (t, i, all) { return '<li class="' + (i === all.length - 1 ? 'live' : '') + '"><span class="d">' + esc(day(t.date)) + '</span><b style="font-weight:' + (i === all.length - 1 ? 600 : 500) + '">' + esc(t.label) + '</b></li>'; }).join('');
     var plan = (d.plan || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     var photo = /^https:\/\//.test(a.photoUrl || '') ? '<img src="' + esc(a.photoUrl) + '" alt="">' : '';
@@ -114,13 +115,13 @@ h2 em { font-style: italic; color: var(--gold); }
       '<h1>' + esc(d.street) + '<br><em>sold well.</em></h1>' + (d.city ? '<div class="city">' + esc(d.city) + '</div>' : '') +
       (nets ? '<section class="inkcard fade"><div class="inklabel">What you’d walk away with</div><div class="nets">' + nets + '</div><p>Estimated net' + (d.payoff ? ' after a ' + money(d.payoff) + ' payoff' : '') + ', ' + esc(d.commissionPct) + '% commission, Georgia transfer tax and about 1% other closing costs.</p></section>' : '') +
       (d.note ? '<section class="card fade"><p class="note">“' + esc(d.note) + '”</p></section>' : '') +
-      (cma ? '<section class="card fade"><div class="eyebrow">The price</div><h2>What homes like yours <em>sold for</em></h2>' + cma + '</section>' : '') +
+      (cma ? '<section class="card fade"><div class="eyebrow">The price</div><h2>Where we’d <em>start</em></h2>' + cma + '<p class="fine">From ' + esc(a.name || 'your agent') + '’s market analysis. Ask about the homes it’s based on.</p></section>' : '') +
       (facts ? '<section class="card"><div class="eyebrow">Your home</div><h2>The <em>details</em></h2>' + facts + '</section>' : '') +
       (tl ? '<section class="card"><div class="eyebrow">Timeline</div><h2>From today to <em>live</em></h2><ol class="steps">' + tl + '</ol></section>' : '') +
       (plan ? '<section class="card"><div class="eyebrow">Marketing</div><h2>How we’ll <em>sell it</em></h2><ul class="plan">' + plan + '</ul></section>' : '') +
       '<section class="card"><div class="eyebrow">Your agent</div><div class="agent" style="margin-top:12px">' + photo + '<div><b>' + esc(a.name || 'Your agent') + '</b><span>' + esc([a.title, a.brokerage].filter(Boolean).join(' · ')) + '</span>' + (a.brokeragePhone ? '<span>Office ' + esc(a.brokeragePhone) + '</span>' : '') + '</div></div>' +
       '<div class="links">' + (tel ? '<a class="gold" href="tel:' + esc(tel) + '">Call ' + esc((a.name || '').split(' ')[0] || 'me') + '</a><a class="plain" href="sms:' + esc(tel) + '">Text</a>' : '') + '</div></section>' +
-      '<p class="fine">Estimates only. Your actual net depends on the final contract, your payoff and closing costs. Prices and comparable sales come from your agent’s market analysis.<br>Made with Vinto · ' + new Date(d.updated || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</p>' +
+      '<p class="fine">Estimates only. Your actual net depends on the final contract, your payoff and closing costs. The suggested price comes from your agent’s own market analysis.<br>Made with Vinto · ' + new Date(d.updated || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</p>' +
       '</div>';
   }).catch(function () { app.innerHTML = '<div class="center">We couldn’t load this plan right now. Please try again in a minute.</div>'; });
 })();

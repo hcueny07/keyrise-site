@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly check-in · Vinto</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Lender / closing attorney weekly check-in (Dec 6, roadmap #11, W-E). Opened from the Monday email (partner-checkin function). No sign-in: the private token (#t=...) is the key; answers save through checkin_answer (schema-73) and land on the deal. #demo shows sample data. Black Card look, self-contained. */
+
+:root{--bg:#FBFAF7;--line:#F0EDE6;--text:#0D0D0D;--text2:#5B5750;--text3:#8A7F6B;--gold:#9C7A35;--goldSoft:#F6F1E6;--red:#B3261E;--blue:#0B6BD3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:22px 20px 80px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.34em;font-size:13px;margin-bottom:40px}
+.brand img{width:28px;height:28px;border-radius:8px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--text3);font:600 12px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#C9A24B;box-shadow:0 0 10px rgba(201,162,75,.8)}
+h1{font:400 52px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:14px 0 10px}
+h1 em{font-style:italic;color:var(--gold)}
+@media (max-width:560px){h1{font-size:42px}}
+.lead{color:var(--text2);margin:0 0 26px}
+.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06);margin-bottom:16px}
+.q{font:600 12px/1.45 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin:0 0 14px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale button,.opts button{font:inherit;border:1px solid #E6E0D3;background:#fff;color:var(--text);border-radius:14px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.scale button{height:58px;font:400 28px/1 "Instrument Serif",Georgia,serif}
+.scale button:active,.opts button:active{transform:scale(.97)}
+.scale .ends{display:flex;justify-content:space-between;grid-column:1/-1;font-size:13px;color:var(--text3);margin-top:2px}
+.opts{display:grid;gap:8px}
+.opts button{padding:15px 16px;text-align:left;font-weight:500}
+.scale button.on,.opts button.on{background:#0E0E0E;border-color:#0E0E0E;color:#E3C47A}
+textarea{width:100%;min-height:110px;border:1px solid #E6E0D3;border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;resize:vertical;outline:none}
+textarea:focus,button:focus-visible{border-color:#3DA9FF;box-shadow:0 0 0 3px rgba(61,169,255,.2);outline:none}
+.count{font-size:13px;color:var(--text3);text-align:right;margin-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;border:0;border-radius:16px;padding:17px 22px;font:inherit;font-weight:600;cursor:pointer;background:linear-gradient(180deg,#EDD49A,#C9A24B);color:#14110A;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.btn[disabled]{opacity:.5;cursor:default}
+.err{color:var(--red);font-size:15px;margin-top:12px;min-height:1.2em}
+.ink{background:radial-gradient(120% 90% at 100% 0%,#2a2418 0%,#0E0E0E 55%);color:#fff;border-radius:28px;padding:30px;box-shadow:0 30px 60px -24px rgba(14,14,14,.45)}
+.ink h2{font:400 40px/1.05 "Instrument Serif",Georgia,serif;margin:12px 0 8px}
+.ink h2 em{font-style:italic;color:#E3C47A}
+.ink p{color:rgba(255,255,255,.7);margin:0}
+.ink .eyebrow{color:#E3C47A}
+.fine{font-size:13px;color:var(--text3);margin-top:22px;line-height:1.6}
+.fine a{color:var(--text3)}
+.center{text-align:center;padding:80px 0;color:var(--text2)}
+.demo-bar{background:#0E0E0E;color:#E3C47A;font-size:13px;text-align:center;padding:9px 12px;letter-spacing:.02em}
+
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}
+.pick button{font:inherit;font-weight:500;padding:14px 14px;border:1px solid #E6E0D3;background:#fff;color:var(--text);border-radius:14px;cursor:pointer;text-align:left}
+.pick button.on{background:#0E0E0E;border-color:#0E0E0E;color:#E3C47A}
+input[type=text],input[type=email]{width:100%;border:1px solid #E6E0D3;border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;outline:none;background:#fff}
+input:focus{border-color:#3DA9FF;box-shadow:0 0 0 3px rgba(61,169,255,.2)}
+.file{display:block;border:1.5px dashed #D9CFB9;border-radius:18px;padding:26px 18px;text-align:center;cursor:pointer;color:var(--text2);background:#FFFDF8}
+.file b{display:block;color:var(--text);font-weight:600;margin-bottom:4px}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.gap{height:14px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="img/mark.png" alt=""><span>VINTO</span></div>
+  <div id="app"><div class="center">Loading…</div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var BASE = 'https://ovwsmktnufozcyaqaqfz.supabase.co/rest/v1/rpc/';
+  var KEY = 'sb_publishable_IvKFJC5hSi_ydgtLY5wk-A_FeJHikgb';
+  var app = document.getElementById('app');
+  var hash = new URLSearchParams(location.hash.slice(1));
+  var t = hash.get('t') || '', demo = hash.has('demo');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var day = function (k) { var d = new Date(k + 'T12:00:00'); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
+  function rpc(name, body) {
+    if (demo) return Promise.resolve(name === 'checkin_view' ? { street: '123 Sample Lane', role: 'Lender', name: 'Sam', agent: 'Alex Sample', closing: new Date(Date.now() + 25 * 864e5).toISOString().slice(0, 10), answers: {} } : true);
+    return fetch(BASE + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.message) || 'That didn’t save. Please try again.'); return j; }); });
+  }
+  if (!/^[A-Za-z0-9_-]{24,64}$/.test(t) && !demo) { app.innerHTML = '<div class="center">This link is missing part of its address. Reply to the email instead.</div>'; return; }
+  rpc('checkin_view', { t: t }).then(function (d) {
+    if (!d) { app.innerHTML = '<div class="center">This check-in isn’t open anymore. Thanks anyway! Reply to the email if you need the agent.</div>'; return; }
+    var a = d.answers || {}, lender = d.role === 'Lender';
+    var state = { appraisal: a.appraisal || null, clearToClose: typeof a.clearToClose === 'boolean' ? a.clearToClose : null, closingConfirmed: typeof a.closingConfirmed === 'boolean' ? a.closingConfirmed : null };
+    function pick(key, opts) { return '<div class="pick" data-key="' + key + '">' + opts.map(function (o) { return '<button type="button" data-v="' + esc(String(o[0])) + '" class="' + (String(state[key]) === String(o[0]) ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }
+    app.innerHTML = '<div class="eyebrow">Weekly check-in</div><h1>' + esc(d.street) + ',<br><em>where are we?</em></h1>' +
+      '<p class="lead">' + (d.name ? 'Hi ' + esc(d.name) + '. ' : '') + esc(d.agent) + ' asked for a quick update' + (d.closing ? '. Closing is ' + esc(day(d.closing)) : '') + '. Tap what’s true; about 20 seconds.</p>' +
+      '<form id="f">' +
+      (lender ? '<div class="card"><p class="q">The appraisal</p>' + pick('appraisal', [['not_ordered', 'Not ordered yet'], ['ordered', 'Ordered'], ['received', 'Back'], ['na', 'Not needed']]) + '</div>' : '') +
+      '<div class="card"><p class="q">' + (lender ? 'Clear to close?' : 'Ready to close?') + '</p>' + pick('clearToClose', [[true, 'Yes'], [false, 'Not yet']]) + '</div>' +
+      '<div class="card"><p class="q">Closing time confirmed?</p>' + pick('closingConfirmed', [[true, 'Yes'], [false, 'Not yet']]) +
+      '<div class="gap"></div><input type="text" id="ct" maxlength="60" placeholder="Day and time (optional)" value="' + esc(a.closingTime || '') + '"></div>' +
+      '<div class="card"><p class="q">Anything you need?</p><textarea id="needs" maxlength="500" placeholder="A document, a signature, an answer (optional)">' + esc(a.needs || '') + '</textarea></div>' +
+      '<button class="btn" type="submit">Send update</button><div class="err" id="err"></div></form>' +
+      '<p class="fine">Only ' + esc(d.agent) + ' sees your notes. A short status line may show on their client’s private page if they choose. Prefer email? Just reply to it.</p>';
+    Array.prototype.forEach.call(app.querySelectorAll('.pick'), function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var k = g.getAttribute('data-key'), v = b.getAttribute('data-v');
+        state[k] = v === 'true' ? true : v === 'false' ? false : v;
+        Array.prototype.forEach.call(g.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+      });
+    });
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = this.querySelector('.btn'); btn.disabled = true;
+      var body = { appraisal: state.appraisal, clearToClose: state.clearToClose, closingConfirmed: state.closingConfirmed, closingTime: document.getElementById('ct').value.trim(), needs: document.getElementById('needs').value.trim() };
+      rpc('checkin_answer', { t: t, a: body }).then(function (ok) {
+        if (!ok) throw new Error('This check-in isn’t open anymore.');
+        app.innerHTML = '<div class="ink"><div class="eyebrow">Sent</div><h2>Thank you, <em>that helps.</em></h2><p>' + esc(d.agent) + ' has it now. You’ll get one of these again next week while the file is open.</p></div>';
+      }).catch(function (err) { btn.disabled = false; document.getElementById('err').textContent = err.message || 'That didn’t save. Please try again.'; });
+    });
+  }).catch(function () { app.innerHTML = '<div class="center">This page couldn’t load. Please reply to the email instead.</div>'; });
+})();
+</script>
+</body>
+</html>
