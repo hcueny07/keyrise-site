@@ -6,8 +6,14 @@
    the header Sign in button, the footer Sign in link, every block marked data-portal-on (the "On your computer"
    sections, the upload-page note, the set-password hint) and hides the data-portal-off stand-ins
    ("Open the Vinto app on your iPhone"). Links into the portal are <a data-portal="/path">; their href comes from
-   PORTAL below, so the address lives only here. */
+   PORTAL below, so the address lives only here.
+
+   GOOGLE ANALYTICS (approved Dec 6). Paste the GA4 measurement ID (looks like G-XXXXXXXXXX) into GA_ID below. While it
+   is empty nothing loads and no cookie notice shows. Once it is set, each visitor sees a small notice (Accept / Decline,
+   remembered in this browser) and Google's tag loads only after Accept. Client pages don't load this file, so they
+   never get analytics. The allowed Google hosts are already in _headers. */
 (function () {
+  var GA_ID = '';                                // <- paste the GA4 measurement ID here, e.g. 'G-XXXXXXXXXX'
   var PORTAL_LIVE = false;                       // <- flip to true when the portal is live
   var PORTAL = 'https://app.vintorealty.com';    // the portal address (only used when PORTAL_LIVE is true)
   window.VINTO_PORTAL = PORTAL_LIVE ? PORTAL : '';
@@ -81,4 +87,69 @@
       nav.appendChild(x);
     });
   }
+
+  // Analytics with consent. Nothing here runs while GA_ID is empty.
+  var CHOICE = 'vinto-analytics';                 // localStorage: 'yes' or 'no'
+  function getChoice() { try { return localStorage.getItem(CHOICE); } catch (e) { return null; } }
+  function setChoice(v) { try { localStorage.setItem(CHOICE, v); } catch (e) {} }
+  var gaLoaded = false;
+  function loadGA() {
+    if (gaLoaded || !/^G-[A-Z0-9]+$/.test(GA_ID)) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    window.gtag('js', new Date());
+    // Send the page address without private bits: keep only utm_ campaign tags from the query, never the #part.
+    var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+    q.forEach(function (v, k) { if (/^utm_/.test(k)) keep.append(k, v); });
+    var page = location.origin + location.pathname + (keep.toString() ? '?' + keep.toString() : '');
+    window.gtag('config', GA_ID, { page_location: page });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(s);
+  }
+  function showNotice() {
+    if (document.getElementById('vs-consent')) return;
+    var box = document.createElement('div');
+    box.id = 'vs-consent';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We use Google Analytics cookies to see how people find this site, only if you allow it. <a href="' + root + 'privacy.html">Privacy Policy</a></p>' +
+      '<div class="vs-c-btns"><button type="button" data-v="no">Decline</button><button type="button" data-v="yes" class="vs-c-yes">Accept</button></div>';
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button[data-v]');
+      if (!b) return;
+      setChoice(b.getAttribute('data-v'));
+      box.remove();
+      if (b.getAttribute('data-v') === 'yes') loadGA();
+    });
+    document.body.appendChild(box);
+  }
+  if (GA_ID) {
+    var cc = document.createElement('style');
+    cc.textContent =
+      '#vs-consent{position:fixed;z-index:9999;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:560px;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;' +
+      'background:#fff;color:#0D0D0D;border:1px solid #E6E0D3;border-radius:16px;box-shadow:0 10px 30px rgba(20,16,8,.12);padding:14px 16px;font:400 14px/1.45 Inter,system-ui,sans-serif}' +
+      '#vs-consent p{margin:0;flex:1 1 260px;color:#0D0D0D}#vs-consent a{color:#0B6BD3;text-decoration:underline;white-space:nowrap}' +
+      '#vs-consent .vs-c-btns{display:flex;gap:8px;margin-left:auto}' +
+      '#vs-consent button{font:600 14px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid rgba(20,16,8,.18);background:#fff;color:#0D0D0D}' +
+      '#vs-consent button.vs-c-yes{background:#0D0D0D;border-color:#0D0D0D;color:#fff}' +
+      '#vs-consent button:focus-visible,#vs-consent a:focus-visible{outline:2px solid #3DA9FF;outline-offset:2px}' +
+      '@media print{#vs-consent{display:none}}';
+    document.head.appendChild(cc);
+    var choice = getChoice();
+    if (choice === 'yes') loadGA();
+    else if (choice !== 'no') showNotice();
+  }
+  // "Change your choice" links (privacy page). Hidden until analytics is switched on.
+  [].forEach.call(document.querySelectorAll('[data-cookie-choice]'), function (a) {
+    a.hidden = !GA_ID;
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { localStorage.removeItem(CHOICE); } catch (x) {}
+      showNotice();
+    });
+  });
 })();
