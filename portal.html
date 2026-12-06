@@ -66,6 +66,18 @@ h2 { font-size: 21px; letter-spacing: -0.02em; font-weight: 600; margin: 6px 0 0
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .links a, .pill { font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--ivory); }
 .rate { display: flex; gap: 8px; margin-top: 10px; }
+/* Dec 6: 1-5 stars and the buyer's own ranking of toured homes. */
+.stars { display: flex; gap: 4px; margin-top: 10px; }
+.stars button { font-size: 26px; line-height: 1; background: none; border: 0; padding: 4px 2px; cursor: pointer; color: #D8CFBD; }
+.stars button.on { color: #C9A24B; }
+.rank { list-style: none; margin: 12px 0 0; padding: 0; }
+.rank li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.rank li:first-child { border-top: 0; }
+.rank .pos { font-family: var(--serif); font-size: 26px; color: #9C7A35; width: 30px; font-variant-numeric: tabular-nums; }
+.rank .a { flex: 1; font-weight: 600; } .rank .a small { display: block; font-weight: 400; color: #C9A24B; letter-spacing: 1px; }
+.rank .mv { display: flex; gap: 6px; } .rank .mv button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 17px; cursor: pointer; }
+.rank .a small.none { color: var(--faint); letter-spacing: 0; }
+.rank .mv button:disabled { opacity: .35; cursor: default; }
 .rate button { font: 600 15.5px var(--sans); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
 .rate button.on.up { background: #E8F4EE; border-color: var(--green); color: var(--green); }
 .rate button.on.down { background: #FBECEA; border-color: var(--red); color: var(--red); }
@@ -259,6 +271,8 @@ footer a { color: var(--gold); text-decoration: none; }
     return fetch(BASE + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   };
+  // Dec 6: 1-5 stars; older thumbs ratings read as 4 (love it) or 2 (not for us).
+  function starsOf(r) { if (r && r.stars >= 1 && r.stars <= 5) return Math.round(r.stars); if (r && r.rating === 1) return 4; if (r && r.rating === -1) return 2; return 0; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function parseDay(k) { var p = String(k).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -272,10 +286,11 @@ footer a { color: var(--gold); text-decoration: none; }
   function load() {
     // Dec 6 (W-E, schema-73): the closing checklist, document requests, partner updates and AI answers come from
     // client_extras. Before it exists the call fails quietly and the page looks as it did.
-    Promise.all([rpc('client_status', { t: token }), rpc('client_extras', { t: token }).catch(function () { return null; })]).then(function (r) {
+    Promise.all([rpc('client_status', { t: token }), rpc('client_extras', { t: token }).catch(function () { return null; }), rpc('client_tour_rank', { t: token }).catch(function () { return null; })]).then(function (r) {
       var d = r[0];
       if (!d) { app.innerHTML = '<div class="center">This link isn’t active anymore. Ask your agent for a new one.</div>'; return; }
       d.extras = r[1] || null;
+      d.tourRank = Array.isArray(r[2]) ? r[2] : [];
       render(d);
       rpc('client_seen', { t: token }).catch(function () {});
     }).catch(function () { app.innerHTML = '<div class="center">We couldn’t load your portal right now. Please try again in a minute.</div>'; });
@@ -373,15 +388,16 @@ footer a { color: var(--gold); text-decoration: none; }
     if (buyer && d.tour && d.tour.homes && d.tour.homes.length) {
       var ratings = {};
       (d.ratings || []).forEach(function (r) { ratings[r.address] = r; });
-      html += '<section class="card"><div class="eyebrow">Your showing tour' + (d.tour.day ? ' · ' + esc(d.tour.day) : '') + '</div><h2>Homes you’re seeing</h2><p class="sub">Rate each one after you see it. Your agent sees your thoughts instantly.</p>';
+      html += '<section class="card"><div class="eyebrow">Your showing tour' + (d.tour.day ? ' · ' + esc(d.tour.day) : '') + '</div><h2>Homes you’re seeing</h2><p class="sub">Give each one 1 to 5 stars after you see it, then put them in order below. Your agent sees it instantly.</p>';
       d.tour.homes.forEach(function (h, idx) {
         var r = ratings[h.address] || {};
         html += '<div class="home" data-home="' + idx + '"><div class="row"><b>' + esc(h.address) + '</b><span class="time">' + esc(h.time || '') + '</span></div>' +
           '<div class="links"><a href="' + maps(h.address) + '" target="_blank" rel="noopener">Map</a>' +
           (d.commute ? '<a href="' + drive(h.address, d.commute) + '" target="_blank" rel="noopener">Drive to ' + esc(String(d.commute).split(',')[0]) + '</a>' : '') + '</div>' +
-          '<div class="rate"><button class="up' + (r.rating === 1 ? ' on' : '') + '" data-r="1">👍 Love it</button><button class="down' + (r.rating === -1 ? ' on' : '') + '" data-r="-1">👎 Not for us</button></div>' +
+          '<div class="stars" role="group" aria-label="Rate this home">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-s="' + n + '" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '"' + (n <= starsOf(r) ? ' class="on"' : '') + '>★</button>'; }).join('') + '</div>' +
           '<textarea class="note" placeholder="Anything to remember? (optional)">' + esc(r.note || '') + '</textarea></div>';
       });
+      if (d.tour.homes.length > 1) html += '<div class="eyebrow" style="margin-top:22px">Your ranking</div><p class="sub">Your favorite on top. Use the arrows to move a home.</p><ol class="rank" id="rank"></ol>';
       html += '</section>';
     }
 
@@ -839,21 +855,59 @@ footer a { color: var(--gold); text-decoration: none; }
     });
     Array.prototype.forEach.call(document.querySelectorAll('.home'), function (el) {
       var home = d.tour.homes[+el.getAttribute('data-home')];
-      var note = el.querySelector('.note'), current = 0;
-      var on = el.querySelector('.rate .on'); if (on) current = +on.getAttribute('data-r');
+      var note = el.querySelector('.note');
+      var r0 = (d.ratings || []).filter(function (x) { return x.address === home.address; })[0];
+      var current = starsOf(r0);
       function save() {
-        return rpc('client_rate', { t: token, home: home.address, rating: current, note: note.value }).catch(function () { alert('That didn’t save. Please try again.'); });
+        // New: 1-5 stars (schema-78). Until that's live, fall back to the older thumbs call so nothing is lost.
+        return rpc('client_rate_home', { t: token, home: home.address, stars: current, note: note.value })
+          .then(function (ok) { if (ok === false) throw new Error('no'); })
+          .catch(function () { return rpc('client_rate', { t: token, home: home.address, rating: current >= 4 ? 1 : current && current <= 2 ? -1 : 0, note: note.value }); })
+          .then(function () {
+            d.ratings = (d.ratings || []).filter(function (x) { return x.address !== home.address; });
+            if (current) d.ratings.push({ address: home.address, stars: current, rating: current >= 4 ? 1 : current <= 2 ? -1 : 0, note: note.value });
+            drawRank();
+          })
+          .catch(function () { alert('That didn’t save. Please try again.'); });
       }
-      Array.prototype.forEach.call(el.querySelectorAll('.rate button'), function (b) {
+      Array.prototype.forEach.call(el.querySelectorAll('.stars button'), function (b) {
         b.addEventListener('click', function () {
-          var r = +b.getAttribute('data-r');
-          current = current === r ? 0 : r;
-          Array.prototype.forEach.call(el.querySelectorAll('.rate button'), function (x) { x.classList.toggle('on', +x.getAttribute('data-r') === current); });
+          var n = +b.getAttribute('data-s');
+          current = current === n ? 0 : n;
+          Array.prototype.forEach.call(el.querySelectorAll('.stars button'), function (x) { x.classList.toggle('on', +x.getAttribute('data-s') <= current); });
           save();
         });
       });
       note.addEventListener('change', function () { if (current) save(); });
     });
+    // The buyer's ranking: their saved order first, then by stars, then the rest in tour order.
+    function rankOrder() {
+      var homes = d.tour ? d.tour.homes.map(function (h) { return h.address; }) : [];
+      var saved = (d.tourRank || []).filter(function (a, i, arr) { return homes.indexOf(a) >= 0 && arr.indexOf(a) === i; });
+      var rest = homes.filter(function (a) { return saved.indexOf(a) < 0; });
+      var st = function (a) { return starsOf((d.ratings || []).filter(function (x) { return x.address === a; })[0]); };
+      rest.sort(function (a, b) { return st(b) - st(a) || homes.indexOf(a) - homes.indexOf(b); });
+      return saved.concat(rest);
+    }
+    function drawRank() {
+      var ol = document.getElementById('rank'); if (!ol) return;
+      var order = rankOrder();
+      ol.innerHTML = order.map(function (a, i) {
+        var n = starsOf((d.ratings || []).filter(function (x) { return x.address === a; })[0]);
+        return '<li><span class="pos">' + (i + 1) + '</span><span class="a">' + esc(String(a).split(',')[0]) + (n ? '<small>' + '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n) + '</small>' : '<small class="none">Not rated yet</small>') + '</span>' +
+          '<span class="mv"><button type="button" data-up="' + i + '" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>↑</button><button type="button" data-down="' + i + '" aria-label="Move down"' + (i === order.length - 1 ? ' disabled' : '') + '>↓</button></span></li>';
+      }).join('');
+      Array.prototype.forEach.call(ol.querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function () {
+          var o = rankOrder(), i = +(b.getAttribute('data-up') || b.getAttribute('data-down')), j = b.hasAttribute('data-up') ? i - 1 : i + 1;
+          if (j < 0 || j >= o.length) return;
+          var t = o[i]; o[i] = o[j]; o[j] = t;
+          d.tourRank = o; drawRank();
+          rpc('client_rank_homes', { t: token, homes: o }).catch(function () {});
+        });
+      });
+    }
+    drawRank();
     var form = document.getElementById('guide');
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -881,6 +935,7 @@ footer a { color: var(--gold); text-decoration: none; }
       return Promise.resolve(name === 'client_status' ? null : true);
     };
     var seller = kind === 'seller';
+    var touring = kind === 'touring';
     var d = {
       street: seller ? '48 Magnolia Ct' : '123 Sample Lane', stage: seller ? 'Active' : 'Under contract',
       first: seller ? 'Jordan' : 'Maya', role: seller ? 'Seller' : 'Buyer', brokerage: 'Vinto Demo Realty', closing: seller ? null : key(25),
@@ -889,8 +944,9 @@ footer a { color: var(--gold); text-decoration: none; }
       items: seller ? [{ id: 'a', label: 'Sign the seller’s disclosure', done: true }, { id: 'b', label: 'Share HOA contact info and documents', done: false, due: key(3) }, { id: 'c', label: 'Fill in your home handoff guide below', done: false }]
         : [{ id: 'a', label: 'Send your mortgage pre-approval letter', done: true }, { id: 'b', label: 'Schedule the home inspection', done: true }, { id: 'c', label: 'Pick a homeowners insurance company and send it to your lender', done: false, due: key(10) }],
       // Under contract, so no showing tour in the sample (audit C7); the ratings below still show.
-      tour: null,
-      ratings: seller ? [] : [{ address: '123 Sample Lane, Alpharetta, GA', rating: 1, note: 'Loved the backyard and the kitchen island' }],
+      tour: touring ? { day: 'Saturday', homes: [{ address: '77 Cedar Row, Cumming, GA', time: '10:00 AM' }, { address: '9 Willow Bend, Alpharetta, GA', time: '10:45 AM' }, { address: '48 Magnolia Ct, Milton, GA', time: '11:30 AM' }] } : null,
+      ratings: seller ? [] : touring ? [{ address: '9 Willow Bend, Alpharetta, GA', stars: 5, rating: 1, note: 'The kitchen! Big yard for the dog.' }, { address: '77 Cedar Row, Cumming, GA', stars: 3, rating: 0, note: 'Nice but the commute is long' }] : [{ address: '123 Sample Lane, Alpharetta, GA', rating: 1, note: 'Loved the backyard and the kitchen island' }],
+      tourRank: touring ? ['9 Willow Bend, Alpharetta, GA'] : [],
       commute: seller ? null : 'Downtown Atlanta, GA',
       buyerFeedback: seller ? ['Loved the kitchen and the natural light.', 'Great school district. Backyard is a little small for them.', 'Clean and move-in ready. Comparing with one other home.'] : [],
       showingsThisWeek: seller ? 6 : null,
@@ -906,6 +962,7 @@ footer a { color: var(--gold); text-decoration: none; }
       askAi: false,
       partnerUpdates: [{ role: 'Lender', appraisal: 'received', clearToClose: false, closingConfirmed: false, at: new Date(Date.now() - 86400000).toISOString() }]
     };
+    if (touring) { d.extras.closing = []; d.extras.partnerUpdates = []; d.stage = 'Active'; d.closing = null; d.dates = [{ label: 'Buyer agreement signed', date: key(-12), done: true }, { label: 'Pre-approval expires', date: key(40), done: false }]; d.items = d.items.slice(0, 1); }
     if (kind === 'closed') { d.stage = 'Closed'; d.closing = key(-30); d.dates.forEach(function (x) { x.done = true; }); d.items.forEach(function (x) { x.done = true; }); d.tour = null; }
     render(d);
     var b = document.createElement('div');
