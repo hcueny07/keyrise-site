@@ -27,7 +27,7 @@
    tracked labels, big serif gold numerals in black strips. Bright blue only for the story thread and motion
    (#3DA9FF) and text links (#0B6BD3). The page tells one deal as a story; the phone on the right changes screen as
    you scroll. The phone screens are drawn in the same Black Card language (sample data only). */
-:root{--page:#FBFAF7;--card:#FFFFFF;--ink:#0D0D0D;--ink2:#5B5750;--ink3:#76716A;--label:#8A7F6B;--gold:#9C7A35;--gold-hi:#E3C47A;--gold-a:#EDD49A;--gold-b:#C9A24B;--cream:#F6F1E6;--line:#F0EDE6;--line2:#E6E0D3;--blue:#3DA9FF;--link:#0B6BD3;
+:root{--page:#FBFAF7;--card:#FFFFFF;--ink:#0D0D0D;--ink2:#5B5750;--ink3:#76716A;--label:#71685A;--gold:#86672A;--gold-hi:#E3C47A;--gold-a:#EDD49A;--gold-b:#C9A24B;--cream:#F6F1E6;--line:#F0EDE6;--line2:#E6E0D3;--blue:#3DA9FF;--link:#0B6BD3;
   --shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06);--shadow-lg:0 1px 2px rgba(20,16,8,.05),0 30px 60px -20px rgba(20,16,8,.18);
   --black:radial-gradient(120% 90% at 100% 0%,#2a2418 0%,#0E0E0E 55%);
   --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,"Times New Roman",serif}
@@ -62,7 +62,7 @@ section{padding:84px 0}
 .top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;pointer-events:none}
 .bar{pointer-events:auto;width:min(1040px,calc(100% - 24px));margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 7px 7px 22px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:999px;box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand img{width:28px;height:28px;border-radius:7px}.brand span{font-weight:700;font-size:13.5px;letter-spacing:.34em}
-.links{display:flex;gap:2px}.links a{color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
+.mhelp{display:none;align-items:center;min-height:44px;padding:0 12px;margin-left:auto;color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}.links{display:flex;gap:2px}.links a{color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
 .links a:hover{background:var(--cream);color:var(--ink)}
 
 /* Cover */
@@ -71,7 +71,7 @@ section{padding:84px 0}
 .hsolo{text-align:center;display:flex;flex-direction:column;align-items:center}
 .hsolo .sub{margin-left:auto;margin-right:auto;max-width:34ch}
 .hacts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
-.hfine{margin-top:16px;color:var(--ink3,#76716A);font-size:14px;letter-spacing:.01em}
+.hfine{margin-top:16px;color:var(--ink2,#5B5750);font-size:16px;letter-spacing:.01em}
 .hero h1{margin-top:18px;font:400 clamp(60px,8.2vw,112px)/.95 var(--serif);letter-spacing:-.02em}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero .sub{margin-top:22px;max-width:30ch;color:var(--ink2);font-size:21px;line-height:1.5}
@@ -235,7 +235,7 @@ section{padding:84px 0}
 .toggle button[aria-pressed=true] small{color:var(--gold)}
 .amt{margin-top:22px;font:400 92px/.9 var(--serif);color:var(--gold-hi);letter-spacing:-.02em}
 .amt small{font:500 17px var(--sans);color:rgba(255,255,255,.62);letter-spacing:0;margin-left:6px}
-.bcard .fine{margin-top:12px;text-align:center;font-size:14px;color:rgba(255,255,255,.55)}
+.bcard .fine{margin-top:12px;text-align:center;font-size:15px;color:rgba(255,255,255,.72)}
 .office{margin-top:22px;color:var(--ink2);font-size:16px}.office a{color:var(--link);font-weight:600;text-decoration:none}.office a:hover{text-decoration:underline}
 
 /* FAQ */
@@ -273,6 +273,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 .mbar{display:none}
 @media (max-width:980px){
   .links{display:none}
+  .mhelp{display:inline-flex}
   .hgrid,.pgrid{grid-template-columns:1fr;gap:40px}
   .book{grid-template-columns:1fr}.stick{display:none}
   .chapters{padding-left:42px}.thread{left:9px}.ch::before{left:-40px;top:50px;margin-top:0}
@@ -315,7 +316,9 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
       <a href="#pricing">Pricing</a>
       <a href="#faq">Questions</a>
       <a href="brokers.html">For brokers</a>
+      <a href="support.html">Help</a>
     </nav>
+    <a class="mhelp" href="support.html">Help</a>
     <a class="btn btn-black btn-sm" href="start.html">Start free trial</a>
   </div>
 </header>
