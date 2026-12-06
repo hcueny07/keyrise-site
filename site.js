@@ -66,6 +66,7 @@
       ['Help', root + 'support.html'],
       ['For brokers', root + 'brokers.html'],
       PORTAL_LIVE ? ['Sign in', PORTAL] : null,
+      ['Agent stats', root + 'georgia-agent-stats.html'],
       ['Privacy', root + 'privacy.html'],
       ['Terms', root + 'terms.html'],
       ['Contact', 'mailto:support@vintorealty.com']

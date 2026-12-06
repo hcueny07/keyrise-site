@@ -18,8 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- Structured data for search and AI answers (Dec 6). No price/offers on purpose: the public-price decision is pending.
+     The FAQ answers must match the "Good to know" questions below word for word; change both together. -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vinto","operatingSystem":"iOS","applicationCategory":"BusinessApplication","description":"The daily app for real estate agents: reads the contract, tracks every date, a private client portal and broker file review.","url":"https://vintorealty.com/","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD","description":"Per agent per month"},"publisher":{"@type":"Organization","name":"Cueny Ventures LLC","url":"https://vintorealty.com/","email":"support@vintorealty.com"}}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vintorealty.com/#org","name":"Vinto","legalName":"Cueny Ventures LLC","url":"https://vintorealty.com/","logo":"https://vintorealty.com/img/mark.png","email":"support@vintorealty.com","founder":{"@type":"Person","name":"Hudson Cueny"}},{"@type":"SoftwareApplication","@id":"https://vintorealty.com/#app","name":"Vinto","applicationCategory":"BusinessApplication","operatingSystem":"iOS","url":"https://vintorealty.com/","description":"The daily iPhone app for real estate agents. Every deal. Every client. Every detail.","publisher":{"@id":"https://vintorealty.com/#org"}},{"@type":"FAQPage","@id":"https://vintorealty.com/#faq","mainEntity":[{"@type":"Question","name":"Who can use Vinto?","acceptedAnswer":{"@type":"Answer","text":"Licensed real estate agents. Try it on your own deals, then bring your team or broker in when you’re ready."}},{"@type":"Question","name":"How does the free trial work?","acceptedAnswer":{"@type":"Answer","text":"Add a card and pay $0 today. After 10 days it’s $11.99 a month. Cancel before day 10 and you’re never charged."}},{"@type":"Question","name":"Is my data used to train AI?","acceptedAnswer":{"@type":"Answer","text":"No. The AI runs under terms that forbid it, and you confirm every date against the contract."}},{"@type":"Question","name":"Who sees my deals?","acceptedAnswer":{"@type":"Answer","text":"You, and anyone you share a deal with. If you join an office, your broker and office admins can see the deals and files you keep there. Clients never see prices or commission."}},{"@type":"Question","name":"Can I cancel?","acceptedAnswer":{"@type":"Answer","text":"Anytime. Month to month, and your data is yours."}}]}]}
 </script>
 <style>
 /* Black Card (Dec 5, 2026). Hudson picked Direction A for the app and the website: a warm white page, white cards
@@ -625,7 +627,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 <footer>
   <div class="wrap">
     <p>© <span id="y">2026</span> Cueny Ventures LLC · Vinto</p>
-    <nav><a href="brokers.html">For brokers</a><a href="roi.html">Savings calculator</a><a href="upload.html">Upload a document</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a data-demo href="mailto:support@vintorealty.com?subject=Vinto">Talk to us</a></nav>
+    <nav><a href="brokers.html">For brokers</a><a href="roi.html">Savings calculator</a><a href="upload.html">Upload a document</a><a href="support.html">Help</a><a href="georgia-agent-stats.html">Agent stats</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a data-demo href="mailto:support@vintorealty.com?subject=Vinto">Talk to us</a></nav>
   </div>
 </footer>
 

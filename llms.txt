@@ -1,0 +1,18 @@
+# Vinto
+
+> Vinto is a daily iPhone app for licensed real estate agents. It helps an agent keep each deal's dates, documents and clients in one place. Vinto is made in Georgia by Cueny Ventures LLC and was founded by Hudson Cueny.
+
+Agents can sign up on their own and bring their team or brokerage in later.
+
+## Main pages
+
+- [Home](https://vintorealty.com/): what Vinto is, and common questions
+- [For brokers](https://vintorealty.com/brokers.html): Vinto for brokerages and teams
+- [Help](https://vintorealty.com/support.html): getting started and how to reach support
+- [Georgia real estate agents by the numbers (2026)](https://vintorealty.com/georgia-agent-stats.html): sourced statistics about agents' work in Georgia and the U.S., each linked to its original source
+- [Privacy Policy](https://vintorealty.com/privacy.html): what the app stores and who can see it
+
+## Contact
+
+- Support: support@vintorealty.com
+- Press and questions for the founder: hudson@vintorealty.com
