@@ -1,6 +1,6 @@
 /* "Watch how it works" (Dec 4, 2026). Any [data-watch] button opens the walkthrough video in a player on the page
-   (no new tab). It tries the new ~10-minute walkthrough first and falls back to the shorter how-to video, so the
-   button works before and after the new file lands. Closes on Esc, the backdrop or the close button, and pauses. */
+   (no new tab): the ~10-minute walkthrough (v5, light look, says "deal" everywhere; Dec 7 2026). Closes on Esc, the
+   backdrop or the close button, and pauses. */
 (function () {
   var css = '' +
     '.vw-back{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,8,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}' +
@@ -16,10 +16,9 @@
   back.className = 'vw-back';
   back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'How Vinto works, video');
   back.innerHTML = '<div class="vw"><div class="vw-top"><span>How Vinto works</span><button type="button" class="vw-x">Close ✕</button></div>' +
-    '<video controls playsinline preload="none" poster="video/vinto-how-it-works.jpg">' +
-    '<source src="video/vinto-how-it-works.mp4" type="video/mp4">' +
-    '<source src="video/vinto-how-to.mp4" type="video/mp4">' +
-    'Your browser can’t play this video. <a href="video/vinto-how-to.mp4">Download it</a>.</video></div>';
+    '<video controls playsinline preload="none" poster="video/vinto-how-it-works-v5.jpg">' +
+    '<source src="video/vinto-how-it-works-v5.mp4" type="video/mp4">' +
+    'Your browser can’t play this video. <a href="video/vinto-how-it-works-v5.mp4">Download it</a>.</video></div>';
   document.body.appendChild(back);
   var video = back.querySelector('video'), x = back.querySelector('.vw-x'), last = null;
 

@@ -5,6 +5,9 @@
 <link rel="canonical" href="https://vintorealty.com/support.html">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vinto help</title>
+<meta property="og:url" content="https://vintorealty.com/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vinto">
 <meta name="description" content="Help for Vinto: how the app is laid out, getting started, common questions and how to reach us.">
 <meta property="og:title" content="Vinto help">
 <meta property="og:description" content="How Vinto is laid out, getting started, and how to reach us.">
@@ -66,6 +69,10 @@ details p{padding-bottom:16px;color:#33373A;font-size:16px}
 .howto video{display:block;width:100%;max-width:960px;height:auto;aspect-ratio:16/9;border-radius:22px;background:#070B0A;box-shadow:0 20px 50px rgba(7,11,10,.22)}
 .howto p{font-size:17px;color:#33373A;max-width:46ch}.howto p+p{margin-top:12px}
 @media (max-width:700px){.howto{gap:16px}}
+.chap{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chap button{font:500 15px/1 "Inter",-apple-system,Helvetica,Arial,sans-serif;color:#0B6BD3;background:#fff;border:1px solid #E6E0D3;border-radius:999px;padding:10px 14px;cursor:pointer;min-height:40px}
+.chap button:hover{border-color:#0B6BD3}.chap button:focus-visible{outline:3px solid #3DA9FF;outline-offset:2px}
+.chap b{color:#76716A;font-weight:600;margin-right:6px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:24px}
 .card a{color:var(--gold);font-weight:600}
 footer{background:var(--obsidian);color:rgba(255,255,255,.72);padding:34px 0 44px;font-size:15px}
@@ -114,12 +121,13 @@ p,li{max-width:65ch}
     <span class="eyebrow">New to Vinto</span>
     <h2 style="margin-top:14px">The full walkthrough, in 12 short chapters.</h2>
     <div class="howto">
-      <video controls playsinline preload="metadata" poster="video/vinto-how-it-works.jpg" width="1280" height="720" aria-label="How to use Vinto: the full walkthrough, about 10 minutes, with voice-over.">
-        <source src="video/vinto-how-it-works.mp4" type="video/mp4">
-        <a href="video/vinto-how-it-works.mp4">Watch the walkthrough video</a>
+      <video id="howvid" controls playsinline preload="metadata" poster="video/vinto-how-it-works-v5.jpg" width="1280" height="720" aria-label="How to use Vinto: the full walkthrough, about 10 minutes, with voice-over.">
+        <source src="video/vinto-how-it-works-v5.mp4" type="video/mp4">
+        <a href="video/vinto-how-it-works-v5.mp4">Watch the walkthrough video</a>
       </video>
       <div>
-        <p>Set up, add a deal, add the contract (three ways), check the dates, documents, Ask Vinto, the client portal, showings, reminders and getting help. Skip to any chapter.</p>
+        <p>Set up, add a deal, add the contract (three ways), check the dates, documents, Ask Vinto, the client portal, showings, reminders and getting help. Jump to a chapter:</p>
+        <ol class="chap" aria-label="Video chapters"><li><button type="button" data-t="12"><b>0:12</b>Welcome</button></li><li><button type="button" data-t="58"><b>0:58</b>Get set up</button></li><li><button type="button" data-t="116"><b>1:56</b>Today</button></li><li><button type="button" data-t="160"><b>2:40</b>Add a deal</button></li><li><button type="button" data-t="202"><b>3:22</b>Add the contract</button></li><li><button type="button" data-t="285"><b>4:45</b>Check the dates</button></li><li><button type="button" data-t="335"><b>5:35</b>Documents</button></li><li><button type="button" data-t="378"><b>6:18</b>Ask Vinto</button></li><li><button type="button" data-t="418"><b>6:58</b>People and the portal</button></li><li><button type="button" data-t="468"><b>7:48</b>Showings and feedback</button></li><li><button type="button" data-t="521"><b>8:41</b>Reminders and calendar</button></li><li><button type="button" data-t="568"><b>9:28</b>Getting help</button></li></ol>
         <p><b>AI can be wrong.</b> Check every date against the contract.</p>
       </div>
     </div>
@@ -226,5 +234,16 @@ p,li{max-width:65ch}
 })();
 </script>
 <script src="site.js" defer></script>
+<script>
+/* Chapter buttons under the walkthrough (Dec 7): jump the video to that chapter and play. */
+[].forEach.call(document.querySelectorAll('.chap button'), function (b) {
+  b.addEventListener('click', function () {
+    var v = document.getElementById('howvid'); if (!v) return;
+    var go = function () { v.currentTime = +b.getAttribute('data-t'); var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
+    v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+</script>
 </body>
 </html>
