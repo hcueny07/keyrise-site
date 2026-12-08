@@ -1,0 +1,4 @@
+# Netlify redirects (Dec 7, 2026). Internal repo files are not for visitors: answer them with the 404 page.
+/README.md        /404.html  404!
+/.gitattributes   /404.html  404!
+/CNAME            /404.html  404!
