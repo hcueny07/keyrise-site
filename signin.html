@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Sign in (Dec 9, 2026). A real page so Google can list "Sign in" under vintorealty.com (sitelinks). The computer
+     button and its text only show once PORTAL_LIVE is true in site.js; until then the iPhone part stands alone. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://vintorealty.com/signin.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Vinto</title>
+<meta name="description" content="Sign in to Vinto on your iPhone or on a computer, with the same email and password.">
+<meta property="og:title" content="Sign in to Vinto">
+<meta property="og:description" content="Sign in to Vinto on your iPhone or on a computer, with the same email and password.">
+<meta property="og:image" content="https://vintorealty.com/img/og.png">
+<meta property="og:url" content="https://vintorealty.com/signin.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vinto">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="light.css">
+<style>
+.ways{display:grid;gap:16px;margin:28px 0 8px}
+.way{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06)}
+.way h2{font-size:26px!important;margin:0 0 6px}
+.way p{margin:0 0 16px}
+@media (min-width:760px){.ways{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="page">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
+    <nav class="nav">
+      <a href="./#story">The app</a>
+      <a href="brokers.html">For brokers</a>
+      <a href="./#pricing">Pricing</a>
+      <a href="support.html">Help</a>
+      <a class="btn btn-gold" href="start.html">Start free trial</a>
+    </nav>
+  </div>
+</header>
+<main class="doc"><div class="wrap">
+<span class="eyebrow">Vinto</span>
+<h1>Sign in</h1>
+<p>Use the same email and password everywhere. Your login comes in the email you get when your trial starts, or when your office invites you.</p>
+<div class="ways">
+  <div class="way">
+    <h2>On your iPhone</h2>
+    <p>Open the Vinto app and sign in with your email and password.</p>
+  </div>
+  <div class="way" data-portal-on hidden>
+    <h2>On a computer</h2>
+    <p>The same deals, dates, clients and documents as your iPhone, on a big screen.</p>
+    <a class="btn btn-gold" data-portal="/" href="https://app.vintorealty.com">Sign in on a computer</a>
+  </div>
+</div>
+<p>Forgot your password? Tap <strong>Forgot your password?</strong> on the sign-in screen. Still stuck? Email <a href="mailto:support@vintorealty.com">support@vintorealty.com</a>.</p>
+<p>New to Vinto? <a href="start.html">Start your 10-day free trial</a>.</p>
+</div></main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Cueny Ventures LLC · Vinto</p>
+    <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="mailto:support@vintorealty.com">Contact</a></nav>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>

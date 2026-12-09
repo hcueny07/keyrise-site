@@ -69,9 +69,11 @@
   if (nav) {
     var links = [
       ['Product', root + './'],
-      ['Help', root + 'support.html'],
+      ['Start free trial', root + 'start.html'],
+      ['Sign in', root + 'signin.html'],         // a real page (iPhone + computer), so Google can list it under the site
       ['For brokers', root + 'brokers.html'],
-      PORTAL_LIVE ? ['Sign in', PORTAL] : null,
+      ['Help', root + 'support.html'],
+      ['Works with your tools', root + 'integrations.html'],
       ['Agent stats', root + 'georgia-agent-stats.html'],
       ['Privacy', root + 'privacy.html'],
       ['Terms', root + 'terms.html'],

@@ -26,6 +26,7 @@
 
 - [Home](https://vintorealty.com/): what Vinto is, price, and common questions
 - [Start a free trial](https://vintorealty.com/start.html): the 10-day trial sign-up
+- [Sign in](https://vintorealty.com/signin.html): how to sign in on an iPhone or a computer
 - [For brokers](https://vintorealty.com/brokers.html): Vinto for brokerages and teams
 - [Works with your tools](https://vintorealty.com/integrations.html): how Vinto fits alongside an office's other tools
 - [Help](https://vintorealty.com/support.html): getting started and how to reach support
