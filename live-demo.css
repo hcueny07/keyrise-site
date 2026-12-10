@@ -176,3 +176,9 @@
 .links a:hover{background:transparent!important;color:#0D0D0D!important}
 .links a:hover::after,.links a.on::after{transform:scaleX(1)}
 .links a.on{color:#0D0D0D!important}
+
+/* Demo label: "Try it out now" with a down arrow at the phone (Hudson, Dec 10) */
+.lv-try{flex-direction:column;gap:12px;font:800 19px/1 Inter,system-ui,sans-serif;color:#0D0D0D;letter-spacing:-.01em}
+.lv-arrow{color:#86672A;animation:lvNudge 1.8s ease-in-out infinite}
+@keyframes lvNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.lv-arrow{animation:none}}
