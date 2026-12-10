@@ -155,3 +155,25 @@
   views.today();
   screen.classList.remove('in');
 })();
+
+// Color + light/dark switcher for the real-screenshots section (the app's 4 accents; Light, Dark or Match phone).
+(function () {
+  var sw = document.querySelector('.rsw'), md = document.querySelector('.rmode'), img = document.getElementById('rToday');
+  if (!sw || !md || !img) return;
+  var color = 'blue', mode = 'light';
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function dark() { return mode === 'dark' || (mode === 'auto' && mq && mq.matches); }
+  function src() { return 'img/shots/' + (dark() ? 'dark-' : 'color-') + color + '.jpg'; }
+  ['blue', 'violet', 'coral', 'emerald'].forEach(function (c) { ['color-', 'dark-'].forEach(function (p) { var i = new Image(); i.src = 'img/shots/' + p + c + '.jpg'; }); });
+  function paint() {
+    var next = src(); if (img.getAttribute('src') === next) return;
+    img.style.opacity = '.3';
+    setTimeout(function () { img.src = next; img.style.opacity = '1'; }, 160);
+  }
+  function pick(group, attr, b) {
+    [].forEach.call(group.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  }
+  sw.addEventListener('click', function (e) { var b = e.target.closest('button[data-c]'); if (!b) return; pick(sw, 'data-c', b); color = b.getAttribute('data-c'); paint(); });
+  md.addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (!b) return; pick(md, 'data-m', b); mode = b.getAttribute('data-m'); paint(); });
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (mode === 'auto') paint(); });
+})();

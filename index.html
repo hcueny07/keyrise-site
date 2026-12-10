@@ -79,8 +79,9 @@ section{padding:84px 0}
 .hfine{margin-top:16px;color:var(--ink2,#5B5750);font-size:16px;letter-spacing:.01em}
 .hero h1{margin-top:6px;max-width:15ch;font:800 clamp(44px,7.4vw,100px)/.98 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.045em;color:#0D0D0D}
 .hero h1 .hl{color:var(--k-gold,#86672A)}
+.hero .sub .pop{font-weight:800;color:#0D0D0D;letter-spacing:-.025em;background:linear-gradient(transparent 62%,rgba(214,189,134,.55) 62%);padding:0 .08em;white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--gold)}
-.hero .sub{margin-top:24px;max-width:40ch;color:var(--ink2);font-size:21px;line-height:1.5}
+.hero .sub{margin-top:22px;max-width:none;color:var(--ink2);font:500 clamp(19px,1.9vw,26px)/1.35 Inter,system-ui,sans-serif;letter-spacing:-.015em}
 .hero .watch{margin-top:30px}
 
 /* Black card */
@@ -362,8 +363,8 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 <section class="hero">
   <div class="wrap hsolo">
     <h1>The all-in-one app for <span class="hl">real estate agents.</span></h1>
-    <p class="sub">Leads, contracts, deadlines and clients in one place. Vinto reads your contract, reminds you before every date and keeps your clients in the loop.</p>
-    <div class="hacts"><a class="btn btn-gold" href="start.html">Start your 1-month free trial</a><a class="btn btn-white" data-watch href="video/vinto-how-it-works-v5.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a></div>
+    <p class="sub">Leads, contracts, deadlines and clients. <strong class="pop">All in one place!</strong></p>
+    <div class="hacts"><a class="btn btn-gold" href="start.html">Start your 1-month free trial</a><a class="btn btn-white" href="#lv">Try the app below</a></div>
     <p class="hfine">$0 today · $11.99 a month after · No setup fee</p>
   </div>
   <div class="wrap lv-wrap">
@@ -385,9 +386,6 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
         </nav>
       </div>
     </div>
-  </div>
-  <div class="wrap" style="margin-top:72px">
-    <div class="fx-marquee" aria-label="Leads answered fast, Every date, checked by you, Clients always informed, One app for the whole deal"><div class="fx-track" aria-hidden="true"><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span><span>Leads answered fast</span><span>Every date, checked by you</span><span>Clients always informed</span><span>One app for the whole deal</span></div></div>
   </div>
 </section>
 
@@ -598,6 +596,31 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   </div>
 </section>
 
+<section class="real" id="app" aria-label="The real app">
+  <div class="wrap">
+    <p class="label reveal">The real app</p>
+    <h2 class="rh reveal">This is Vinto. <span>In your color.</span></h2>
+    <p class="rsub reveal">Pick your color, then light or dark. Every screen below is the real app with sample data.</p>
+    <div class="rsw reveal" role="group" aria-label="App color">
+      <button type="button" data-c="blue" aria-pressed="true"><i style="background:linear-gradient(135deg,#5AA9FF,#2563EB)"></i>Electric blue</button>
+      <button type="button" data-c="violet" aria-pressed="false"><i style="background:linear-gradient(135deg,#B89BFF,#7253F0)"></i>Violet</button>
+      <button type="button" data-c="coral" aria-pressed="false"><i style="background:linear-gradient(135deg,#FF8A6B,#F0443A)"></i>Coral</button>
+      <button type="button" data-c="emerald" aria-pressed="false"><i style="background:linear-gradient(135deg,#4ADE9B,#0E9F6E)"></i>Emerald</button>
+    </div>
+    <div class="rmode reveal" role="group" aria-label="Light or dark">
+      <button type="button" data-m="light" aria-pressed="true">Light</button>
+      <button type="button" data-m="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-m="auto" aria-pressed="false">Match phone</button>
+    </div>
+    <div class="rrow">
+      <figure class="rph main"><img id="rToday" src="img/shots/color-blue.jpg" width="780" height="1696" alt="Vinto's Today screen: what needs you first, with sample deals"><figcaption>Today: what needs you first</figcaption></figure>
+      <figure class="rph"><img src="img/shots/light-list.jpg" width="780" height="1696" loading="lazy" alt="The Deals list, grouped by stage"><figcaption>Every deal, by stage</figcaption></figure>
+      <figure class="rph"><img src="img/shots/light-dates.jpg" width="780" height="1696" loading="lazy" alt="A deal's dates read from the contract"><figcaption>Dates from the contract</figcaption></figure>
+      <figure class="rph"><img src="img/shots/light-ask.jpg" width="780" height="1696" loading="lazy" alt="Ask Vinto about any deal"><figcaption>Ask about any deal</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="computer" class="vcomp" data-portal-on hidden>
   <div class="wrap vcomp-g">
     <div>
@@ -666,7 +689,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
     <div class="bcard reveal">
       <p class="blbl">Your next contract</p>
       <h2>Your next deal, <em>handled.</em></h2>
-      <div class="acts"><a class="btn btn-gold" href="start.html">Start your 1-month free trial</a><a class="btn btn-ghost" data-watch href="video/vinto-how-it-works-v5.mp4"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0.5v9l8-4.5z" fill="currentColor"/></svg></span>Watch how it works</a></div>
+      <div class="acts"><a class="btn btn-gold" href="start.html">Start your 1-month free trial</a><a class="btn btn-ghost" href="#app">See the real app</a></div>
       <p class="fine">Card required. $0 today. Cancel anytime in the first month. No setup fee.</p>
     </div>
   </div>

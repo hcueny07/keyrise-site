@@ -108,3 +108,27 @@
 @media (max-width:1020px){.lv-float{display:none}}
 @media (max-width:420px){.lv-phone{width:min(340px,92vw);height:640px;border-radius:46px;padding:10px}.lv-screen{border-radius:37px}}
 @media (prefers-reduced-motion:reduce){.lv-float,.lv-pulse{animation:none}.lv-screen.in>*{animation:none}}
+
+/* "This is Vinto. In your color." section: real screenshots (Dec 10 captures) + the app's 4 accents and dark */
+.real{padding:110px 0 40px;text-align:center}
+.real .rh{margin:14px auto 0;font:800 clamp(36px,5.2vw,64px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#0D0D0D}
+.real .rh span{color:#86672A}
+.real .rsub{margin:18px auto 0;max-width:46ch;font-size:19px;line-height:1.5;color:#5B5750}
+.rsw{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px auto 0}
+.rsw button{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid #E6E0D3;background:#fff;
+  font:600 14.5px/1 Inter,system-ui,sans-serif;color:#0D0D0D;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .12s}
+.rsw button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.rsw button:hover{border-color:#C9A24B}
+.rsw button[aria-pressed="true"]{border-color:#0D0D0D;box-shadow:0 0 0 1px #0D0D0D}
+.rsw button:active{transform:scale(.97)}
+.rrow{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px;align-items:end}
+.rph{margin:0}
+.rph img{display:block;width:100%;height:auto;border-radius:34px;border:8px solid #0D0D0D;background:#0D0D0D;box-shadow:0 30px 60px rgba(20,16,8,.16);transition:opacity .25s}
+.rph.main img{box-shadow:0 30px 70px rgba(20,16,8,.22)}
+.rph figcaption{margin-top:14px;font:600 14.5px/1.3 Inter,system-ui,sans-serif;color:#5B5750}
+@media (max-width:900px){.rrow{grid-template-columns:1fr 1fr;gap:20px}}
+@media (max-width:560px){.real{padding:80px 0 20px}.rrow{grid-template-columns:1fr 1fr;gap:14px}.rph img{border-radius:24px;border-width:5px}.rsw button{padding:8px 12px 8px 8px;font-size:13px}}
+
+.rmode{display:inline-flex;gap:4px;margin:16px auto 0;padding:4px;border-radius:999px;background:#F0EDE6}
+.rmode button{border:0;border-radius:999px;padding:9px 18px;background:none;font:600 14px/1 Inter,system-ui,sans-serif;color:#5B5750;cursor:pointer;transition:background .2s,color .2s}
+.rmode button[aria-pressed="true"]{background:#0D0D0D;color:#fff}
