@@ -177,3 +177,16 @@
   md.addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (!b) return; pick(md, 'data-m', b); mode = b.getAttribute('data-m'); paint(); });
   if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (mode === 'auto') paint(); });
 })();
+
+// Feature-card clips: play while on screen, pause when off (saves battery; some browsers skip muted autoplay).
+(function () {
+  var vids = document.querySelectorAll('.fshot video');
+  if (!vids.length) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (!('IntersectionObserver' in window)) { [].forEach.call(vids, play); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
+  }, { threshold: 0.25 });
+  [].forEach.call(vids, function (v) { v.muted = true; io.observe(v); });
+})();

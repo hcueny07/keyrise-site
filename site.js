@@ -14,7 +14,7 @@
    never get analytics. The allowed Google hosts are already in _headers. */
 (function () {
   var GA_ID = '';                                // <- paste the GA4 measurement ID here, e.g. 'G-XXXXXXXXXX'
-  var PORTAL_LIVE = false;                       // <- flip to true when the portal is live
+  var PORTAL_LIVE = true;                        // <- flip to true when the portal is live
   var PORTAL = 'https://app.vintorealty.com';    // the portal address (only used when PORTAL_LIVE is true)
   var APPSTORE_LIVE = false;                     // <- flip to true the day Apple approves the app (then publish)
   [].forEach.call(document.querySelectorAll('[data-appstore-on]'), function (el) { el.hidden = !APPSTORE_LIVE; });
@@ -47,6 +47,8 @@
   var header = document.querySelector('header.top');
   if (header) {
     var a = header.querySelector('.vs-signin');
+    // Once the portal is live, every Sign in button (header, Start and ROI pages) goes straight to the sign-in screen.
+    if (PORTAL_LIVE) [].forEach.call(document.querySelectorAll('a.vs-signin'), function (x) { x.href = PORTAL; });
     if (!a) {
       a = document.createElement('a');
       a.className = 'vs-signin';
