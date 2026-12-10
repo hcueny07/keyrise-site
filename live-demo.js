@@ -190,3 +190,17 @@
   }, { threshold: 0.25 });
   [].forEach.call(vids, function (v) { v.muted = true; io.observe(v); });
 })();
+
+// Top menu follows the page: the link for the section on screen gets the blue underline.
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.links a[href^="#"]'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if (!links.length) return;
+  function pick() {
+    var mid = innerHeight * 0.4, cur = -1;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < mid && s.getBoundingClientRect().bottom > mid) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  addEventListener('scroll', function () { requestAnimationFrame(pick); }, { passive: true });
+  addEventListener('resize', pick); pick();
+})();

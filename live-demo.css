@@ -168,3 +168,11 @@
 .pgrid .bcard{width:100%;max-width:460px;text-align:left}
 .incl{text-align:center}.incl ul{justify-items:center}.incl li{justify-content:center}
 #faq .wrap>h2,#faq .wrap>p,#faq .label{text-align:center}
+
+/* Top menu: bright blue underline on hover, and on the section you're reading (Hudson, Dec 10) */
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:#3DA9FF;
+  transform:scaleX(0);transform-origin:center;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.links a:hover{background:transparent!important;color:#0D0D0D!important}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.links a.on{color:#0D0D0D!important}
