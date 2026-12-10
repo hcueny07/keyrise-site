@@ -73,6 +73,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,107,211,.18)}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{margin-top:60px;color:#8A908D;font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:#8A908D}
+@media (max-width:440px){.top-watch{display:none}}
 </style>
 <style id="black-card">
 /* Black Card (Dec 5, 2026): the same language as the home page and the app. Warm white page, white cards with soft
@@ -118,7 +119,7 @@ footer,footer a{color:#76716A!important}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
-    <a class="small" href="./#story">Watch how it works</a>
+    <span style="display:flex;align-items:center;gap:16px"><a class="small top-watch" href="./#story" style="white-space:nowrap">Watch how it works</a><a class="vs-signin" href="/signin" aria-label="Already have Vinto? Sign in" style="margin-right:0">Sign in</a></span>
   </div>
 
   <div class="grid">

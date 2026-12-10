@@ -16,6 +16,8 @@
   var GA_ID = '';                                // <- paste the GA4 measurement ID here, e.g. 'G-XXXXXXXXXX'
   var PORTAL_LIVE = false;                       // <- flip to true when the portal is live
   var PORTAL = 'https://app.vintorealty.com';    // the portal address (only used when PORTAL_LIVE is true)
+  var APPSTORE_LIVE = false;                     // <- flip to true the day Apple approves the app (then publish)
+  [].forEach.call(document.querySelectorAll('[data-appstore-on]'), function (el) { el.hidden = !APPSTORE_LIVE; });
   window.VINTO_PORTAL = PORTAL_LIVE ? PORTAL : '';
 
   // Links that point into the portal: <a data-portal="/path">.
@@ -28,34 +30,54 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '[data-portal-on][hidden],[data-portal-off][hidden]{display:none!important}' +
-    '.vs-signin{font:600 15px/1 Inter,system-ui,sans-serif;color:#0D0D0D;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,16,8,.14);background:#fff;white-space:nowrap;margin-right:10px;display:inline-flex;align-items:center;gap:6px;flex:none}' +
+    '[data-portal-on][hidden],[data-portal-off][hidden],[data-appstore-on][hidden]{display:none!important}' +
+    '.vs-signin.vs-off{display:none!important}' +
+    '.vs-signin{font:600 15px/1 Inter,system-ui,sans-serif;color:#0D0D0D;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,16,8,.14);background:#fff;white-space:nowrap;margin-right:10px;display:inline-flex!important;align-items:center;gap:6px;flex:none}' +
     '.vs-signin:hover{border-color:#C9A24B}.vs-signin:focus-visible{outline:2px solid #3DA9FF;outline-offset:2px}' +
     '.vs-foot{display:flex;flex-wrap:wrap;gap:6px 18px}.vs-foot a{color:inherit}' +
     '@media (max-width:420px){.vs-signin{padding:9px 12px;font-size:13px;margin-right:6px}}' +
-    // Small phones: the header already has the logo, Help and the main button; Sign in stays in the footer there.
-    '@media (max-width:460px){header.top .vs-signin{display:none}}';
+    // Small phones: Sign in stays in the header (existing agents need it, Hudson Dec 10), just more compact.
+    '@media (max-width:460px){header.top .vs-signin{padding:8px 11px;font-size:13px;margin-right:6px}}' +
+    // Crowded phone bars (set by fit() below): Help moves to the footer, then the wordmark drops beside the V mark.
+    'header.top.vs-tight .mhelp{display:none!important}header.top.vs-tighter .brand span{display:none!important}';
   document.head.appendChild(css);
 
-  // Header: a Sign in button just before the page's main button (or at the end of the bar). Only when the portal is live.
+  // Header: a Sign in button just before the page's main button (or at the end of the bar), on every page (Hudson,
+  // Dec 10: existing agents need it at the top). Goes to the portal once it's live, until then to the Sign in page.
   var header = document.querySelector('header.top');
-  if (PORTAL_LIVE && header && !header.querySelector('.vs-signin')) {
-    var a = document.createElement('a');
-    a.className = 'vs-signin';
-    a.href = PORTAL;
-    a.textContent = 'Sign in';
-    a.setAttribute('aria-label', 'Sign in to your Vinto portal');
-    var main = header.querySelector('.btn-black, .btn-gold, .btn');
-    if (main && main.parentNode) main.parentNode.insertBefore(a, main);
-    else (header.querySelector('.bar, .wrap, nav') || header).appendChild(a);
+  if (header) {
+    var a = header.querySelector('.vs-signin');
+    if (!a) {
+      a = document.createElement('a');
+      a.className = 'vs-signin';
+      a.href = PORTAL_LIVE ? PORTAL : '/signin';
+      a.textContent = 'Sign in';
+      a.setAttribute('aria-label', 'Sign in to Vinto');
+      var main = header.querySelector('.btn-black, .btn-gold, .btn');
+      if (main && main.parentNode) main.parentNode.insertBefore(a, main);
+      else (header.querySelector('.bar, .wrap, nav') || header).appendChild(a);
+    }
     // If the bar has no room (small phones, mid-size windows on the text pages), drop the button rather than let the
     // main button clip or overlap. Sign in is always in the footer too.
-    var bar = header.querySelector('.bar, .wrap') || header;
+    var bar = header.querySelector('.bar, .wrap, .inner') || header;
     var fit = function () {
-      a.style.display = '';
-      var edge = bar.getBoundingClientRect().right + 1;
-      var over = [].some.call(bar.querySelectorAll('a, button'), function (el) { return el.getBoundingClientRect().right > edge; });
-      if (over) a.style.display = 'none';
+      // Sign in stays at the top for existing agents (Hudson, Dec 10). If the bar is crowded, first move Help to the
+      // footer, then drop the wordmark beside the V mark; only if it still can't fit does Sign in fall back to the footer.
+      a.classList.remove('vs-off'); header.classList.remove('vs-tight', 'vs-tighter');
+      var brand = header.querySelector('.brand');
+      var crowded = function () {
+        var edge = bar.getBoundingClientRect().right + 1;
+        if ([].some.call(bar.querySelectorAll('a, button'), function (el) { return el.getBoundingClientRect().right > edge; })) return true;
+        if (!brand) return false;
+        var br = brand.getBoundingClientRect().right + 6;
+        return [].some.call(bar.querySelectorAll('a, button'), function (el) {
+          if (el === brand || brand.contains(el)) return false;
+          var r = el.getBoundingClientRect(); return r.width > 0 && r.left < br && r.right > br - 6;
+        });
+      };
+      if (crowded()) header.classList.add('vs-tight');
+      if (crowded()) header.classList.add('vs-tighter');
+      if (crowded()) a.classList.add('vs-off');
     };
     fit();
     addEventListener('resize', fit);
