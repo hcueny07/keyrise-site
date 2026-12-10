@@ -17,6 +17,7 @@
   var PORTAL_LIVE = true;                        // <- flip to true when the portal is live
   var PORTAL = 'https://app.vintorealty.com';    // the portal address (only used when PORTAL_LIVE is true)
   var APPSTORE_LIVE = false;                     // <- flip to true the day Apple approves the app (then publish)
+  var APPSTORE = 'https://apps.apple.com/app/id6838211530';
   [].forEach.call(document.querySelectorAll('[data-appstore-on]'), function (el) { el.hidden = !APPSTORE_LIVE; });
   window.VINTO_PORTAL = PORTAL_LIVE ? PORTAL : '';
 
@@ -39,7 +40,7 @@
     // Small phones: Sign in stays in the header (existing agents need it, Hudson Dec 10), just more compact.
     '@media (max-width:460px){header.top .vs-signin{padding:8px 11px;font-size:13px;margin-right:6px}}' +
     // Crowded phone bars (set by fit() below): Help moves to the footer, then the wordmark drops beside the V mark.
-    'header.top.vs-tight .mhelp{display:none!important}header.top.vs-tighter .brand span{display:none!important}';
+    'header.top.vs-tight .mhelp,header.top.vs-tight .vs-dl{display:none!important}header.top.vs-tighter .brand span{display:none!important}';
   document.head.appendChild(css);
 
   // Header: a Sign in button just before the page's main button (or at the end of the bar), on every page (Hudson,
@@ -49,6 +50,16 @@
     var a = header.querySelector('.vs-signin');
     // Once the portal is live, every Sign in button (header, Start and ROI pages) goes straight to the sign-in screen.
     if (PORTAL_LIVE) [].forEach.call(document.querySelectorAll('a.vs-signin'), function (x) { x.href = PORTAL; });
+    // Download: its own button in the top bar (Hudson, Dec 10), only once the app is on the App Store.
+    if (APPSTORE_LIVE && !header.querySelector('.vs-dl')) {
+      var dl = document.createElement('a');
+      dl.className = 'vs-signin vs-dl';
+      dl.href = APPSTORE;
+      dl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>Download';
+      dl.setAttribute('aria-label', 'Download Vinto on the App Store');
+      var anchor = header.querySelector('.vs-signin') || header.querySelector('.btn-black, .btn-gold, .btn');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(dl, anchor);
+    }
     if (!a) {
       a = document.createElement('a');
       a.className = 'vs-signin';

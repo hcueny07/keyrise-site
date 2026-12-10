@@ -79,6 +79,7 @@ section{padding:84px 0}
 .hfine{margin-top:16px;color:var(--ink2,#5B5750);font-size:16px;letter-spacing:.01em}
 .hero h1{margin-top:6px;max-width:15ch;font:800 clamp(44px,7.4vw,100px)/.98 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.045em;color:#0D0D0D}
 .hero h1 .hl{color:var(--k-gold,#86672A)}
+.dl-mobile{display:none}@media (max-width:620px){.dl-mobile:not([hidden]){display:inline-flex}}
 .hero .sub .pop{font-weight:800;color:#0D0D0D;letter-spacing:-.025em;background:linear-gradient(transparent 62%,rgba(214,189,134,.55) 62%);padding:0 .08em;white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero .sub{margin-top:22px;max-width:none;color:var(--ink2);font:500 clamp(19px,1.9vw,26px)/1.35 Inter,system-ui,sans-serif;letter-spacing:-.015em}
@@ -364,16 +365,12 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   <div class="wrap hsolo">
     <h1>The all-in-one app for <span class="hl">real estate agents.</span></h1>
     <p class="sub">Leads, contracts, deadlines and clients. <strong class="pop">All in one place!</strong></p>
-    <div class="hacts"><a class="btn btn-gold" href="start.html">Start your 1-month free trial</a><a class="btn btn-white" href="#lv">Try the app below</a></div>
+    <div class="hacts"><a class="btn btn-gold" href="start.html">Start your 1-month free trial</a><a class="btn btn-white" href="#lv">Try the app below</a><a class="btn btn-black dl-mobile" data-appstore-on hidden href="https://apps.apple.com/app/id6838211530">Download the app</a></div>
     <p class="hfine">$0 today · $11.99 a month after · No setup fee</p>
   </div>
   <div class="wrap lv-wrap">
     <p class="lv-try"><span class="lv-pulse"></span>Try it out now. Tap anything, you can’t break it.</p>
     <div class="lv-stage">
-      <div class="lv-float f1" aria-hidden="true"><b>Dates read from the contract</b><span>You confirm each one</span></div>
-      <div class="lv-float f2" aria-hidden="true"><b>Lead replies, ready to send</b><span>Answer first, every time</span></div>
-      <div class="lv-float f3" aria-hidden="true"><b>A private page for every client</b><span>No passwords, no “what’s next?” texts</span></div>
-      <div class="lv-float f4" aria-hidden="true"><b>Reminders before every deadline</b><span>Nothing slips</span></div>
       <div class="lv-phone" id="lv" role="region" aria-label="Interactive demo of the Vinto app with sample data">
         <div class="lv-notch" aria-hidden="true"></div>
         <div class="lv-screen in" tabindex="0"></div>
@@ -394,11 +391,11 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
     <p class="flabel reveal">Built for agents who run a real business</p>
     <h2 class="fh reveal">Your whole business. <span>One app.</span></h2>
     <div class="fgrid">
-      <article class="fcard reveal" style="--d:0.00s"><div class="fshot"><video src="video/clips/clip-deal.mp4" poster="video/clips/clip-deal.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" width="480" height="1042"></video></div><h3>Reads the contract.</h3><p>Every date, lined up for you to confirm.</p></article>
-      <article class="fcard reveal" style="--d:0.06s"><div class="fshot"><video src="video/clips/clip-today.mp4" poster="video/clips/clip-today.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" width="480" height="1042"></video></div><h3>Never miss a date.</h3><p>A reminder before every deadline.</p></article>
-      <article class="fcard reveal" style="--d:0.12s"><div class="fshot"><video src="video/clips/clip-deals.mp4" poster="video/clips/clip-deals.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" width="480" height="1042"></video></div><h3>Every deal. One glance.</h3><p>From first lead to closing, sorted by stage.</p></article>
+      <article class="fcard reveal" style="--d:0.00s"><div class="fshot"><img src="img/shots/light-dates.jpg" alt="" loading="lazy" width="780" height="1696"></div><h3>Reads the contract.</h3><p>Every date, lined up for you to confirm.</p></article>
+      <article class="fcard reveal" style="--d:0.06s"><div class="fshot"><img src="img/shots/dark-violet.jpg" alt="" loading="lazy" width="780" height="1696"></div><h3>Never miss a date.</h3><p>A reminder before every deadline.</p></article>
+      <article class="fcard reveal" style="--d:0.12s"><div class="fshot"><img src="img/shots/light-list.jpg" alt="" loading="lazy" width="780" height="1696"></div><h3>Every deal. One glance.</h3><p>From first lead to closing, sorted by stage.</p></article>
       <article class="fcard reveal" style="--d:0.18s"><div class="fshot"><img src="img/shots/portal.jpg" alt="" loading="lazy" width="780" height="1696" data-clip="portal"></div><h3>Clients in the loop.</h3><p>A private page for every buyer and seller.</p></article>
-      <article class="fcard reveal" style="--d:0.24s"><div class="fshot"><video src="video/clips/clip-ask.mp4" poster="video/clips/clip-ask.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" width="480" height="1042"></video></div><h3>Ask anything.</h3><p>Answers from your own deals, in seconds.</p></article>
+      <article class="fcard reveal" style="--d:0.24s"><div class="fshot"><img src="img/shots/light-ask.jpg" alt="" loading="lazy" width="780" height="1696"></div><h3>Ask anything.</h3><p>Answers from your own deals, in seconds.</p></article>
       <article class="fcard reveal" style="--d:0.30s"><div class="fshot"><img src="img/shots/light-add.jpg" alt="" loading="lazy" width="780" height="1696" data-clip="light-add"></div><h3>Add in seconds.</h3><p>A contract, a lead, a buyer or a seller.</p></article>
     </div>
   </div>
