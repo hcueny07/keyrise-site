@@ -405,7 +405,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   <div class="wrap">
     <p class="label reveal">The real app</p>
     <h2 class="rh reveal">This is Vinto. <span>In your color.</span></h2>
-    <p class="rsub reveal">Pick your color, then light or dark. Every screen below is the real app with sample data.</p>
+    <p class="rsub reveal">Pick your color, then light or dark. Every screen below is the real app with sample data. In the app, Vinto can also match your phone.</p>
     <div class="rsw reveal" role="group" aria-label="App color">
       <button type="button" data-c="blue" aria-pressed="true"><i style="background:linear-gradient(135deg,#5AA9FF,#2563EB)"></i>Electric blue</button>
       <button type="button" data-c="violet" aria-pressed="false"><i style="background:linear-gradient(135deg,#B89BFF,#7253F0)"></i>Violet</button>
@@ -415,13 +415,12 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
     <div class="rmode reveal" role="group" aria-label="Light or dark">
       <button type="button" data-m="light" aria-pressed="true">Light</button>
       <button type="button" data-m="dark" aria-pressed="false">Dark</button>
-      <button type="button" data-m="auto" aria-pressed="false">Match phone</button>
     </div>
     <div class="rrow">
-      <figure class="rph main"><img id="rToday" src="img/shots/color-blue.jpg" width="780" height="1696" alt="Vinto's Today screen: what needs you first, with sample deals"><figcaption>Today: what needs you first</figcaption></figure>
-      <figure class="rph"><img src="img/shots/light-list.jpg" width="780" height="1696" loading="lazy" alt="The Deals list, grouped by stage"><figcaption>Every deal, by stage</figcaption></figure>
-      <figure class="rph"><img src="img/shots/light-dates.jpg" width="780" height="1696" loading="lazy" alt="A deal's dates read from the contract"><figcaption>Dates from the contract</figcaption></figure>
-      <figure class="rph"><img src="img/shots/light-ask.jpg" width="780" height="1696" loading="lazy" alt="Ask Vinto about any deal"><figcaption>Ask about any deal</figcaption></figure>
+      <figure class="rph main"><img id="rToday" data-s="today" src="img/shots/all/light-blue-today.jpg" width="780" height="1696" alt="Vinto's Today screen: what needs you first, with sample deals"><figcaption>Today: what needs you first</figcaption></figure>
+      <figure class="rph"><img data-s="list" src="img/shots/all/light-blue-list.jpg" width="780" height="1696" loading="lazy" alt="The Deals list, grouped by stage"><figcaption>Every deal, by stage</figcaption></figure>
+      <figure class="rph"><img data-s="dates" src="img/shots/all/light-blue-dates.jpg" width="780" height="1696" loading="lazy" alt="A deal's dates read from the contract"><figcaption>Dates from the contract</figcaption></figure>
+      <figure class="rph"><img data-s="ask" src="img/shots/all/light-blue-ask.jpg" width="780" height="1696" loading="lazy" alt="Ask Vinto about any deal"><figcaption>Ask about any deal</figcaption></figure>
     </div>
   </div>
 </section>
