@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Start your free trial · Vinto</title>
 <link rel="canonical" href="https://vintorealty.com/start">
-<meta property="og:title" content="Start your 10-day free trial · Vinto">
-<meta property="og:description" content="Card required, $0 today, cancel any time before day 10. No setup fee.">
+<meta property="og:title" content="Start your 1-month free trial · Vinto">
+<meta property="og:description" content="Card required, $0 today, cancel any time in the first month. No setup fee.">
 <meta property="og:image" content="https://vintorealty.com/img/og.png">
 <meta property="og:url" content="https://vintorealty.com/start">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vinto">
-<meta name="description" content="Try Vinto free for 10 days. Card required, $0 today, cancel any time before day 10. No setup fee.">
+<meta name="description" content="Try Vinto free for a month. Card required, $0 today, cancel any time in the first month. No setup fee.">
 <meta name="theme-color" content="#FBFAF7">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* Start a paid 10-day trial (Dec 5, 2026). Hudson: no free accounts; a 10-day trial only with payment set up.
+/* Start a paid trial (Dec 5, 2026; one month free since Dec 10). Hudson: no free accounts; a trial only with payment set up.
    This page sends the details to the start-trial function, which opens Stripe's secure checkout. The Vinto login is
    created only after Stripe confirms the card (stripe-webhook), and then emailed with the receipt.
    Light look, self-contained (the rest of the site is being restyled light on another branch). */
@@ -124,9 +124,9 @@ footer,footer a{color:#76716A!important}
 
   <div class="grid">
     <div>
-      <span class="eyebrow">10 days free</span>
+      <span class="eyebrow">First month free</span>
       <h1>Start your <em>free trial</em></h1>
-      <p class="lead">Every Vinto feature for 10 days. Add a card to start; you aren't charged until day 10, and you can cancel before then.</p>
+      <p class="lead">Every Vinto feature, free for a month. Add a card to start; you aren't charged until the month is up, and you can cancel before then.</p>
 
       <form class="card" id="f" novalidate>
         <div class="note" id="canceled">No problem, nothing was charged. You can start again whenever you like.</div>
@@ -158,7 +158,7 @@ footer,footer a{color:#76716A!important}
 
         <button class="btn" id="go" type="submit">Continue to secure checkout</button>
         <div class="err" id="err" role="alert"></div>
-        <p class="fine">Card required. $0 today. Cancel anytime before day 10. Payments by Stripe.</p>
+        <p class="fine">Card required. $0 today. Cancel anytime in the first month. Payments by Stripe.</p>
         <p class="fine">By starting a trial you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
       </form>
     </div>
@@ -168,7 +168,7 @@ footer,footer a{color:#76716A!important}
       <div class="row"><span>Vinto, <span id="sPlan">monthly</span></span><b id="sUnit">$11.99 / agent / month</b></div>
       <div class="row"><span>Agents</span><b id="sSeats">1</b></div>
       <div class="row today"><span>Due today</span><b>$0.00</b></div>
-      <div class="row"><span>After 10 days</span><b id="sTotal">$11.99 / month</b></div>
+      <div class="row"><span>After 1 month</span><b id="sTotal">$11.99 / month</b></div>
       <div class="row"><span>Setup fee</span><b>None</b></div>
       <ul class="ticks">
         <li>Reads the signed contract and lists every date for you to check</li>

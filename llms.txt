@@ -1,6 +1,6 @@
 # Vinto
 
-> Vinto is the daily iPhone app for licensed real estate agents. It keeps each deal's leads, listings, offers, contract dates, documents and clients in one place, and gives every buyer and seller a private page that shows what happens next. Vinto is made in Georgia by Cueny Ventures LLC and was founded by Hudson Cueny.
+> Vinto is the all-in-one app for licensed real estate agents. It keeps each deal's leads, listings, offers, contract dates, documents and clients in one place, and gives every buyer and seller a private page that shows what happens next. Vinto is made in Georgia by Cueny Ventures LLC and was founded by Hudson Cueny.
 
 ## What it does
 
@@ -20,13 +20,13 @@
 ## Price
 
 - $11.99 per agent per month, or $119.90 a year. Month to month, no setup fee, no minimum number of agents.
-- 10-day free trial: add a card, pay $0 today, and cancel before day 10 to never be charged.
+- 1-month free trial: add a card, pay $0 today, and cancel within the first month to never be charged.
 
 ## Main pages
 
 - [Home](https://vintorealty.com/): what Vinto is, price, and common questions
-- [Start a free trial](https://vintorealty.com/start): the 10-day trial sign-up
-- [Sign in](https://vintorealty.com/signin): how to sign in on an iPhone or a computer
+- [Start a free trial](https://vintorealty.com/start): the 1-month trial sign-up
+- [Sign in](https://vintorealty.com/signin): how to sign in on a phone or a computer
 - [For brokers](https://vintorealty.com/brokers): Vinto for brokerages and teams
 - [Works with your tools](https://vintorealty.com/integrations): how Vinto fits alongside an office's other tools
 - [Help](https://vintorealty.com/support): getting started and how to reach support
