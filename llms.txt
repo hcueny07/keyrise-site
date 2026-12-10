@@ -25,14 +25,14 @@
 ## Main pages
 
 - [Home](https://vintorealty.com/): what Vinto is, price, and common questions
-- [Start a free trial](https://vintorealty.com/start.html): the 10-day trial sign-up
-- [Sign in](https://vintorealty.com/signin.html): how to sign in on an iPhone or a computer
-- [For brokers](https://vintorealty.com/brokers.html): Vinto for brokerages and teams
-- [Works with your tools](https://vintorealty.com/integrations.html): how Vinto fits alongside an office's other tools
-- [Help](https://vintorealty.com/support.html): getting started and how to reach support
-- [Georgia real estate agents by the numbers (2026)](https://vintorealty.com/georgia-agent-stats.html): sourced statistics about agents' work in Georgia and the U.S., each linked to its original source
-- [Privacy Policy](https://vintorealty.com/privacy.html): what the app stores and who can see it
-- [Terms of Service](https://vintorealty.com/terms.html): the terms for using Vinto, in plain words
+- [Start a free trial](https://vintorealty.com/start): the 10-day trial sign-up
+- [Sign in](https://vintorealty.com/signin): how to sign in on an iPhone or a computer
+- [For brokers](https://vintorealty.com/brokers): Vinto for brokerages and teams
+- [Works with your tools](https://vintorealty.com/integrations): how Vinto fits alongside an office's other tools
+- [Help](https://vintorealty.com/support): getting started and how to reach support
+- [Georgia real estate agents by the numbers (2026)](https://vintorealty.com/georgia-agent-stats): sourced statistics about agents' work in Georgia and the U.S., each linked to its original source
+- [Privacy Policy](https://vintorealty.com/privacy): what the app stores and who can see it
+- [Terms of Service](https://vintorealty.com/terms): the terms for using Vinto, in plain words
 
 ## Contact
 
