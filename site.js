@@ -34,7 +34,7 @@
     '[data-portal-on][hidden],[data-portal-off][hidden],[data-appstore-on][hidden]{display:none!important}' +
     '.vs-signin.vs-off{display:none!important}' +
     '.vs-signin{font:600 15px/1 Inter,system-ui,sans-serif;color:#0D0D0D;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,16,8,.14);background:#fff;white-space:nowrap;margin-right:10px;display:inline-flex!important;align-items:center;gap:6px;flex:none}' +
-    '.vs-signin:hover{border-color:#3D64B0}.vs-signin:focus-visible{outline:2px solid #3DA9FF;outline-offset:2px}' +
+    '.vs-signin:hover{border-color:#3C6FCF}.vs-signin:focus-visible{outline:2px solid #3C6FCF;outline-offset:2px}' +
     '.vs-foot{display:flex;flex-wrap:wrap;gap:6px 18px}.vs-foot a{color:inherit}' +
     '@media (max-width:420px){.vs-signin{padding:9px 12px;font-size:13px;margin-right:6px}}' +
     // Small phones: Sign in stays in the header (existing agents need it, Hudson Dec 10), just more compact.
@@ -174,7 +174,7 @@
       '#vs-consent .vs-c-btns{display:flex;gap:8px;margin-left:auto}' +
       '#vs-consent button{font:600 14px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid rgba(20,16,8,.18);background:#fff;color:#0D0D0D}' +
       '#vs-consent button.vs-c-yes{background:#12234A;border-color:#12234A;color:#fff}' +
-      '#vs-consent button:focus-visible,#vs-consent a:focus-visible{outline:2px solid #3DA9FF;outline-offset:2px}' +
+      '#vs-consent button:focus-visible,#vs-consent a:focus-visible{outline:2px solid #3C6FCF;outline-offset:2px}' +
       '@media print{#vs-consent{display:none}}';
     document.head.appendChild(cc);
     var choice = getChoice();

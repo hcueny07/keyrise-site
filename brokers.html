@@ -53,7 +53,7 @@ section{padding:100px 0}
 .frow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .file h4{margin:0;font-size:16px;font-weight:600}.file small{color:var(--muted);font-size:13px}
 .pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
-.pill.ok{background:#E3F1EA;color:#1F6B4E}.pill.no{background:#FBE9E7;color:#8A2626}.pill.done{background:#F4EDDF;color:#1F3D7A}
+.pill.ok{background:#E3F1EA;color:#1F6B4E}.pill.no{background:#FBE9E7;color:#8A2626}.pill.done{background:#E5EEFD;color:#264F9E}
 .docs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .docs span{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--ivory);border:1px solid var(--line)}
 .docs span.miss{background:#FBE9E7;border-color:#F3C9C4;color:#8A2626}
@@ -95,7 +95,7 @@ p,li{max-width:65ch}
 :focus-visible{outline:3px solid var(--blue)!important;outline-offset:3px}
 .btn{transition:transform .15s,box-shadow .2s,border-color .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn-glass:hover,.btn-line:hover,.btn-ink:hover{border-color:var(--blue);box-shadow:0 0 0 4px rgba(61,169,255,.14)}
+.btn-glass:hover,.btn-line:hover,.btn-ink:hover{border-color:var(--blue);box-shadow:0 0 0 4px rgba(60,111,207,.16)}
 .dark a:not(.btn):not(.brand),footer a:hover{color:var(--blue)}
 .light a:not(.btn):not(.brand){color:#0B6FC4}
 .rv{opacity:0;transform:translateY(28px);filter:blur(5px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
@@ -103,8 +103,8 @@ p,li{max-width:65ch}
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#3DA9FF,#8FD0FF);box-shadow:0 0 12px rgba(61,169,255,.35);z-index:200}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.scroll-progress{display:none}}
 </style>
-<link rel="stylesheet" href="light.css?v=1211c">
-<link rel="stylesheet" href="premium.css?v=1211c">
+<link rel="stylesheet" href="light.css?v=1211d">
+<link rel="stylesheet" href="premium.css?v=1211d">
 </head>
 <body>
 <section class="dark hero">
@@ -212,8 +212,8 @@ p,li{max-width:65ch}
   reset();
 })();
 </script>
-<script src="video.js?v=1211c" defer></script>
-<script src="demo.js?v=1211c" defer></script>
+<script src="video.js?v=1211d" defer></script>
+<script src="demo.js?v=1211d" defer></script>
 <script>
 /* Bright redesign (Dec 4): scroll progress bar and gentle reveals for each block as it scrolls in. */
 (function () {
@@ -227,6 +227,6 @@ p,li{max-width:65ch}
   addEventListener('scroll', function () { if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) els.forEach(function (el) { el.classList.add('in'); }); }, { passive: true });
 })();
 </script>
-<script src="site.js?v=1211c" defer></script>
+<script src="site.js?v=1211d" defer></script>
 </body>
 </html>

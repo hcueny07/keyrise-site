@@ -52,26 +52,32 @@
 .plast .bcard{background:rgba(11,22,49,.72)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14)}
 .plast .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.4)!important}
 
-/* No gold: soft silver-blue accents on navy */
-:root{--gold-hi:#B9CCF0}
-.fcard::after{background:#8FB0EA!important}
-.feat h2 span,.feat h2 em{color:#B9CCF0!important}
+/* Three colors since Dec 11 (Hudson): navy is the main color, cornflower blue is the logo and the "pops",
+   gold is only quiet decoration (thin rules, eyebrow dots, premium labels). Cornflower: #88B0F8 highlights on navy,
+   #A9C7FF lighter text on navy, #3C6FCF on white/light, #E5EEFD tint with #264F9E text for badges and chips. */
+:root{--cf:#3C6FCF;--cf-hi:#88B0F8;--cf-text:#A9C7FF;--cf-tint:#E5EEFD;--cf-tint-ink:#264F9E;--cf-line:#C5D8FB;
+  --gd:#C9A24B;--gd-hi:#E3C47A;--gd-ink:#8F7034;
+  --gold:#3C6FCF;--k-gold:#3C6FCF;--gold-hi:#A9C7FF;--k-gold-hi:#A9C7FF;--champagne:#A9C7FF;--champagne-2:#DCE7FE;
+  --k-gold-a:#A9C7FF;--k-gold-b:#3C6FCF;--blue:#3C6FCF;--k-blue:#3C6FCF;--goldSoft:#E5EEFD}
+/* gold: the thin rule on top of each feature card and the small label over the band */
+.fcard::after{background:linear-gradient(90deg,#E3C47A,#C9A24B)!important}
+.flabel{color:#E3C47A!important}
+.feat h2 span,.feat h2 em{color:#A9C7FF!important}
 .feat .label,.feat p.label{color:rgba(225,233,248,.75)!important}
-.flabel{color:#9FB7E6!important}
-.fh span{background:linear-gradient(180deg,#E4ECFA,#9FB7E6)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-.feat::before{background:radial-gradient(closest-side,rgba(143,176,234,.18),transparent)!important}
-.fcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;border-color:rgba(185,204,240,.18)!important}
-.fcard:hover{border-color:rgba(185,204,240,.45)!important}
+.fh span{background:linear-gradient(180deg,#D6E4FF,#88B0F8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.feat::before{background:radial-gradient(closest-side,rgba(136,176,248,.18),transparent)!important}
+.fcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;border-color:rgba(169,199,255,.18)!important}
+.fcard:hover{border-color:rgba(136,176,248,.5)!important}
 .fshot{background:transparent!important}
-.lv-date,.lv-ptag,.lv-dtop i,.lv-av,.lv-add,.lv-date-row.due b{color:#1F3D7A!important}
-.lv-dot{background:#1F3D7A}.lv-bar>span{background:linear-gradient(90deg,#1F3D7A,#5B86D6)!important}
-.lv-card.hot,.lv-drop,.lv-chip.on,.lv-chip:hover{background:#F2F5FB!important;border-color:#C9D6EE!important}
-.lv-count b{color:#B9CCF0!important}
+.lv-date,.lv-ptag,.lv-dtop i,.lv-av,.lv-add,.lv-date-row.due b{color:#3C6FCF!important}
+.lv-dot{background:#3C6FCF}.lv-bar>span{background:linear-gradient(90deg,#3C6FCF,#88B0F8)!important}
+.lv-card.hot,.lv-drop,.lv-chip.on,.lv-chip:hover{background:#E5EEFD!important;border-color:#C5D8FB!important}
+.lv-card:hover{border-color:#C5D8FB!important}
+.lv-count b{color:#88B0F8!important}
 
 /* Client portal section */
 
-/* Logo mark in navy (the gold V tinted to #12234A) */
-/* logo is the navy tile with the gold V since Dec 11: no tint */
+/* logo is the navy tile with the cornflower V since Dec 11: no tint */
 .brand span{color:#12234A}
 
 /* Black buttons and bars become navy */
@@ -150,3 +156,34 @@ html,body{overflow-x:clip}
   .phero h1{font-size:clamp(40px,11.2vw,56px);max-width:none}
 }
 @media (max-width:700px){.phero-bg{animation:none;will-change:auto;inset:0;transform:none}}
+
+/* ---- Three colors (Dec 11): the pops in cornflower, decoration in gold ---- */
+/* gold: eyebrow dots and premium labels */
+.blbl{color:#E3C47A!important}
+.blbl::before{background:#E3C47A!important;box-shadow:0 0 12px rgba(227,196,122,.6)!important}
+/* cornflower: key numbers on navy, active steps, progress, plus signs, checks */
+.amt,.strip b,.out .big,.six b,.sum .today b{color:#88B0F8!important}
+.progress,.scroll-progress{background:linear-gradient(90deg,#3C6FCF,#88B0F8)!important}
+.thread i{background:linear-gradient(#3C6FCF,#88B0F8)!important}
+.ch.on::before,.ch.past::before{box-shadow:0 0 0 6px rgba(60,111,207,.16)!important}
+summary::after{color:#3C6FCF!important}
+.num b{color:#3C6FCF!important}
+.a .ans .src i{background:#3C6FCF!important}
+.a .bar2 i{background:linear-gradient(90deg,#3C6FCF,#88B0F8)!important}
+.closed .ring{background:linear-gradient(180deg,#A9C7FF,#3C6FCF)!important;box-shadow:0 0 0 3cqw rgba(136,176,248,.14),0 0 16cqw rgba(136,176,248,.3)!important}
+.closed li::before{background:#88B0F8!important}
+.toggle button[aria-pressed=true] small{color:#3C6FCF!important}
+:focus-visible{outline-color:#3C6FCF!important}
+/* client page checklist: a real box again (the dark-card .box style was hiding it) */
+.check .box{background:#fff!important;border:1.5px solid #3C6FCF!important;border-radius:7px!important;box-shadow:none!important}
+.check.on .box{background:#3C6FCF!important}
+.check:has(.box){padding:12px 14px!important;margin-bottom:6px}
+/* active nav underline, app-demo status dots */
+.links a::after{background:#3C6FCF!important}
+.lv-dot.blue{background:#88B0F8}
+/* small tracked labels on navy cards are gold, like the home page band label */
+section.dark:not(.hero) .eyebrow,.six .eyebrow{color:#E3C47A!important}
+/* main buttons inside navy cards are white with navy text, like the home page price card */
+section.dark:not(.hero) .btn-gold,.out .btn,.k-gold{background:#fff!important;color:#12234A!important;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)!important}
+/* plan list check marks sit in a soft cornflower circle */
+.incl li i{background:#E5EEFD!important}

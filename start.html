@@ -77,44 +77,45 @@ footer a{color:#8A908D}
 </style>
 <style id="black-card">
 /* Black Card (Dec 5, 2026): the same language as the home page and the app. Warm white page, white cards with soft
-   shadows, Instrument Serif headline with a gold italic word, small tracked labels, black card with gold for the
-   plan summary. */
-:root{--bg:#FBFAF7;--soft:#F1EEE7;--line:#F0EDE6;--text:#0D0D0D;--text2:#5B5750;--gold:#1F3D7A;--goldSoft:#F6F1E6;--blue:#0B6BD3;--green:#2E6B4A}
+   shadows, Instrument Serif headline with a cornflower italic word, small tracked labels with a gold dot, navy card with
+   cornflower for the plan summary (three colors since Dec 11). */
+:root{--bg:#FBFAF7;--soft:#F1EEE7;--line:#F0EDE6;--text:#0D0D0D;--text2:#5B5750;--gold:#3C6FCF;--goldSoft:#E5EEFD;--blue:#0B6BD3;--green:#2E6B4A}
 html,body{background:#FBFAF7!important}
 h1{font:400 64px/1 "Instrument Serif",Georgia,serif!important;letter-spacing:-.015em!important}
-h1 em{font-style:italic;color:#1F3D7A}
+h1 em{font-style:italic;color:#3C6FCF}
 @media (max-width:600px){h1{font-size:48px!important}}
 .eyebrow{background:none!important;padding:0!important;border-radius:0!important;color:#71685A!important;font:600 12.5px/1 Inter,sans-serif!important;letter-spacing:.18em!important;display:inline-flex!important;align-items:center;gap:9px}
-.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#3D64B0;box-shadow:0 0 10px rgba(61,100,176,.8)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#C9A24B;box-shadow:0 0 10px rgba(201,162,75,.6)}
 .brand{color:#0D0D0D!important}.brand span{letter-spacing:.34em}
 .card{border:0!important;border-radius:24px!important;box-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06)!important;background:#fff}
 input{border-color:#E6E0D3!important}
-input:focus{border-color:#3DA9FF!important;box-shadow:0 0 0 3px rgba(61,169,255,.2)!important}
+input:focus{border-color:#3C6FCF!important;box-shadow:0 0 0 3px rgba(60,111,207,.18)!important}
 .btn{background:#12234A!important;color:#fff!important;border-radius:16px!important;box-shadow:0 14px 30px -16px rgba(18,35,74,.6)}
 .seg button.on{box-shadow:0 1px 3px rgba(0,0,0,.08)!important}
-.seg button small{color:#1F3D7A!important}
+.seg button small{display:table!important;margin:4px auto 0;color:#264F9E!important;background:#E5EEFD;border-radius:99px;padding:2px 8px}
+.seg button small.blank{visibility:hidden}
 .seats button{border-color:#E6E0D3!important}
 .note{background:#F6F1E6!important}
 /* plan summary: black card */
 .sum{background:radial-gradient(120% 90% at 100% 0%,#24407A 0%,#12234A 45%,#0B1631 100%)!important;color:#fff;border-radius:28px!important;padding:30px!important;box-shadow:0 30px 60px -24px rgba(18,35,74,.45)}
 .sum h2{font:400 34px/1 "Instrument Serif",Georgia,serif!important;color:#fff;margin-bottom:16px!important}
-.sum h2 em{font-style:italic;color:#B9CCF0}
+.sum h2 em{font-style:italic;color:#A9C7FF}
 .sum .row{border-bottom-color:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.72)}
 .sum .row b{color:#fff}
-.sum .today b{font:400 30px/1 "Instrument Serif",Georgia,serif;color:#B9CCF0!important}
+.sum .today b{font:400 30px/1 "Instrument Serif",Georgia,serif;color:#88B0F8!important}
 .sum .ticks li{color:rgba(255,255,255,.84)!important}
-.sum .ticks li::before{border-color:#B9CCF0!important}
+.sum .ticks li::before{border-color:#88B0F8!important}
 .sum .fine{color:rgba(255,255,255,.55)!important}
 /* numbered steps */
 ol{background:#fff!important;box-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06)}
 ol li{border-bottom-color:#F0EDE6!important}
-ol li::before{background:#12234A!important;color:#B9CCF0!important;font:400 18px/30px "Instrument Serif",Georgia,serif!important;text-align:center}
-.check{background:radial-gradient(120% 90% at 100% 0%,#24407A 0%,#12234A 45%,#0B1631 100%)!important;box-shadow:0 0 0 8px rgba(61,100,176,.12)}
-.check::after{border-color:#B9CCF0!important}
+ol li::before{background:#12234A!important;color:#A9C7FF!important;font:400 18px/30px "Instrument Serif",Georgia,serif!important;text-align:center}
+.check{background:radial-gradient(120% 90% at 100% 0%,#24407A 0%,#12234A 45%,#0B1631 100%)!important;box-shadow:0 0 0 8px rgba(60,111,207,.12)}
+.check::after{border-color:#88B0F8!important}
 .who{background:#F6F1E6!important}
 footer,footer a{color:#76716A!important}
 </style>
-<link rel="stylesheet" href="premium.css?v=1211c">
+<link rel="stylesheet" href="premium.css?v=1211d">
 </head>
 <body>
 <div class="wrap">
@@ -138,7 +139,7 @@ footer,footer a{color:#76716A!important}
 
         <label>Billing</label>
         <div class="seg" role="radiogroup" aria-label="Billing">
-          <button type="button" role="radio" aria-checked="true" class="on" data-plan="monthly">Monthly<small>&nbsp;</small></button>
+          <button type="button" role="radio" aria-checked="true" class="on" data-plan="monthly">Monthly<small class="blank">&nbsp;</small></button>
           <button type="button" role="radio" aria-checked="false" data-plan="yearly">Yearly<small>2 months free</small></button>
         </div>
 
@@ -243,6 +244,6 @@ footer,footer a{color:#76716A!important}
   });
 })();
 </script>
-<script src="site.js?v=1211c" defer></script>
+<script src="site.js?v=1211d" defer></script>
 </body>
 </html>
