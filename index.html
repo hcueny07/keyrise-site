@@ -342,6 +342,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 </style>
 <link rel="stylesheet" href="motion-fx.css">
 <link rel="stylesheet" href="live-demo.css">
+<link rel="stylesheet" href="premium.css">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -361,13 +362,16 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap hsolo">
-    <h1>The all-in-one app for <span class="hl">real estate agents.</span></h1>
-    <p class="sub">Leads, contracts, deadlines and clients. <strong class="pop">All in one place!</strong></p>
-    <div class="hacts"><a class="btn btn-gold" href="start.html">Start your 1-month free trial</a><a class="btn btn-white" href="#lv">Try the app below</a><a class="btn btn-black dl-mobile" data-appstore-on hidden href="https://apps.apple.com/app/id6838211530">Download the app</a></div>
+<section class="phero" aria-label="Vinto">
+  <div class="phero-bg" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <h1>The all-in-one app for <span>real estate agents.</span></h1>
+    <p class="sub">Leads, contracts, deadlines and clients. <strong>All in one place!</strong></p>
+    <div class="hacts"><a class="btn pbtn-main" href="start.html">Start your 1-month free trial</a><a class="btn pbtn-glass" href="#lv">Try the app below</a><a class="btn pbtn-glass dl-mobile" data-appstore-on hidden href="https://apps.apple.com/app/id6838211530">Download the app</a></div>
     <p class="hfine">$0 today · $11.99 a month after · No setup fee</p>
   </div>
+</section>
+<section class="hero hero-demo">
   <div class="wrap lv-wrap">
     <p class="lv-try">Try it out now<svg class="lv-arrow" width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v25M3 19l8 8 8-8"/></svg></p>
     <div class="lv-stage">
@@ -401,6 +405,14 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   </div>
 </section>
 
+<section class="pband" aria-label="Closing day">
+  <div class="pband-img" style="background-image:url(img/photo/keys.jpg)" aria-hidden="true"></div>
+  <div class="wrap pband-in">
+    <p class="label">Closing day</p>
+    <h2>Every date kept.<br>Every key handed over.</h2>
+    <p>Vinto reads the contract, reminds you before each deadline and keeps your clients in the loop, so the deal gets to the closing table on time.</p>
+  </div>
+</section>
 <section id="computer" class="vcomp" data-portal-on hidden>
   <div class="wrap vcomp-g">
     <div>
@@ -464,7 +476,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   </div>
 </section>
 
-<section class="last">
+<section class="last plast">
   <div class="wrap">
     <div class="bcard reveal">
       <p class="blbl">Your next contract</p>

@@ -1,0 +1,68 @@
+/* Premium photo look (preview, Dec 10): newly built luxury homes, navy instead of gold, heavy white headline on the photo. */
+:root{--navy:#12234A;--navy-2:#0B1631;--gold:#1F3D7A;--label:#5E6675;--gold-a:#1B3268;--gold-b:#12234A;
+  --black:radial-gradient(120% 90% at 100% 0%,#24407A 0%,#12234A 45%,#0B1631 100%)}
+.btn-gold{background:var(--navy)!important;color:#fff!important;box-shadow:0 16px 34px -14px rgba(18,35,74,.6)!important}
+.btn-gold:hover{filter:brightness(1.15)}
+.bcard .btn-gold{background:#fff!important;color:var(--navy)!important}
+
+/* Opening: full-screen photo */
+.phero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;padding:120px 0 70px}
+.phero-bg{position:absolute;inset:-3%;background:url(img/photo/estate.jpg) center 45%/cover no-repeat;animation:pkb 26s ease-in-out infinite alternate;will-change:transform}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,26,.55) 0%,rgba(6,12,26,.30) 38%,rgba(6,12,26,.45) 62%,rgba(6,12,26,.85) 100%)}
+@keyframes pkb{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1%)}}
+@media (prefers-reduced-motion:reduce){.phero-bg{animation:none}}
+@media (max-width:700px){.phero-bg{background-image:url(img/photo/estate-sm.jpg);background-position:58% 60%}}
+.phero-in{position:relative;z-index:1;text-align:center}
+.phero h1{margin:0 auto;max-width:14ch;font:800 clamp(48px,7.8vw,112px)/.95 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.048em;color:#fff;text-shadow:0 6px 50px rgba(0,0,0,.35)}
+.phero h1 span{display:block}
+.phero .sub{margin:26px auto 0;font:500 clamp(19px,1.9vw,25px)/1.35 Inter,system-ui,sans-serif;color:rgba(255,255,255,.88);letter-spacing:-.015em;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.phero .sub strong{color:#fff;font-weight:800;white-space:nowrap}
+.phero .hacts{margin-top:40px}
+.pbtn-main{background:#fff;color:var(--navy)!important;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
+.pbtn-main:hover{transform:translateY(-1px)}
+.pbtn-glass{background:rgba(255,255,255,.12);color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pbtn-glass:hover{background:rgba(255,255,255,.2)}
+.phero .hfine{color:rgba(255,255,255,.78);text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.phero .dl-mobile{display:none}@media (max-width:620px){.phero .dl-mobile:not([hidden]){display:inline-flex}}
+.phero .phero-in>*{opacity:0;transform:translateY(18px);animation:pin .9s cubic-bezier(.2,.8,.2,1) forwards}
+.phero .phero-in>:nth-child(2){animation-delay:.12s}.phero .phero-in>:nth-child(3){animation-delay:.24s}.phero .phero-in>:nth-child(4){animation-delay:.32s}
+@keyframes pin{to{opacity:1;transform:none}}
+
+/* The try-it phone right after the photo */
+.hero.hero-demo{padding:90px 0 70px}
+.hero-demo .lv-wrap{margin-top:0!important}
+.lv-arrow{color:var(--navy)!important}
+
+/* Features band: navy instead of black */
+.feat{background:radial-gradient(120% 70% at 50% 0%,#1B3268 0%,#12234A 40%,#0B1631 100%)!important}
+
+/* Closing-day photo band */
+.pband{position:relative;min-height:78vh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:90px 0}
+.pband-img{position:absolute;inset:0;background-size:cover;background-position:center}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,26,.88) 0%,rgba(6,12,26,.6) 45%,rgba(6,12,26,.1) 100%)}
+.pband-in{position:relative;z-index:1}
+.pband .label{color:rgba(255,255,255,.7)!important}
+.pband h2{margin:14px 0 0;max-width:12ch;font:800 clamp(40px,5.4vw,76px)/.98 Inter,system-ui,sans-serif;letter-spacing:-.045em;color:#fff}
+.pband p:last-child{margin-top:22px;max-width:460px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.85)}
+@media (max-width:700px){.pband{min-height:70vh}.pband::after{background:linear-gradient(180deg,rgba(6,12,26,.35),rgba(6,12,26,.88))}.pband{align-items:flex-end}}
+
+/* Last call: new-build home behind the card */
+.plast{position:relative;padding:120px 0!important;background:linear-gradient(180deg,rgba(6,12,26,.35),rgba(6,12,26,.55)),url(img/photo/farmhouse.jpg) center/cover no-repeat}
+.plast .bcard{background:rgba(11,22,49,.72)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14)}
+.plast .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+
+/* No gold: soft silver-blue accents on navy */
+:root{--gold-hi:#B9CCF0}
+.fcard::after{background:#8FB0EA!important}
+.feat h2 span,.feat h2 em{color:#B9CCF0!important}
+.feat .label,.feat p.label{color:rgba(225,233,248,.75)!important}
+.flabel{color:#9FB7E6!important}
+.fh span{background:linear-gradient(180deg,#E4ECFA,#9FB7E6)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.feat::before{background:radial-gradient(closest-side,rgba(143,176,234,.18),transparent)!important}
+.fcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;border-color:rgba(185,204,240,.18)!important}
+.fcard:hover{border-color:rgba(185,204,240,.45)!important}
+.fshot{background:transparent!important}
+.lv-date,.lv-ptag,.lv-dtop i,.lv-av,.lv-add,.lv-date-row.due b{color:#1F3D7A!important}
+.lv-dot{background:#1F3D7A}.lv-bar>span{background:linear-gradient(90deg,#1F3D7A,#5B86D6)!important}
+.lv-card.hot,.lv-drop,.lv-chip.on,.lv-chip:hover{background:#F2F5FB!important;border-color:#C9D6EE!important}
+.lv-count b{color:#B9CCF0!important}
