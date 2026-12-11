@@ -115,3 +115,11 @@
 .links a::after{left:11px;right:11px}
 .phero{overflow:hidden}
 html,body{overflow-x:clip}
+
+/* Headline with depth (Hudson's pick, option 3): crisp white letters on a sharp 3D edge, a warm glow from the house lights, and a band of light that glides across */
+.phero h1.ph-h1{position:relative;text-shadow:none;line-height:1}
+.ph-h1 .ph-base{display:block;color:#fff;text-shadow:0 1px 0 #dfe6f2,0 2px 0 #c3cee2,0 3px 0 #9fadca,0 4px 0 #7b8cb0,0 5px 1px rgba(10,20,45,.35),0 8px 14px rgba(0,0,0,.35),0 0 34px rgba(255,214,150,.28),0 22px 48px rgba(0,0,0,.4)}
+.ph-h1 .ph-shine{position:absolute;inset:0;display:block;color:transparent;-webkit-text-fill-color:transparent;pointer-events:none;background:linear-gradient(105deg,transparent 0%,transparent 40%,rgba(255,236,200,.0) 43%,rgba(255,240,210,.95) 49%,#fff 50%,rgba(255,240,210,.95) 51%,rgba(255,236,200,0) 57%,transparent 60%,transparent 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;padding-bottom:.2em;margin-bottom:-.2em;animation:phShine 7s ease-in-out 1.4s infinite}
+.ph-h1 span span{display:block}
+@keyframes phShine{0%{background-position:100% 0}38%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.ph-h1 .ph-shine{display:none}}
