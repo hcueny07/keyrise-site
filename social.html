@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vinto · Social graphic</title>
+<title>Keyridge · Social graphic</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/keyridge-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -25,12 +25,12 @@ input[type=text] { width: 100%; font: 16px var(--sans); padding: 10px 12px; bord
 canvas { width: 100%; height: auto; border-radius: 14px; margin-top: 14px; background: #111; }
 .fine { font-size: 12px; color: #6B6F70; }
 </style>
-<link rel="stylesheet" href="light.css?v=1210c">
+<link rel="stylesheet" href="light.css?v=1210k">
 </head>
 <body>
 <div class="wrap">
   <h1>Make a social graphic</h1>
-  <p>Pick a photo you took or have the rights to. Vinto adds your branding. Nothing is uploaded: it’s made on this phone.</p>
+  <p>Pick a photo you took or have the rights to. Keyridge adds your branding. Nothing is uploaded: it’s made on this phone.</p>
   <div class="row" id="kinds"></div>
   <label for="photo">Photo of the home</label>
   <input type="file" id="photo" accept="image/*">
@@ -41,7 +41,7 @@ canvas { width: 100%; height: auto; border-radius: 14px; margin-top: 14px; backg
   <input type="text" id="sub" maxlength="70">
   <canvas id="c" width="1080" height="1350"></canvas>
   <button class="btn primary" type="button" id="share">Share or save the image</button>
-  <p class="fine">Edited or virtually staged photos must be labeled; keep the original photo too. Square photos work best centered. Post it with the caption Vinto wrote for you in the app. Describe the home, not who should live there.</p>
+  <p class="fine">Edited or virtually staged photos must be labeled; keep the original photo too. Square photos work best centered. Post it with the caption Keyridge wrote for you in the app. Describe the home, not who should live there.</p>
 </div>
 <script>
 (function () {
@@ -95,7 +95,7 @@ canvas { width: 100%; height: auto; border-radius: 14px; margin-top: 14px; backg
     if (bphone) x.fillText(fit(bphone, W - 120, x.font), 60, 1232);
     x.fillStyle = 'rgba(214,189,134,.8)'; x.font = '600 24px Inter, Helvetica, Arial';
     if (x.letterSpacing !== undefined) x.letterSpacing = '8px';
-    x.textAlign = 'right'; x.fillText('VINTO', W - 60, 1290); x.textAlign = 'left';
+    x.textAlign = 'right'; x.fillText('KEYRIDGE', W - 60, 1290); x.textAlign = 'left';
     if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
   }
   document.getElementById('photo').addEventListener('change', function (e) {

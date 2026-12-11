@@ -1,5 +1,5 @@
 /* Live app demo under the homepage headline (Hudson, Dec 10, 2026: "a live user-like experience of using the app
-   directly below the top of the screen"). A small working copy of the app's layout with SAMPLE data only (Vinto Demo
+   directly below the top of the screen"). A small working copy of the app's layout with SAMPLE data only (Keyridge Demo
    Realty, 123 Sample Lane, 48 Magnolia Ct, the Rivera family, Taylor Brooks, Alex, Jordan Ellis). Nothing is sent
    anywhere: every button only changes this mock-up. Shows only what the real app does today. */
 (function () {
@@ -82,21 +82,21 @@
         h += '<div class="lv-date-row' + (r[1] === 0 ? ' due' : '') + '"><span><b>' + r[0] + '</b><small>' + fmt(when) + (r[1] === 0 ? ' · today' : '') + '</small></span>' +
           (done ? '<span class="lv-ok">✓ Confirmed</span>' : '<button class="lv-confirm" data-confirm="' + id + '" data-k="' + k + '">Confirm</button>') + '</div>';
       });
-      h += '<p class="lv-note">Vinto read these from the signed contract. You check and confirm each one.</p>' +
+      h += '<p class="lv-note">Keyridge read these from the signed contract. You check and confirm each one.</p>' +
         '<button class="lv-primary" data-go="client:' + k + '">See the client’s page</button>';
       show(h, 'deals');
     },
     add: function () {
       show(back('deals', 'Deals') + '<h4 class="lv-h">Add a deal</h4>' +
         '<div class="lv-drop"><b>Purchase and Sale Agreement.pdf</b><small>Reading the contract…</small><span class="lv-bar"><span class="lv-grow"></span></span></div>' +
-        '<p class="lv-note">Upload or forward the signed contract. Vinto lists the address, the people and every date for you to confirm.</p>' +
+        '<p class="lv-note">Upload or forward the signed contract. Keyridge lists the address, the people and every date for you to confirm.</p>' +
         '<button class="lv-primary" data-go="deal:sample">See the result</button>', 'deals');
     },
     lead: function () {
       show(back('today', 'Today') + '<h4 class="lv-h">Taylor Brooks</h4><p class="lv-sub">New lead · from your website</p>' +
         '<div class="lv-bubble">Hi! Is 48 Magnolia Ct still available? Could I see it this weekend?</div>' +
         '<p class="lv-sec">Your reply, ready to send</p>' +
-        '<div class="lv-draft" contenteditable="true" spellcheck="false">Hi Taylor, thanks for reaching out! 48 Magnolia Ct is still available. I can show it Saturday at 11 or Sunday at 2. Which works better for you?<br><br>Alex · Vinto Demo Realty</div>' +
+        '<div class="lv-draft" contenteditable="true" spellcheck="false">Hi Taylor, thanks for reaching out! 48 Magnolia Ct is still available. I can show it Saturday at 11 or Sunday at 2. Which works better for you?<br><br>Alex · Keyridge Demo Realty</div>' +
         '<button class="lv-primary" data-send="1">Send reply</button>' +
         '<p class="lv-note">You can edit it first. Nothing is ever sent without you.</p>', 'today');
     },
@@ -119,7 +119,7 @@
       show(h, 'clients');
     },
     ask: function () {
-      show('<h4 class="lv-h">Ask Vinto</h4><p class="lv-sub">Answers from your own deals</p>' +
+      show('<h4 class="lv-h">Ask Keyridge</h4><p class="lv-sub">Answers from your own deals</p>' +
         '<button class="lv-chip" data-q="0">When is the appraisal due on 123 Sample Lane?</button>' +
         '<button class="lv-chip" data-q="1">What’s left before closing on 48 Magnolia Ct?</button>' +
         '<button class="lv-chip" data-q="2">Who is the lender on 123 Sample Lane?</button>' +

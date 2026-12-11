@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Real estate · Vinto</title>
-<meta property="og:title" content="Real estate · Vinto">
+<title>Real estate · Keyridge</title>
+<meta property="og:title" content="Real estate · Keyridge">
 <meta property="og:description" content="Homes, open houses and how to reach your agent.">
 <meta name="description" content="Homes, open houses and how to reach your agent.">
-<meta property="og:image" content="https://vintorealty.com/img/og.png">
+<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vinto">
+<meta property="og:site_name" content="Keyridge">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/keyridge-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,7 @@ textarea { min-height: 90px; resize: vertical; }
 .center { text-align: center; padding: 90px 20px; color: var(--muted); }
 .demo { background: var(--champagne); color: var(--obsidian); text-align: center; font-size: 13.5px; padding: 8px; }
 </style>
-<link rel="stylesheet" href="light.css?v=1210c">
+<link rel="stylesheet" href="light.css?v=1210k">
 </head>
 <body>
 <div id="app"><div class="center">Loading…</div></div>
@@ -80,7 +80,7 @@ textarea { min-height: 90px; resize: vertical; }
     slug = 'demo';
     rpc = function (name) {
       return Promise.resolve(name === 'agent_page' ? {
-        name: 'Taylor Brooks', title: 'REALTOR®', phone: '(404) 555-0123', email: '', brokerage: 'Vinto Demo Realty', brokerage_phone: '(404) 555-0100',
+        name: 'Taylor Brooks', title: 'REALTOR®', phone: '(404) 555-0123', email: '', brokerage: 'Keyridge Demo Realty', brokerage_phone: '(404) 555-0100',
         bio: 'Helping families buy and sell across north Atlanta for 9 years. Straight answers, a calm process and a plan for every step.', photo: '',
         listings: [
           { street: '123 Sample Lane', city: 'Alpharetta, GA', kind: 'Just Listed', price: '$612,000', beds: '4', baths: '3.5', sqft: '3,120', photo: '', open: '' },
@@ -109,7 +109,7 @@ textarea { min-height: 90px; resize: vertical; }
           (/sold|contract/i.test(l.kind) ? '' : '<button type="button" data-about="' + esc(l.street) + '">I’m interested</button>') + '</div>';
       }).join('');
     }
-    app.innerHTML = (demo ? '<div class="demo">Sample page with made-up data · <a href="https://vintorealty.com/" style="color:inherit">Get Vinto</a></div>' : '') +
+    app.innerHTML = (demo ? '<div class="demo">Sample page with made-up data · <a href="https://getkeyridge.com/" style="color:inherit">Get Keyridge</a></div>' : '') +
       '<header><div class="wrap">' + (p.photo ? '<img class="avatar" src="' + esc(p.photo) + '" alt="">' : '<div class="initials">' + esc(initials) + '</div>') +
       '<h1>' + esc(p.name) + '</h1><div class="title">' + esc(p.title || '') + '</div>' +
       (p.brokerage ? '<div class="firm">' + esc(p.brokerage) + (p.brokerage_phone ? ' · ' + esc(p.brokerage_phone) : '') + '</div>' : '') +
@@ -135,7 +135,7 @@ textarea { min-height: 90px; resize: vertical; }
       '<label for="m">Message (optional)</label><textarea id="m" maxlength="1000"></textarea>' +
       '<label class="opt"><input type="checkbox" id="upd"> <span>Email me updates about homes</span></label>' +
       '<button class="btn" type="submit">Send</button><div class="err" id="err"></div></form></section>' +
-      '<p class="fine">Your info goes only to ' + esc(p.name || 'this agent') + '. It’s never sold or shared. · Powered by <a href="https://vintorealty.com/">Vinto</a></p></main>';
+      '<p class="fine">Your info goes only to ' + esc(p.name || 'this agent') + '. It’s never sold or shared. · Powered by <a href="https://getkeyridge.com/">Keyridge</a></p></main>';
 
     // Affordability calculator (idea 25): same formulas as the app's src/calc.ts. Runs in the browser only.
     var calc = function () {

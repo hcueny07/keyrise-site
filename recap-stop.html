@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Monday recap · Vinto</title>
+<title>Monday recap · Keyridge</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FBFAF7">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/keyridge-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -37,15 +37,15 @@ h1 em{font-style:italic;color:var(--gold)}
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><img src="img/mark.png" alt=""><span>VINTO</span></div>
+  <div class="brand"><img src="img/brand/keyridge-mark.svg" alt=""><span>KEYRIDGE</span></div>
   <main id="app">
     <span class="eyebrow">Monday recap</span>
     <h1>Stop the <em>Monday</em> email?</h1>
-    <p class="lead">You won’t get the 7 AM Monday recap anymore. Everything in it stays on Today in the app, and you can turn it back on any time in Vinto › Office › Reminders and settings.</p>
+    <p class="lead">You won’t get the 7 AM Monday recap anymore. Everything in it stays on Today in the app, and you can turn it back on any time in Keyridge › Office › Reminders and settings.</p>
     <button class="btn" id="stop" type="button">Stop the Monday recap</button>
     <p class="err" id="err" role="alert"></p>
   </main>
-  <p class="fine">Cueny Ventures LLC · <a href="/">vintorealty.com</a> · <a href="/support.html">Get help</a></p>
+  <p class="fine">Cueny Ventures LLC · <a href="/">getkeyridge.com</a> · <a href="/support.html">Get help</a></p>
 </div>
 <script>
 (function () {
@@ -59,7 +59,7 @@ h1 em{font-style:italic;color:var(--gold)}
   var app = document.getElementById('app');
   if (!token) {
     btn.disabled = true;
-    err.textContent = 'This link is missing its key. Turn the recap off in Vinto › Office › Reminders and settings.';
+    err.textContent = 'This link is missing its key. Turn the recap off in Keyridge › Office › Reminders and settings.';
     return;
   }
   btn.addEventListener('click', function () {
@@ -69,12 +69,12 @@ h1 em{font-style:italic;color:var(--gold)}
     fetch(FN + '?unsub=' + encodeURIComponent(token), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
       .then(function () {
-        app.innerHTML = '<span class="eyebrow">Monday recap</span><h1>You’re <em>off</em> the Monday recap.</h1><p class="lead">No more Monday emails. Turn it back on any time in Vinto › Office › Reminders and settings.</p>';
+        app.innerHTML = '<span class="eyebrow">Monday recap</span><h1>You’re <em>off</em> the Monday recap.</h1><p class="lead">No more Monday emails. Turn it back on any time in Keyridge › Office › Reminders and settings.</p>';
       })
       .catch(function () {
         btn.disabled = false;
         btn.textContent = 'Stop the Monday recap';
-        err.textContent = 'That didn’t go through. Try again, or turn it off in Vinto › Office › Reminders and settings.';
+        err.textContent = 'That didn’t go through. Try again, or turn it off in Keyridge › Office › Reminders and settings.';
       });
   });
 })();

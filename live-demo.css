@@ -109,7 +109,7 @@
 @media (max-width:420px){.lv-phone{width:min(340px,92vw);height:640px;border-radius:46px;padding:10px}.lv-screen{border-radius:37px}}
 @media (prefers-reduced-motion:reduce){.lv-float,.lv-pulse{animation:none}.lv-screen.in>*{animation:none}}
 
-/* "This is Vinto. In your color." section: real screenshots (Dec 10 captures) + the app's 4 accents and dark */
+/* "This is Keyridge. In your color." section: real screenshots (Dec 10 captures) + the app's 4 accents and dark */
 .real{padding:110px 0 40px;text-align:center}
 .real .rh{margin:14px auto 0;font:800 clamp(36px,5.2vw,64px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#0D0D0D}
 .real .rh span{color:#1F3D7A}

@@ -2,3 +2,9 @@
 /README.md        /404.html  404!
 /.gitattributes   /404.html  404!
 /CNAME            /404.html  404!
+# Dec 10, 2026: walkthrough videos renamed from vinto-* to keyridge-* (keeps old shared links working).
+/video/vinto-how-it-works-v5.mp4  /video/keyridge-how-it-works-v5.mp4  301
+/video/vinto-how-it-works-v5.jpg  /video/keyridge-how-it-works-v5.jpg  301
+/video/vinto-how-it-works.mp4     /video/keyridge-how-it-works.mp4     301
+/video/vinto-how-it-works.jpg     /video/keyridge-how-it-works.jpg     301
+/video/vinto-how-to.mp4           /video/keyridge-how-to.mp4           301

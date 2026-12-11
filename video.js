@@ -14,11 +14,11 @@
 
   var back = document.createElement('div');
   back.className = 'vw-back';
-  back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'How Vinto works, video');
-  back.innerHTML = '<div class="vw"><div class="vw-top"><span>How Vinto works</span><button type="button" class="vw-x">Close ✕</button></div>' +
-    '<video controls playsinline preload="none" poster="video/vinto-how-it-works-v5.jpg">' +
-    '<source src="video/vinto-how-it-works-v5.mp4" type="video/mp4">' +
-    'Your browser can’t play this video. <a href="video/vinto-how-it-works-v5.mp4">Download it</a>.</video></div>';
+  back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'How Keyridge works, video');
+  back.innerHTML = '<div class="vw"><div class="vw-top"><span>How Keyridge works</span><button type="button" class="vw-x">Close ✕</button></div>' +
+    '<video controls playsinline preload="none" poster="video/keyridge-how-it-works-v5.jpg">' +
+    '<source src="video/keyridge-how-it-works-v5.mp4" type="video/mp4">' +
+    'Your browser can’t play this video. <a href="video/keyridge-how-it-works-v5.mp4">Download it</a>.</video></div>';
   document.body.appendChild(back);
   var video = back.querySelector('video'), x = back.querySelector('.vw-x'), last = null;
 
@@ -41,6 +41,6 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   [].forEach.call(document.querySelectorAll('[data-watch]'), function (a) { a.addEventListener('click', open); });
   window.VintoWatch = { open: open, close: close };
-  // vintorealty.com/#how (linked from the trial pages and emails) opens the walkthrough right away.
+  // getkeyridge.com/#how (linked from the trial pages and emails) opens the walkthrough right away.
   if (location.hash === '#how') open();
 })();

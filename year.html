@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>My year in Vinto</title>
-<link rel="icon" href="img/favicon.png">
+<title>My year in Keyridge</title>
+<link rel="icon" href="img/brand/keyridge-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<!-- "Your year in Vinto" (Dec 6, RHM-D). The app opens this page with the agent's own totals in the address after
+<!-- "Your year in Keyridge" (Dec 6, RHM-D). The app opens this page with the agent's own totals in the address after
      the # (which never reaches a server): deals closed, dates confirmed, clients helped, showings, optionally
      volume and the agent's name. It draws a Black Card image to save or share. No client names, no addresses, and
      no prices unless the agent turned "Show volume" on. Nothing is stored or sent anywhere. -->
@@ -26,9 +26,9 @@
 </head>
 <body>
 <main>
-  <img id="card" alt="My year in Vinto">
+  <img id="card" alt="My year in Keyridge">
   <p>On a phone: press and hold the image to save it, or tap Share.</p>
-  <div class="row"><button class="btn" id="share" type="button" style="display:none">Share</button><a class="btn ghost" id="save" download="my-year-in-vinto.png">Save image</a></div>
+  <div class="row"><button class="btn" id="share" type="button" style="display:none">Share</button><a class="btn ghost" id="save" download="my-year-in-keyridge.png">Save image</a></div>
 </main>
 <script>
 (function () {
@@ -62,7 +62,7 @@
     gold.addColorStop(0, '#F0DEB4'); gold.addColorStop(0.5, '#D6BD86'); gold.addColorStop(1, '#B8964F');
     x.textAlign = 'left'; x.textBaseline = 'alphabetic';
     x.fillStyle = '#D6BD86'; x.font = '600 30px Inter, Helvetica, Arial, sans-serif';
-    spaced('MY YEAR IN VINTO', 100, 170, 6);
+    spaced('MY YEAR IN KEYRIDGE', 100, 170, 6);
     x.fillStyle = gold; x.font = 'italic 220px "Instrument Serif", Georgia, serif';
     x.fillText(String(year), 92, 390);
     if (name) { x.fillStyle = 'rgba(244,243,239,0.85)'; x.font = '500 40px Inter, Helvetica, Arial, sans-serif'; x.fillText(name, 100, 460); }
@@ -78,17 +78,17 @@
       x.fillText(typeof s[1] === 'number' ? s[1].toLocaleString('en-US') : s[1], W - 100, y + 6);
     });
     x.textAlign = 'left'; x.fillStyle = 'rgba(244,243,239,0.5)'; x.font = '500 28px Inter, Helvetica, Arial, sans-serif';
-    x.fillText('vintorealty.com', 100, H - 100);
+    x.fillText('getkeyridge.com', 100, H - 100);
     var url = c.toDataURL('image/png');
     document.getElementById('card').src = url;
     document.getElementById('save').href = url;
     if (navigator.canShare && window.File) {
       c.toBlob(function (b) {
-        var f = new File([b], 'my-year-in-vinto.png', { type: 'image/png' });
+        var f = new File([b], 'my-year-in-keyridge.png', { type: 'image/png' });
         if (!navigator.canShare({ files: [f] })) return;
         var btn = document.getElementById('share');
         btn.style.display = '';
-        btn.onclick = function () { navigator.share({ files: [f], title: 'My year in Vinto' }).catch(function () {}); };
+        btn.onclick = function () { navigator.share({ files: [f], title: 'My year in Keyridge' }).catch(function () {}); };
       });
     }
   }

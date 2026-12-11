@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Start your free trial · Vinto</title>
-<link rel="canonical" href="https://vintorealty.com/start">
-<meta property="og:title" content="Start your 1-month free trial · Vinto">
+<title>Start your free trial · Keyridge</title>
+<link rel="canonical" href="https://getkeyridge.com/start">
+<meta property="og:title" content="Start your 1-month free trial · Keyridge">
 <meta property="og:description" content="Card required, $0 today, cancel any time in the first month. No setup fee.">
-<meta property="og:image" content="https://vintorealty.com/img/og.png">
-<meta property="og:url" content="https://vintorealty.com/start">
+<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
+<meta property="og:url" content="https://getkeyridge.com/start">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vinto">
-<meta name="description" content="Try Vinto free for a month. Card required, $0 today, cancel any time in the first month. No setup fee.">
+<meta property="og:site_name" content="Keyridge">
+<meta name="description" content="Try Keyridge free for a month. Card required, $0 today, cancel any time in the first month. No setup fee.">
 <meta name="theme-color" content="#FBFAF7">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/keyridge-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Start a paid trial (Dec 5, 2026; one month free since Dec 10). Hudson: no free accounts; a trial only with payment set up.
-   This page sends the details to the start-trial function, which opens Stripe's secure checkout. The Vinto login is
+   This page sends the details to the start-trial function, which opens Stripe's secure checkout. The Keyridge login is
    created only after Stripe confirms the card (stripe-webhook), and then emailed with the receipt.
    Light look, self-contained (the rest of the site is being restyled light on another branch). */
 :root{--bg:#FFFFFF;--soft:#F6F7F9;--line:#E6E8EB;--text:#0E1513;--text2:#4E5552;--gold:#1F3D7A;--goldSoft:#F6EEDD;--blue:#0B6BD3;--red:#B42318;--green:#256B4C}
@@ -114,26 +114,26 @@ ol li::before{background:#0E0E0E!important;color:#B9CCF0!important;font:400 18px
 .who{background:#F6F1E6!important}
 footer,footer a{color:#76716A!important}
 </style>
-<link rel="stylesheet" href="premium.css?v=1210c">
+<link rel="stylesheet" href="premium.css?v=1210k">
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
-    <span style="display:flex;align-items:center;gap:16px"><a class="small top-watch" href="./#lv" style="white-space:nowrap">Try the app</a><a class="vs-signin" href="/signin" aria-label="Already have Vinto? Sign in" style="margin-right:0">Sign in</a></span>
+    <a class="brand" href="./"><img src="img/brand/keyridge-mark.svg" alt=""><span>KEYRIDGE</span></a>
+    <span style="display:flex;align-items:center;gap:16px"><a class="small top-watch" href="./#lv" style="white-space:nowrap">Try the app</a><a class="vs-signin" href="/signin" aria-label="Already have Keyridge? Sign in" style="margin-right:0">Sign in</a></span>
   </div>
 
   <div class="grid">
     <div>
       <span class="eyebrow">First month free</span>
       <h1>Start your <em>free trial</em></h1>
-      <p class="lead">Every Vinto feature, free for a month. Add a card to start; you aren't charged until the month is up, and you can cancel before then.</p>
+      <p class="lead">Every Keyridge feature, free for a month. Add a card to start; you aren't charged until the month is up, and you can cancel before then.</p>
 
       <form class="card" id="f" novalidate>
         <div class="note" id="canceled">No problem, nothing was charged. You can start again whenever you like.</div>
         <label for="name">Your name</label>
         <input id="name" autocomplete="name" required maxlength="120">
-        <label for="email">Email <small>(this becomes your Vinto login)</small></label>
+        <label for="email">Email <small>(this becomes your Keyridge login)</small></label>
         <input id="email" type="email" autocomplete="email" required maxlength="200">
 
         <label>Billing</label>
@@ -166,7 +166,7 @@ footer,footer a{color:#76716A!important}
 
     <aside class="sum" aria-live="polite">
       <h2>Your <em>plan</em></h2>
-      <div class="row"><span>Vinto, <span id="sPlan">monthly</span></span><b id="sUnit">$11.99 / agent / month</b></div>
+      <div class="row"><span>Keyridge, <span id="sPlan">monthly</span></span><b id="sUnit">$11.99 / agent / month</b></div>
       <div class="row"><span>Agents</span><b id="sSeats">1</b></div>
       <div class="row today"><span>Due today</span><b>$0.00</b></div>
       <div class="row"><span>After 1 month</span><b id="sTotal">$11.99 / month</b></div>
@@ -186,7 +186,7 @@ footer,footer a{color:#76716A!important}
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="support.html">Help</a>
-    <a href="mailto:support@vintorealty.com">support@vintorealty.com</a>
+    <a href="mailto:support@getkeyridge.com">support@getkeyridge.com</a>
   </footer>
 </div>
 
@@ -237,12 +237,12 @@ footer,footer a{color:#76716A!important}
       if (j && j.waitlist) { $('err').classList.add('ok'); $('err').textContent = j.error; btn.textContent = 'Saved'; return; }
       throw new Error((j && j.error) || 'Something went wrong. Please try again.');
     }).catch(function (err) {
-      $('err').textContent = err && err.message && err.message !== 'Failed to fetch' ? err.message : 'We couldn’t reach Vinto. Check your connection and try again.';
+      $('err').textContent = err && err.message && err.message !== 'Failed to fetch' ? err.message : 'We couldn’t reach Keyridge. Check your connection and try again.';
       btn.disabled = false; btn.textContent = 'Continue to secure checkout';
     });
   });
 })();
 </script>
-<script src="site.js?v=1210c" defer></script>
+<script src="site.js?v=1210k" defer></script>
 </body>
 </html>

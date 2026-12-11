@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vinto · What status updates cost your office</title>
+<title>Keyridge · What status updates cost your office</title>
 <meta property="og:title" content="What status updates cost your office">
 <meta property="og:description" content="A simple calculator for brokers: enter your own numbers.">
-<meta property="og:image" content="https://vintorealty.com/img/og.png">
-<meta property="og:url" content="https://vintorealty.com/roi">
+<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
+<meta property="og:url" content="https://getkeyridge.com/roi">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vinto">
+<meta property="og:site_name" content="Keyridge">
 <meta name="description" content="A simple calculator for brokers: enter your own numbers and see how many hours your agents spend on status updates and deadline tracking.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/keyridge-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -65,12 +65,12 @@ p,li{max-width:65ch}
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#3DA9FF,#8FD0FF);box-shadow:0 0 12px rgba(61,169,255,.35);z-index:200}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.scroll-progress{display:none}}
 </style>
-<link rel="stylesheet" href="light.css?v=1210c">
-<link rel="stylesheet" href="premium.css?v=1210c">
+<link rel="stylesheet" href="light.css?v=1210k">
+<link rel="stylesheet" href="premium.css?v=1210k">
 </head>
 <body>
 <div class="wrap">
-  <header style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a><a class="vs-signin" href="/signin" aria-label="Sign in to Vinto" style="margin-right:0">Sign in</a></header>
+  <header style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="./"><img src="img/brand/keyridge-mark.svg" alt=""><span>KEYRIDGE</span></a><a class="vs-signin" href="/signin" aria-label="Sign in to Keyridge" style="margin-right:0">Sign in</a></header>
   <h1>What do status updates <em>cost your office?</em></h1>
   <p class="lede">Move the sliders to match your own brokerage. The math is yours: nothing here is an industry average, and nothing you enter leaves this page.</p>
   <div class="grid">
@@ -80,7 +80,7 @@ p,li{max-width:65ch}
       <div class="f"><label for="d">Open deals per agent <b id="dv"></b></label><small>Under contract at any one time.</small><input type="range" id="d" min="1" max="12" value="3"></div>
       <div class="f"><label for="m">Minutes per deal, per week <b id="mv"></b></label><small>Answering “where are we?”, re-sending dates, checking deadlines by hand.</small><input type="range" id="m" min="5" max="120" step="5" value="30"></div>
       <div class="f"><label for="h">What an agent’s hour is worth <b id="hv"></b></label><small>Your own estimate.</small><input type="range" id="h" min="20" max="250" step="5" value="60"></div>
-      <div class="f"><label for="s">Share of that time Vinto could take over <b id="sv"></b></label><small>Your guess. The portal and deadline tracking do the routine part; the conversations stay yours.</small><input type="range" id="s" min="10" max="90" step="5" value="50"></div>
+      <div class="f"><label for="s">Share of that time Keyridge could take over <b id="sv"></b></label><small>Your guess. The portal and deadline tracking do the routine part; the conversations stay yours.</small><input type="range" id="s" min="10" max="90" step="5" value="50"></div>
     </div>
     <div class="card out" aria-live="polite">
       <span class="k">Your numbers</span>
@@ -88,14 +88,14 @@ p,li{max-width:65ch}
       <div class="sub">agent hours a month spent on status and date tracking</div>
       <div class="rows">
         <div><span>What that time is worth</span><b id="worth"></b></div>
-        <div><span>Hours Vinto could give back</span><b id="back"></b></div>
+        <div><span>Hours Keyridge could give back</span><b id="back"></b></div>
         <div><span>Worth of those hours</span><b id="backw"></b></div>
-        <div><span>Vinto for your office</span><b id="cost"></b></div>
+        <div><span>Keyridge for your office</span><b id="cost"></b></div>
       </div>
       <a class="btn" id="watch" href="./#lv">Try the app →</a>
     </div>
   </div>
-  <p class="fine">This is an estimate from the numbers you entered, not a promise of results. Vinto is $11.99 per agent per month ($119.90 per year), with no setup fee. Setting up a whole office? <a data-demo href="#">Talk to us</a>. Weeks per month are counted as 4.33.</p>
+  <p class="fine">This is an estimate from the numbers you entered, not a promise of results. Keyridge is $11.99 per agent per month ($119.90 per year), with no setup fee. Setting up a whole office? <a data-demo href="#">Talk to us</a>. Weeks per month are counted as 4.33.</p>
 </div>
 <script>
 (function () {
@@ -116,8 +116,8 @@ p,li{max-width:65ch}
   run();
 })();
 </script>
-<script src="video.js?v=1210c" defer></script>
-<script src="demo.js?v=1210c" defer></script>
+<script src="video.js?v=1210k" defer></script>
+<script src="demo.js?v=1210k" defer></script>
 <script>
 /* Bright redesign (Dec 4): scroll progress bar and gentle reveals for each block as it scrolls in. */
 (function () {
@@ -131,6 +131,6 @@ p,li{max-width:65ch}
   addEventListener('scroll', function () { if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) els.forEach(function (el) { el.classList.add('in'); }); }, { passive: true });
 })();
 </script>
-<script src="site.js?v=1210c" defer></script>
+<script src="site.js?v=1210k" defer></script>
 </body>
 </html>

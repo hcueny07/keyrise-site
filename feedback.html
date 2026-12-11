@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Showing feedback · Vinto</title>
-<meta property="og:title" content="Showing feedback · Vinto">
+<title>Showing feedback · Keyridge</title>
+<meta property="og:title" content="Showing feedback · Keyridge">
 <meta property="og:description" content="Three quick questions about a showing, from the listing agent.">
 <meta name="description" content="Three quick questions about a showing, from the listing agent.">
-<meta property="og:image" content="https://vintorealty.com/img/og.png">
+<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vinto">
+<meta property="og:site_name" content="Keyridge">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FBFAF7">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/keyridge-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
 /* Showing feedback (Dec 5, 2026, roadmap item 2). A buyer's agent opens this from the "Feedback on <street>?" email
    (feedback-request function). Three questions, about 30 seconds, no sign-in. The private token in the address
    (#t=…) is the only key. Answers go to the listing agent only (showing-feedback function); the seller sees them
-   only if the agent shares them, and never with names. #t=…&stop=1 stops all feedback requests from Vinto.
+   only if the agent shares them, and never with names. #t=…&stop=1 stops all feedback requests from Keyridge.
    #demo shows a sample with made-up data. Black Card look, self-contained. */
 :root{--bg:#FBFAF7;--line:#F0EDE6;--text:#0D0D0D;--text2:#5B5750;--text3:#71685A;--gold:#86672A;--goldSoft:#F6F1E6;--red:#B3261E;--blue:#0B6BD3}
 *{box-sizing:border-box}
@@ -65,7 +65,7 @@ textarea:focus,button:focus-visible{border-color:#3DA9FF;box-shadow:0 0 0 3px rg
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><img src="img/mark.png" alt=""><span>VINTO</span></div>
+  <div class="brand"><img src="img/brand/keyridge-mark.svg" alt=""><span>KEYRIDGE</span></div>
   <div id="app"><div class="center">Loading…</div></div>
 </div>
 <script>
@@ -80,7 +80,7 @@ textarea:focus,button:focus-visible{border-color:#3DA9FF;box-shadow:0 0 0 3px rg
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var day = function (k) { var d = new Date(k + 'T12:00:00'); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
   function call(body) {
-    if (demo) return new Promise(function (ok) { setTimeout(function () { ok(body.action === 'load' ? { street: '48 Magnolia Ct', shownOn: new Date(Date.now() - 864e5).toISOString().slice(0, 10), agent: 'Taylor Brooks', brokerage: 'Vinto Demo Realty', answered: false, stopped: false } : { ok: true }); }, 250); });
+    if (demo) return new Promise(function (ok) { setTimeout(function () { ok(body.action === 'load' ? { street: '48 Magnolia Ct', shownOn: new Date(Date.now() - 864e5).toISOString().slice(0, 10), agent: 'Taylor Brooks', brokerage: 'Keyridge Demo Realty', answered: false, stopped: false } : { ok: true }); }, 250); });
     return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(Object.assign({ t: t }, body)) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.error || 'Something went wrong.'); return j; }); });
   }
@@ -92,7 +92,7 @@ textarea:focus,button:focus-visible{border-color:#3DA9FF;box-shadow:0 0 0 3px rg
   if (!demo && !/^[a-f0-9]{32}$/.test(t)) { app.innerHTML = '<div class="center">This link isn’t complete. Open it again from the email.</div>'; return; }
 
   if (hash.get('stop') === '1') {
-    call({ action: 'stop' }).then(function () { done('You’re <em>all set.</em>', 'You won’t get feedback requests from Vinto again. Listing agents can still reach you directly.'); })
+    call({ action: 'stop' }).then(function () { done('You’re <em>all set.</em>', 'You won’t get feedback requests from Keyridge again. Listing agents can still reach you directly.'); })
       .catch(function (e) { app.innerHTML = '<div class="center">' + esc(e.message) + '</div>'; });
     return;
   }
@@ -115,7 +115,7 @@ textarea:focus,button:focus-visible{border-color:#3DA9FF;box-shadow:0 0 0 3px rg
         '<button class="btn" id="go" type="submit" disabled>Send feedback</button><div class="err" id="err" role="alert"></div>' +
       '</form>' +
       '<p class="fine">Goes only to the listing agent. If they share it with their seller, it’s shown without any names. ' +
-        '<a href="#t=' + esc(t) + '&amp;stop=1" onclick="setTimeout(function(){location.reload()},0)">Don’t want feedback requests from Vinto?</a></p>';
+        '<a href="#t=' + esc(t) + '&amp;stop=1" onclick="setTimeout(function(){location.reload()},0)">Don’t want feedback requests from Keyridge?</a></p>';
     var go = document.getElementById('go');
     var ready = function () { go.disabled = !(interest && price); };
     document.getElementById('sc').addEventListener('click', function (e) {

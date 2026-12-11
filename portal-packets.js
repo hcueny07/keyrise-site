@@ -37,7 +37,7 @@
   }
   function load() {
     if (demo) {
-      place(card([{ id: 'sample', name: 'Buyer guide: Vinto Demo Realty' }, { id: 'sample', name: 'What to expect at closing' }]));
+      place(card([{ id: 'sample', name: 'Buyer guide: Keyridge Demo Realty' }, { id: 'sample', name: 'What to expect at closing' }]));
       return;
     }
     fetch(SB + '/rest/v1/rpc/client_packets', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token }) })

@@ -7,15 +7,15 @@
 <meta name="referrer" content="no-referrer">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) document.documentElement.className += " framed";</script>
-<title>Your home portal · Vinto</title>
-<meta property="og:title" content="Your home portal · Vinto">
-<meta property="og:description" content="A private page your agent shared with you through Vinto.">
-<meta name="description" content="A private page your agent shared with you through Vinto.">
-<meta property="og:image" content="https://vintorealty.com/img/og.png">
+<title>Your home portal · Keyridge</title>
+<meta property="og:title" content="Your home portal · Keyridge">
+<meta property="og:description" content="A private page your agent shared with you through Keyridge.">
+<meta name="description" content="A private page your agent shared with you through Keyridge.">
+<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vinto">
+<meta property="og:site_name" content="Keyridge">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/brand/keyridge-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -172,12 +172,12 @@ footer a { color: var(--gold); text-decoration: none; }
 .gsec p { margin: 6px 0 0; white-space: pre-wrap; }
 @media (max-width: 420px) { h1 { font-size: 30px; } .facts { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="light.css?v=1210c">
-<link rel="stylesheet" href="premium.css?v=1210c">
+<link rel="stylesheet" href="light.css?v=1210k">
+<link rel="stylesheet" href="premium.css?v=1210k">
 </head>
 <body>
 <div id="app"><div class="center">Loading your portal…</div></div>
-<footer>Powered by <a href="https://vintorealty.com" target="_blank" rel="noopener">Vinto</a>. This page is private to you. Please don’t share the link.</footer>
+<footer>Powered by <a href="https://getkeyridge.com" target="_blank" rel="noopener">Keyridge</a>. This page is private to you. Please don’t share the link.</footer>
 
 <script>
 (function () {
@@ -241,7 +241,7 @@ footer a { color: var(--gold); text-decoration: none; }
     'Questions about the house, a home value update or a friend who’s moving? Your agent is one tap away.': '¿Preguntas sobre la casa, una actualización del valor o un amigo que se muda? Tu agente está a un toque.',
     'What’s my home worth now?': '¿Cuánto vale mi casa ahora?', 'Refer a friend': 'Recomienda a un amigo', 'Their name': 'Su nombre', 'Their phone or email': 'Su teléfono o correo',
     'Buying, selling, or just curious? (optional)': '¿Comprar, vender o solo curiosidad? (opcional)', 'Sent. Thank you!': 'Enviado. ¡Gracias!',
-    'Questions?': '¿Preguntas?', 'Message your agent': 'Escríbele a tu agente', 'Ask anything about your move. Your agent gets it in Vinto and the answer shows up here.': 'Pregunta lo que quieras sobre tu mudanza. Tu agente lo recibe en Vinto y la respuesta aparece aquí.',
+    'Questions?': '¿Preguntas?', 'Message your agent': 'Escríbele a tu agente', 'Ask anything about your move. Your agent gets it in Keyridge and the answer shows up here.': 'Pregunta lo que quieras sobre tu mudanza. Tu agente lo recibe en Keyridge y la respuesta aparece aquí.',
     'Type a question…': 'Escribe una pregunta…', 'Send': 'Enviar', 'The house': 'La casa', 'Key details': 'Detalles clave',
     'Your team': 'Tu equipo', 'Who’s helping you': 'Quién te está ayudando', 'Your agent': 'Tu agente', 'Home inspector': 'Inspector de vivienda', 'Insurance': 'Seguro', 'Other agent': 'Otro agente',
     'Congratulations': 'Felicidades', 'You did it.': '¡Lo lograron!', 'Welcome home.': 'Bienvenidos a casa.', 'Make a “We closed!” photo card to share with family and friends.': 'Crea una tarjeta de “¡Ya es nuestra!” para compartir con familia y amigos.', 'Share my card': 'Compartir mi tarjeta',
@@ -309,7 +309,7 @@ footer a { color: var(--gold); text-decoration: none; }
     var dates = d.dates || [], next = null;
     for (var i = 0; i < dates.length; i++) if (!dates[i].done) { next = dates[i]; break; }
     var html = '<header class="hero"><div class="wrap">' +
-      '<div class="brand"><span><img src="img/mark.png" alt="">VINTO</span><small>' + esc(d.brokerage || '') + '</small></div>' +
+      '<div class="brand"><span><img src="img/brand/keyridge-mark.svg" alt="">KEYRIDGE</span><small>' + esc(d.brokerage || '') + '</small></div>' +
       '<h1>Hi ' + esc(String(d.first || 'there').replace(/^the\s+/i, '')) + ',<br><em>here’s where things stand.</em></h1>' +
       '<div class="street">' + esc(d.street) + '</div>' +
       '<span class="stage">' + esc(d.stage || '') + '</span>';
@@ -467,7 +467,7 @@ footer a { color: var(--gold); text-decoration: none; }
     }
 
     // Message your agent (shows once the agent's account supports it)
-    html += '<section class="card" id="msgCard" style="display:none"><div class="eyebrow">Questions?</div><h2>Message your agent</h2><p class="sub">Ask anything about your move. Your agent gets it in Vinto and the answer shows up here.</p><div class="thread" id="thread"></div>' +
+    html += '<section class="card" id="msgCard" style="display:none"><div class="eyebrow">Questions?</div><h2>Message your agent</h2><p class="sub">Ask anything about your move. Your agent gets it in Keyridge and the answer shows up here.</p><div class="thread" id="thread"></div>' +
       '<form class="ask" id="askForm"><textarea id="askText" maxlength="1000" placeholder="Type a question…" aria-label="Type a question…"></textarea><button type="submit">Send</button></form></section>';
 
     // County public records (sellers only; filled in after load, hidden if there's none)
@@ -603,7 +603,7 @@ footer a { color: var(--gold); text-decoration: none; }
   function icsDate(k) { return String(k).replace(/-/g, ''); }
   function nextDay(k) { var x = parseDay(k); x.setDate(x.getDate() + 1); return x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0'); }
   function calendarFile(d) {
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vinto//Client portal//EN', 'CALSCALE:GREGORIAN'];
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Keyridge//Client portal//EN', 'CALSCALE:GREGORIAN'];
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     (d.dates || []).filter(function (x) { return !x.done && x.date; }).forEach(function (x, i) {
       lines.push('BEGIN:VEVENT', 'UID:vinto-' + icsDate(x.date) + '-' + i + '@vintorealty.com', 'DTSTAMP:' + stamp,
@@ -744,7 +744,7 @@ footer a { color: var(--gold); text-decoration: none; }
     if (agentName) { x.fillStyle = '#B9CCF0'; x.font = '500 34px Inter, Helvetica, Arial, sans-serif'; x.fillText((LANG === 'es' ? 'Gracias, ' : 'Thank you, ') + agentName, W / 2, 1150); }
     x.fillStyle = 'rgba(255,255,255,.45)'; x.font = '600 24px Inter, Helvetica, Arial, sans-serif';
     if (x.letterSpacing !== undefined) x.letterSpacing = '8px';
-    x.fillText('VINTO', W / 2, 1240);
+    x.fillText('KEYRIDGE', W / 2, 1240);
   }
 
   function wireCard(d) {
@@ -786,7 +786,7 @@ footer a { color: var(--gold); text-decoration: none; }
       rpc('client_team', { t: token }).then(function (t) { teamCache = t; }).catch(function () {});
       var ask = function (q) {
         var a = answerDeal(q, d, teamCache), box = document.getElementById('qaA');
-        // Dec 6 (W-E): what the page's own rules can't answer goes to Vinto (only this deal's confirmed facts) or, for
+        // Dec 6 (W-E): what the page's own rules can't answer goes to Keyridge (only this deal's confirmed facts) or, for
         // anything else, straight to the agent. Schools, safety and neighborhood questions always go to the agent.
         if (!a && token && d.extras && d.extras.askAi) {
           box.innerHTML = '<p class="q">' + esc(q) + '</p><p class="thinking">' + (LANG === 'es' ? 'Buscando en tu transacción…' : 'Checking your deal…') + '</p>';
@@ -928,11 +928,11 @@ footer a { color: var(--gold); text-decoration: none; }
   }
 
 
-  // A live sample with made-up data (linked from vintorealty.com). Nothing is saved.
+  // A live sample with made-up data (linked from getkeyridge.com). Nothing is saved.
   function showDemo(kind) {
     function key(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
     rpc = function (name) {
-      if (name === 'client_team') return Promise.resolve({ agent: { role: 'Your agent', name: 'Taylor Brooks', phone: '(404) 555-0123', email: 'taylor@example.com', company: 'Vinto Demo Realty' },
+      if (name === 'client_team') return Promise.resolve({ agent: { role: 'Your agent', name: 'Taylor Brooks', phone: '(404) 555-0123', email: 'taylor@example.com', company: 'Keyridge Demo Realty' },
         team: kind === 'seller' ? [{ role: 'Closing attorney', name: 'Sample closing attorney', company: 'Sample Law Group', phone: '(404) 555-0188', email: 'closings@example.com' }]
           : [{ role: 'Lender', name: 'Sample lender', company: 'Sample Mortgage Co.', phone: '(404) 555-0144', email: 'lender@example.com' }, { role: 'Closing attorney', name: 'Sample closing attorney', company: 'Sample Law Group', phone: '(404) 555-0188', email: 'closings@example.com' }, { role: 'Home inspector', name: 'Sample home inspector', company: 'Sample Home Inspections', phone: '(404) 555-0102', email: '' }] });
       if (name === 'client_messages_for') return Promise.resolve([
@@ -946,7 +946,7 @@ footer a { color: var(--gold); text-decoration: none; }
     var touring = kind === 'touring';
     var d = {
       street: seller ? '48 Magnolia Ct' : '123 Sample Lane', stage: seller ? 'Active' : 'Under contract',
-      first: seller ? 'Jordan' : 'Maya', role: seller ? 'Seller' : 'Buyer', brokerage: 'Vinto Demo Realty', closing: seller ? null : key(25),
+      first: seller ? 'Jordan' : 'Maya', role: seller ? 'Seller' : 'Buyer', brokerage: 'Keyridge Demo Realty', closing: seller ? null : key(25),
       dates: seller ? [{ label: 'Listing photos', date: key(-6), done: true }, { label: 'Listing goes live', date: key(-2), done: true }, { label: 'Open house', date: key(4), done: false }]
         : [{ label: 'Binding agreement', date: key(-9), done: true }, { label: 'Earnest money due', date: key(-6), done: true }, { label: 'Due diligence ends', date: key(2), done: false }, { label: 'Appraisal', date: key(11), done: false }, { label: 'Financing contingency', date: key(14), done: false }, { label: 'Final walkthrough', date: key(24), done: false }, { label: 'Closing', date: key(25), done: false }],
       items: seller ? [{ id: 'a', label: 'Sign the seller’s disclosure', done: true }, { id: 'b', label: 'Share HOA contact info and documents', done: false, due: key(3) }, { id: 'c', label: 'Fill in your home handoff guide below', done: false }]
@@ -975,7 +975,7 @@ footer a { color: var(--gold); text-decoration: none; }
     render(d);
     var b = document.createElement('div');
     b.className = 'demo-bar';
-    b.innerHTML = 'Sample portal with made-up data. <a href="#demo=' + (seller ? 'buyer' : 'seller') + '" onclick="setTimeout(function(){location.reload()},0)">See the ' + (seller ? 'buyer' : 'seller') + ' view</a> · <a href="https://vintorealty.com/#pricing">Get Vinto</a>';
+    b.innerHTML = 'Sample portal with made-up data. <a href="#demo=' + (seller ? 'buyer' : 'seller') + '" onclick="setTimeout(function(){location.reload()},0)">See the ' + (seller ? 'buyer' : 'seller') + ' view</a> · <a href="https://getkeyridge.com/#pricing">Get Keyridge</a>';
     document.body.insertBefore(b, document.body.firstChild);
   }
 
@@ -983,7 +983,7 @@ footer a { color: var(--gold); text-decoration: none; }
     rpc('home_guide', { g: guideToken }).then(function (d) {
       if (!d) { app.innerHTML = '<div class="center">This guide isn’t available. Ask your agent for a new link.</div>'; return; }
       var a = d.answers || {};
-      var html = '<header class="hero"><div class="wrap"><div class="brand"><span><img src="img/mark.png" alt="">VINTO</span><small>' + esc(d.brokerage || '') + '</small></div>' +
+      var html = '<header class="hero"><div class="wrap"><div class="brand"><span><img src="img/brand/keyridge-mark.svg" alt="">KEYRIDGE</span><small>' + esc(d.brokerage || '') + '</small></div>' +
         '<h1>Welcome home to<br><em>' + esc(d.street) + '</em></h1><div class="street">Everything the previous owners wanted you to know.</div></div></header><main><div class="wrap"><section class="card">';
       var any = false;
       GUIDE.forEach(function (q) { if (a[q[0]]) { any = true; html += '<div class="gsec"><h3>' + esc(q[1]) + '</h3><p>' + esc(a[q[0]]) + '</p></div>'; } });
@@ -1001,9 +1001,9 @@ footer a { color: var(--gold); text-decoration: none; }
   load();
 })();
 </script>
-<p class="privacy-link" style="display:block;text-align:center;font-size:14px;opacity:.85;margin:24px auto 16px;color:inherit"><a href="https://vintorealty.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://vintorealty.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
-<script src="portal-home.js?v=1210c" defer></script>
-<script src="portal-journey.js?v=1210c" defer></script>
-<script src="portal-i18n.js?v=1210c" defer></script><script src="portal-packets.js?v=1210c" defer></script>
+<p class="privacy-link" style="display:block;text-align:center;font-size:14px;opacity:.85;margin:24px auto 16px;color:inherit"><a href="https://getkeyridge.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://getkeyridge.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
+<script src="portal-home.js?v=1210k" defer></script>
+<script src="portal-journey.js?v=1210k" defer></script>
+<script src="portal-i18n.js?v=1210k" defer></script><script src="portal-packets.js?v=1210k" defer></script>
 </body>
 </html>
