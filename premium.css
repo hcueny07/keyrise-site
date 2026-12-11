@@ -71,7 +71,7 @@
 /* Client portal section */
 
 /* Logo mark in navy (the gold V tinted to #12234A) */
-.brand img,.foot img[src*="mark"],footer img[src*="mark"]{filter:brightness(0) saturate(100%) invert(12%) sepia(32%) saturate(3300%) hue-rotate(210deg) brightness(92%) contrast(98%)}
+/* logo is the navy tile with the gold V since Dec 11: no tint */
 .brand span{color:#12234A}
 
 /* Black buttons and bars become navy */
