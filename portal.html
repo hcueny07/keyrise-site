@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root {
-  --obsidian: #070B0A; --ink: #0E1513; --ivory: #F4F3EF; --paper: #FFFFFF; --line: #E6E3DA; --line2: #EEEBE4;
+  --obsidian: #0B1631; --ink: #0E1513; --ivory: #F4F3EF; --paper: #FFFFFF; --line: #E6E3DA; --line2: #EEEBE4;
   --muted: #55595A; --faint: #5F6364; --gold: #1F3D7A; --champagne: #B9CCF0; --champagne-2: #DCE6F8;
   --green: #2F8F6B; --red: #B42318; --cream: #F1F4FA;
   --sans: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif; --serif: "Instrument Serif", Georgia, serif;
@@ -110,7 +110,7 @@ h2 { font-size: 21px; letter-spacing: -0.02em; font-weight: 600; margin: 6px 0 0
 .stat { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; }
 .stat b { font-size: 34px; font-weight: 600; letter-spacing: -0.04em; }
 /* Dec 5: the listing's numbers on the seller's link (black strip, gold serif numbers, like the app). */
-.nums { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; background: radial-gradient(120% 90% at 100% 0%, #1B3268 0%, #0E0E0E 55%); border-radius: 20px; padding: 16px 4px; color: #fff; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; background: radial-gradient(120% 90% at 100% 0%, #24407A 0%,#12234A 45%,#0B1631 100%); border-radius: 20px; padding: 16px 4px; color: #fff; }
 .nums div { text-align: center; padding: 0 4px; }
 .nums div + div { border-left: 1px solid rgba(255,255,255,.14); }
 .nums b { display: block; font: 400 32px/1 "Instrument Serif", Georgia, serif; color: #B9CCF0; }
@@ -141,13 +141,13 @@ h2 { font-size: 21px; letter-spacing: -0.02em; font-weight: 600; margin: 6px 0 0
 .shield { border: 1.5px solid #E7B9B3; }
 .shieldsteps { margin: 12px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.55; }
 .shieldsteps li { margin-bottom: 6px; }
-.pin { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: #0E0E0E; color: #F4F1EA; font-size: 15px; line-height: 1.5; }
+.pin { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background:#12234A; color: #F4F1EA; font-size: 15px; line-height: 1.5; }
 .pin b { color: #B9CCF0; }
 .req { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line2); }
 .req .lbl { font-weight: 500; }
 .req.on .lbl { color: var(--faint, #5F6364); text-decoration: line-through; text-decoration-color: #3D64B0; }
 .req .got { font-size: 14.5px; font-weight: 600; color: #2E7D57; white-space: nowrap; }
-.upbtn { flex: none; display: inline-block; padding: 8px 16px; border-radius: 999px; background: #0E0E0E; color: #B9CCF0; font-weight: 600; font-size: 15.5px; cursor: pointer; }
+.upbtn { flex: none; display: inline-block; padding: 8px 16px; border-radius: 999px; background:#12234A; color: #B9CCF0; font-weight: 600; font-size: 15.5px; cursor: pointer; }
 .upbtn input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .reqMsg { font-size: 14.5px; }
 .pu { display: grid; grid-template-columns: minmax(0, 8em) minmax(0, 1fr); gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line2); }
@@ -172,8 +172,8 @@ footer a { color: var(--gold); text-decoration: none; }
 .gsec p { margin: 6px 0 0; white-space: pre-wrap; }
 @media (max-width: 420px) { h1 { font-size: 30px; } .facts { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="light.css?v=1210c">
-<link rel="stylesheet" href="premium.css?v=1210c">
+<link rel="stylesheet" href="light.css?v=1211a">
+<link rel="stylesheet" href="premium.css?v=1211a">
 </head>
 <body>
 <div id="app"><div class="center">Loading your portal…</div></div>
@@ -719,7 +719,7 @@ footer a { color: var(--gold); text-decoration: none; }
   function drawCard(d, agentName) {
     var c = document.getElementById('closedCard'); if (!c || !c.getContext) return;
     var x = c.getContext('2d'), W = c.width, H = c.height;
-    var g = x.createRadialGradient(W * 0.8, 0, 50, W * 0.8, 0, H); g.addColorStop(0, '#1B3268'); g.addColorStop(0.6, '#070B0A'); g.addColorStop(1, '#070B0A');
+    var g = x.createRadialGradient(W * 0.8, 0, 50, W * 0.8, 0, H); g.addColorStop(0, '#24407A'); g.addColorStop(0.6, '#12234A'); g.addColorStop(1, '#0B1631');
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     // confetti
     var seed = 7; function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -1002,8 +1002,8 @@ footer a { color: var(--gold); text-decoration: none; }
 })();
 </script>
 <p class="privacy-link" style="display:block;text-align:center;font-size:14px;opacity:.85;margin:24px auto 16px;color:inherit"><a href="https://vintorealty.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://vintorealty.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
-<script src="portal-home.js?v=1210c" defer></script>
-<script src="portal-journey.js?v=1210c" defer></script>
-<script src="portal-i18n.js?v=1210c" defer></script><script src="portal-packets.js?v=1210c" defer></script>
+<script src="portal-home.js?v=1211a" defer></script>
+<script src="portal-journey.js?v=1211a" defer></script>
+<script src="portal-i18n.js?v=1211a" defer></script><script src="portal-packets.js?v=1211a" defer></script>
 </body>
 </html>
