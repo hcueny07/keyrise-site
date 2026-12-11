@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0E1513;--obsidian:#070B0A;--champagne:#D6BD86;--champagne-2:#F0DEB4;--gold:#9C7B3C;--ivory:#F4F3EF;--line:#E6E3DA;--muted:#55595A;--muted-d:rgba(255,255,255,.64);--edge:rgba(214,189,134,.18);--edge-s:rgba(255,255,255,.08);--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif}
+:root{--ink:#0E1513;--obsidian:#070B0A;--champagne:#B9CCF0;--champagne-2:#DCE6F8;--gold:#1F3D7A;--ivory:#F4F3EF;--line:#E6E3DA;--muted:#55595A;--muted-d:rgba(255,255,255,.64);--edge:rgba(143,176,234,.18);--edge-s:rgba(255,255,255,.08);--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block;max-width:100%}p{margin:0}button{font-family:inherit}
@@ -38,7 +38,7 @@ section{padding:100px 0}
 .btn-gold{background:linear-gradient(180deg,var(--champagne-2),var(--champagne));color:var(--obsidian)!important}
 .btn-glass{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
 .hero{position:relative;overflow:hidden;padding:0 0 90px}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 80% 0%,rgba(214,189,134,.2),transparent 60%),radial-gradient(700px 500px at 0% 30%,rgba(47,98,80,.4),transparent 60%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 80% 0%,rgba(143,176,234,.2),transparent 60%),radial-gradient(700px 500px at 0% 30%,rgba(47,98,80,.4),transparent 60%)}
 .hero>*{position:relative}
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:56px}
 .lede{margin-top:22px;font-size:19px;color:var(--muted-d);max-width:520px}
@@ -53,7 +53,7 @@ section{padding:100px 0}
 .frow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .file h4{margin:0;font-size:16px;font-weight:600}.file small{color:var(--muted);font-size:13px}
 .pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
-.pill.ok{background:#E3F1EA;color:#1F6B4E}.pill.no{background:#FBE9E7;color:#8A2626}.pill.done{background:#F4EDDF;color:#7A5F2B}
+.pill.ok{background:#E3F1EA;color:#1F6B4E}.pill.no{background:#FBE9E7;color:#8A2626}.pill.done{background:#F4EDDF;color:#1F3D7A}
 .docs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .docs span{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--ivory);border:1px solid var(--line)}
 .docs span.miss{background:#FBE9E7;border-color:#F3C9C4;color:#8A2626}
@@ -89,9 +89,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 body{font-size:18px;line-height:1.7}
 p,li{max-width:65ch}
 .dark,.hero,.top,header.top{background-color:#111615}
-.hero{background-image:radial-gradient(800px 500px at 85% 0%,rgba(214,189,134,.2),transparent 62%),radial-gradient(700px 500px at 0% 90%,rgba(61,169,255,.15),transparent 65%)}
+.hero{background-image:radial-gradient(800px 500px at 85% 0%,rgba(143,176,234,.2),transparent 62%),radial-gradient(700px 500px at 0% 90%,rgba(61,169,255,.15),transparent 65%)}
 .nav a:not(.btn){color:#D3D7D8!important}.nav a:not(.btn):hover{background:var(--blue-soft);color:#fff!important}
-.nav a.btn-gold,.nav a.btn-gold:hover{color:#070B0A;background:linear-gradient(180deg,#F0DEB4,#D6BD86)}
+.nav a.btn-gold,.nav a.btn-gold:hover{color:#070B0A;background:linear-gradient(180deg,#DCE6F8,#B9CCF0)}
 :focus-visible{outline:3px solid var(--blue)!important;outline-offset:3px}
 .btn{transition:transform .15s,box-shadow .2s,border-color .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -104,6 +104,7 @@ p,li{max-width:65ch}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.scroll-progress{display:none}}
 </style>
 <link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="premium.css">
 </head>
 <body>
 <section class="dark hero">

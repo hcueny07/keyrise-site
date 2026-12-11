@@ -2,9 +2,9 @@
    the home page (which carries the same look inline): warm white page #FBFAF7, white cards with soft shadows,
    Instrument Serif headlines with an italic gold word, small tracked labels, and the old dark bands turned into
    black feature cards with gold. Bright blue only for focus/motion (#3DA9FF) and text links (#0B6BD3). */
-:root{--k-page:#FBFAF7;--k-ink:#0D0D0D;--k-ink2:#5B5750;--k-ink3:#76716A;--k-label:#71685A;--k-gold:#86672A;--k-gold-hi:#E3C47A;--k-gold-a:#EDD49A;--k-gold-b:#C9A24B;--k-cream:#F6F1E6;--k-line:#F0EDE6;--k-line2:#E6E0D3;--k-blue:#3DA9FF;--k-link:#0B6BD3;
-  --k-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06);--k-black:radial-gradient(120% 90% at 100% 0%,#2a2418 0%,#0E0E0E 55%);--k-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --blue:#3DA9FF;--muted:#5B5750;--muted-d:#5B5750;--muted-dark:#5B5750;--ivory:#FBFAF7;--line:#E6E0D3;--gold:#86672A}
+:root{--k-page:#FBFAF7;--k-ink:#0D0D0D;--k-ink2:#5B5750;--k-ink3:#76716A;--k-label:#71685A;--k-gold:#1F3D7A;--k-gold-hi:#B9CCF0;--k-gold-a:#C9D8F4;--k-gold-b:#3D64B0;--k-cream:#F6F1E6;--k-line:#F0EDE6;--k-line2:#E6E0D3;--k-blue:#3DA9FF;--k-link:#0B6BD3;
+  --k-shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06);--k-black:radial-gradient(120% 90% at 100% 0%,#1B3268 0%,#0E0E0E 55%);--k-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --blue:#3DA9FF;--muted:#5B5750;--muted-d:#5B5750;--muted-dark:#5B5750;--ivory:#FBFAF7;--line:#E6E0D3;--gold:#1F3D7A}
 html body{background:var(--k-page);color:var(--k-ink)}
 :focus-visible{outline:3px solid var(--k-blue)!important;outline-offset:3px}
 
@@ -21,7 +21,7 @@ em.s,em.serif,h1 em,h2 em,.dark em.s{font-family:var(--k-serif)!important;font-s
 
 /* Page header + hero: warm white */
 .hero,.dark.hero,header.top,.top,.page .top{background:var(--k-page)!important;color:var(--k-ink)!important}
-.hero{background-image:radial-gradient(640px 360px at 88% 0%,rgba(201,162,75,.12),transparent 65%)!important}
+.hero{background-image:radial-gradient(640px 360px at 88% 0%,rgba(61,100,176,.12),transparent 65%)!important}
 .hero::before,.hero::after,.hero-shade{display:none!important}
 .page .top,header.top{border-bottom:1px solid var(--k-line2)!important}
 .page .top{background:rgba(251,250,247,.92)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -44,8 +44,8 @@ section.dark:not(.hero) a:not(.btn){color:var(--k-gold-hi)!important}
 .box li::before{color:var(--k-gold-hi)!important}
 
 /* Buttons: gold inside black cards, black on the page */
-.btn-gold,.nav a.btn-gold,a.btn-gold{background:#0E0E0E!important;color:#fff!important;border-color:#0E0E0E!important;box-shadow:0 14px 30px -16px rgba(14,14,14,.6)!important}
-section.dark:not(.hero) .btn-gold,.out .btn,.k-gold{background:linear-gradient(180deg,var(--k-gold-a),var(--k-gold-b))!important;color:#14110A!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -14px rgba(201,162,75,.6)!important}
+.btn-gold,.nav a.btn-gold,a.btn-gold{background:#12234A!important;color:#fff!important;border-color:#12234A!important;box-shadow:0 14px 30px -16px rgba(18,35,74,.55)!important}
+section.dark:not(.hero) .btn-gold,.out .btn,.k-gold{background:linear-gradient(180deg,var(--k-gold-a),var(--k-gold-b))!important;color:#0B1631!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -14px rgba(61,100,176,.6)!important}
 .btn-glass,.btn-line{background:#fff!important;color:var(--k-ink)!important;border:0!important;box-shadow:var(--k-shadow)!important}
 section.dark:not(.hero) .btn-glass{background:rgba(255,255,255,.06)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important}
 a.btn:not(.btn-glass):not(.btn-line):not(.btn-gold){background:#0E0E0E;color:#fff}
@@ -92,7 +92,7 @@ input[type=range]{accent-color:var(--k-gold-b)}
 .fine{color:var(--k-ink3)!important}
 
 /* Client pages (portal, agent page, open house, partner, party) */
-header:not(.top),.party-hero,body>.hero{background:radial-gradient(560px 300px at 90% 0%,rgba(201,162,75,.12),transparent 65%),var(--k-page)!important;color:var(--k-ink)!important;border-bottom:1px solid var(--k-line2)}
+header:not(.top),.party-hero,body>.hero{background:radial-gradient(560px 300px at 90% 0%,rgba(61,100,176,.12),transparent 65%),var(--k-page)!important;color:var(--k-ink)!important;border-bottom:1px solid var(--k-line2)}
 header .brand,header .eyebrow,header .title,.hero .brand{color:var(--k-label)!important}
 header .host,header .bio,.hero .street,header.hero .street,header.hero .count span,header .meta{color:var(--k-ink2)!important}
 header.hero .brand small{color:var(--k-ink3)!important}
@@ -106,7 +106,7 @@ header .lang{border-color:var(--k-line2)!important;color:var(--k-ink)!important}
 button.btn,.btn{color:#fff}
 .seg button.on{color:#fff!important}
 .tag{background:#0E0E0E!important;color:var(--k-gold-hi)!important}
-.tag.sold{background:var(--k-cream)!important;color:#8A6A1F!important}
+.tag.sold{background:var(--k-cream)!important;color:#1F3D7A!important}
 .home .price{font-family:var(--k-serif);font-weight:400!important;font-size:24px!important;color:var(--k-gold)!important}
 .scroll-progress{box-shadow:none!important;background:linear-gradient(90deg,var(--k-gold-b),var(--k-blue))!important}
 /* Savings calculator header sits inside the page column: no band */

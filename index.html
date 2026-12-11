@@ -32,9 +32,9 @@
    tracked labels, big serif gold numerals in black strips. Bright blue only for the story thread and motion
    (#3DA9FF) and text links (#0B6BD3). The page tells one deal as a story; the phone on the right changes screen as
    you scroll. The phone screens are drawn in the same Black Card language (sample data only). */
-:root{--page:#FBFAF7;--card:#FFFFFF;--ink:#0D0D0D;--ink2:#5B5750;--ink3:#76716A;--label:#71685A;--gold:#86672A;--gold-hi:#E3C47A;--gold-a:#EDD49A;--gold-b:#C9A24B;--cream:#F6F1E6;--line:#F0EDE6;--line2:#E6E0D3;--blue:#3DA9FF;--link:#0B6BD3;
+:root{--page:#FBFAF7;--card:#FFFFFF;--ink:#0D0D0D;--ink2:#5B5750;--ink3:#76716A;--label:#71685A;--gold:#1F3D7A;--gold-hi:#B9CCF0;--gold-a:#C9D8F4;--gold-b:#3D64B0;--cream:#F6F1E6;--line:#F0EDE6;--line2:#E6E0D3;--blue:#3DA9FF;--link:#0B6BD3;
   --shadow:0 1px 2px rgba(20,16,8,.04),0 10px 30px rgba(20,16,8,.06);--shadow-lg:0 1px 2px rgba(20,16,8,.05),0 30px 60px -20px rgba(20,16,8,.18);
-  --black:radial-gradient(120% 90% at 100% 0%,#2a2418 0%,#0E0E0E 55%);
+  --black:radial-gradient(120% 90% at 100% 0%,#1B3268 0%,#0E0E0E 55%);
   --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--page);color:var(--ink);font:18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -50,7 +50,7 @@ section{padding:84px 0}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:16px;font:600 17px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:0;white-space:nowrap;transition:transform .15s,box-shadow .2s,filter .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn-gold{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:#14110A!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -14px rgba(201,162,75,.65)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-a),var(--gold-b));color:#14110A!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -14px rgba(61,100,176,.65)}
 .btn-gold:hover{filter:brightness(1.04)}
 .btn-black{background:#0E0E0E;color:#fff!important;box-shadow:0 14px 30px -16px rgba(14,14,14,.6)}
 .btn-white{background:var(--card);color:var(--ink)!important;box-shadow:var(--shadow)}
@@ -78,9 +78,9 @@ section{padding:84px 0}
 .hacts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:44px}
 .hfine{margin-top:16px;color:var(--ink2,#5B5750);font-size:16px;letter-spacing:.01em}
 .hero h1{margin-top:6px;max-width:15ch;font:800 clamp(44px,7.4vw,100px)/.98 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.045em;color:#0D0D0D}
-.hero h1 .hl{color:var(--k-gold,#86672A)}
+.hero h1 .hl{color:var(--k-gold,#1F3D7A)}
 .dl-mobile{display:none}@media (max-width:620px){.dl-mobile:not([hidden]){display:inline-flex}}
-.hero .sub .pop{font-weight:800;color:#0D0D0D;letter-spacing:-.025em;background:linear-gradient(transparent 62%,rgba(214,189,134,.55) 62%);padding:0 .08em;white-space:nowrap}
+.hero .sub .pop{font-weight:800;color:#0D0D0D;letter-spacing:-.025em;background:linear-gradient(transparent 62%,rgba(143,176,234,.55) 62%);padding:0 .08em;white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero .sub{margin-top:22px;max-width:none;color:var(--ink2);font:500 clamp(19px,1.9vw,26px)/1.35 Inter,system-ui,sans-serif;letter-spacing:-.015em}
 .hero .watch{margin-top:30px}
@@ -138,7 +138,7 @@ section{padding:84px 0}
 .stick .plabel{margin-bottom:22px}
 .stick .plabel b{color:var(--ink)}
 .phone{position:relative;width:300px;border-radius:50px;box-shadow:0 0 0 10px #0b0b0c,0 0 0 11px #3a3a3a,0 50px 90px -30px rgba(20,16,8,.45)}
-.glow{position:absolute;inset:-80px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(201,162,75,.2),rgba(61,169,255,.06) 65%,transparent)}
+.glow{position:absolute;inset:-80px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(61,100,176,.2),rgba(61,169,255,.06) 65%,transparent)}
 .scr{position:relative;border-radius:50px;overflow:hidden;background:var(--page);aspect-ratio:390/844;container-type:inline-size}
 .scr>*{position:absolute;inset:0;width:100%;height:100%}
 .scr .s{opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -242,7 +242,7 @@ section{padding:84px 0}
 .incl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px}
 .incl li{display:flex;gap:10px;align-items:center}
 .incl li i{width:22px;height:22px;border-radius:50%;background:var(--k-cream,#F6F1E6);display:grid;place-items:center;margin-top:1px}
-.incl li i::before{content:"";width:9px;height:5px;border-left:2px solid var(--k-gold,#86672A);border-bottom:2px solid var(--k-gold,#86672A);transform:translateY(-1px) rotate(-45deg)}
+.incl li i::before{content:"";width:9px;height:5px;border-left:2px solid var(--k-gold,#1F3D7A);border-bottom:2px solid var(--k-gold,#1F3D7A);transform:translateY(-1px) rotate(-45deg)}
 .incl li b{display:block;font:600 16px/1.35 Inter,system-ui,sans-serif;color:var(--k-ink,#0D0D0D)}
 .incl li span{display:block;font:400 14.5px/1.45 Inter,system-ui,sans-serif;color:var(--k-ink2,#5B5750);margin-top:3px}
 @media (max-width:900px){.incl ul{grid-template-columns:1fr 1fr}}
@@ -405,6 +405,23 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:var(--ink);text-d
   </div>
 </section>
 
+<section class="pportal" id="clients" aria-label="The client portal">
+  <div class="wrap pportal-in">
+    <div class="pportal-shot reveal"><img src="img/shots/portal.jpg" width="780" height="1694" loading="lazy" alt="A buyer's private Vinto page: 25 days to closing and what happens next, with sample data"></div>
+    <div class="pportal-copy reveal">
+      <p class="label">For your clients</p>
+      <h2>Every client gets <span>a private page.</span></h2>
+      <p class="sub">One link for each buyer and seller. No app and no password. They see where things stand, what happens next and how many days until closing, so they call you less and trust you more.</p>
+      <ul class="pportal-list">
+        <li>What happens next, in plain words</li>
+        <li>Closing countdown and checklist</li>
+        <li>A wire-fraud warning before closing</li>
+        <li>Prices and commission are never shown</li>
+      </ul>
+      <div class="pportal-acts"><a class="btn btn-gold" href="portal.html#demo=buyer">See a sample client page</a></div>
+    </div>
+  </div>
+</section>
 <section class="pband" aria-label="Closing day">
   <div class="pband-img" style="background-image:url(img/photo/keys.jpg)" aria-hidden="true"></div>
   <div class="wrap pband-in">

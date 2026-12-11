@@ -34,7 +34,7 @@
     '[data-portal-on][hidden],[data-portal-off][hidden],[data-appstore-on][hidden]{display:none!important}' +
     '.vs-signin.vs-off{display:none!important}' +
     '.vs-signin{font:600 15px/1 Inter,system-ui,sans-serif;color:#0D0D0D;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,16,8,.14);background:#fff;white-space:nowrap;margin-right:10px;display:inline-flex!important;align-items:center;gap:6px;flex:none}' +
-    '.vs-signin:hover{border-color:#C9A24B}.vs-signin:focus-visible{outline:2px solid #3DA9FF;outline-offset:2px}' +
+    '.vs-signin:hover{border-color:#3D64B0}.vs-signin:focus-visible{outline:2px solid #3DA9FF;outline-offset:2px}' +
     '.vs-foot{display:flex;flex-wrap:wrap;gap:6px 18px}.vs-foot a{color:inherit}' +
     '@media (max-width:420px){.vs-signin{padding:9px 12px;font-size:13px;margin-right:6px}}' +
     // Small phones: Sign in stays in the header (existing agents need it, Hudson Dec 10), just more compact.
