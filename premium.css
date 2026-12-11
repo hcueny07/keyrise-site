@@ -123,3 +123,29 @@ html,body{overflow-x:clip}
 .ph-h1 span span{display:block}
 @keyframes phShine{0%{background-position:100% 0}38%,100%{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){.ph-h1 .ph-shine{display:none}}
+
+/* ---- Phone fixes (Dec 10, Hudson: "rly bad on my phone") ---- */
+/* Headline: the light sweep runs only on computers; phones get the crisp 3D letters with a lighter edge */
+@media (max-width:900px){
+  .ph-h1 .ph-shine{display:none}
+  .ph-h1 .ph-base{text-shadow:0 1px 0 #dfe6f2,0 2px 0 #b7c3da,0 3px 0 #8797ba,0 4px 1px rgba(10,20,45,.35),0 8px 18px rgba(0,0,0,.45)}
+}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.ph-h1 .ph-shine{display:none}}
+/* Plan list: check marks line up in one neat column */
+@media (max-width:700px){
+  .incl ul{justify-items:start;width:max-content;max-width:100%;margin:0 auto}
+  .incl li{justify-content:flex-start}
+}
+/* Client portal phones stay on screen */
+@media (max-width:560px){
+  .pp-phones{height:430px;max-width:340px;margin:0 auto}
+  .pp-phones img{width:178px;border-width:6px;border-radius:28px}
+  .pp-front{left:2%;top:36px}
+  .pp-back{right:2%}
+  .pp-tag-b{left:0;bottom:14px}
+  .pp-tag-s{right:0;top:10px}
+}
+@media (max-width:700px){
+  .phero::after{background:linear-gradient(180deg,rgba(6,12,26,.55) 0%,rgba(6,12,26,.42) 35%,rgba(6,12,26,.5) 65%,rgba(6,12,26,.85) 100%)}
+  .phero h1{font-size:clamp(40px,11.2vw,56px);max-width:none}
+}
