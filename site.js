@@ -173,7 +173,7 @@
       '#vs-consent p{margin:0;flex:1 1 260px;color:#0D0D0D}#vs-consent a{color:#0B6BD3;text-decoration:underline;white-space:nowrap}' +
       '#vs-consent .vs-c-btns{display:flex;gap:8px;margin-left:auto}' +
       '#vs-consent button{font:600 14px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid rgba(20,16,8,.18);background:#fff;color:#0D0D0D}' +
-      '#vs-consent button.vs-c-yes{background:#0D0D0D;border-color:#0D0D0D;color:#fff}' +
+      '#vs-consent button.vs-c-yes{background:#12234A;border-color:#12234A;color:#fff}' +
       '#vs-consent button:focus-visible,#vs-consent a:focus-visible{outline:2px solid #3DA9FF;outline-offset:2px}' +
       '@media print{#vs-consent{display:none}}';
     document.head.appendChild(cc);

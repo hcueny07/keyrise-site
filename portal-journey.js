@@ -56,7 +56,7 @@
     var st = document.createElement('style');
     st.id = 'journeyStyle';
     st.textContent = '#journeyCard h2{line-height:1.08}#journeyCard .jbar{display:flex;gap:4px;margin:14px 0 4px}#journeyCard .jbar i{flex:1;height:6px;border-radius:3px;background:#E6E3DA}' +
-      '#journeyCard .jbar i.done{background:#0E1513}#journeyCard .jbar i.now{background:#3D64B0;box-shadow:0 0 8px rgba(61,100,176,.6)}' +
+      '#journeyCard .jbar i.done{background:#12234A}#journeyCard .jbar i.now{background:#3D64B0;box-shadow:0 0 8px rgba(61,100,176,.6)}' +
       '#journeyCard .jall{margin-top:10px}#journeyCard .jall summary{cursor:pointer;color:var(--gold,#1F3D7A);font-weight:600}' +
       '#journeyCard .jall ol{margin:10px 0 0;padding-left:20px}#journeyCard .jall li{margin:8px 0}#journeyCard .jall li span{display:block;color:var(--muted,#55595A);font-size:14px}' +
       '#journeyCard .jall li.done b{color:var(--muted,#55595A)}#journeyCard .jall li.now b{color:var(--gold,#1F3D7A)}';
