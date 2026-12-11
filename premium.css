@@ -69,19 +69,6 @@
 .lv-count b{color:#B9CCF0!important}
 
 /* Client portal section */
-.pportal{padding:130px 0;background:#FBFAF7}
-.pportal-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
-.pportal-shot{justify-self:center;position:relative}
-.pportal-shot::before{content:"";position:absolute;inset:-40px -60px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,61,122,.14),transparent);z-index:0}
-.pportal-shot img{position:relative;z-index:1;display:block;width:330px;height:auto;border-radius:46px;border:10px solid #0D0D0D;background:#0D0D0D;box-shadow:0 40px 80px rgba(18,35,74,.25);transform:rotate(-2.5deg)}
-.pportal-copy h2{margin:14px 0 0;font:800 clamp(38px,4.6vw,64px)/1 Inter,system-ui,sans-serif;letter-spacing:-.045em;color:#0D0D0D;max-width:13ch}
-.pportal-copy h2 span{color:var(--navy)}
-.pportal-copy .sub{margin-top:22px;max-width:52ch;font-size:19px;line-height:1.55;color:#4A4F57}
-.pportal-list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
-.pportal-list li{position:relative;padding-left:34px;font:600 17px/1.4 Inter,system-ui,sans-serif;color:#0D0D0D}
-.pportal-list li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
-.pportal-acts{margin-top:36px}
-@media (max-width:900px){.pportal{padding:90px 0}.pportal-in{grid-template-columns:1fr;gap:50px;text-align:center}.pportal-copy h2,.pportal-copy .sub{margin-left:auto;margin-right:auto}.pportal-list{justify-items:center}.pportal-shot img{width:280px}}
 
 /* Logo mark in navy (the gold V tinted to #12234A) */
 .brand img,.foot img[src*="mark"],footer img[src*="mark"]{filter:brightness(0) saturate(100%) invert(12%) sepia(32%) saturate(3300%) hue-rotate(210deg) brightness(92%) contrast(98%)}
@@ -91,4 +78,40 @@
 .btn-black{background:var(--navy)!important}
 .mbar{background:var(--navy)!important}
 .mbar .btn-gold{background:#fff!important;color:var(--navy)!important}
-.pportal-copy h2 span{display:block}
+
+/* Client portal section */
+.pportal{padding:130px 0 110px;background:linear-gradient(180deg,#FBFAF7 0%,#EEF2F9 100%)}
+.pp-head{text-align:center;max-width:760px;margin:0 auto}
+.pp-head h2{margin:14px 0 0;font:800 clamp(40px,5vw,68px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.045em;color:#0D0D0D}
+.pp-head h2 span{color:var(--navy);display:block}
+.pp-head .sub{margin:22px auto 0;max-width:56ch;font-size:19px;line-height:1.55;color:#4A4F57}
+.pportal-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center;margin-top:70px}
+.pp-phones{position:relative;height:640px;justify-self:center;width:100%;max-width:480px}
+.pp-phones::before{content:"";position:absolute;inset:0 -40px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,61,122,.18),transparent)}
+.pp-phones img{position:absolute;display:block;width:270px;height:auto;border-radius:40px;border:9px solid #0D0D0D;background:#0D0D0D}
+.pp-back{right:4%;top:0;transform:rotate(5deg);box-shadow:0 30px 60px rgba(18,35,74,.22);opacity:.96}
+.pp-front{left:4%;top:50px;transform:rotate(-4deg);box-shadow:0 44px 90px rgba(18,35,74,.32);z-index:2}
+.pp-tag{position:absolute;z-index:3;padding:7px 14px;border-radius:999px;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 24px rgba(18,35,74,.25)}
+.pp-tag-b{left:0;bottom:40px;background:var(--navy);color:#fff}
+.pp-tag-s{right:0;top:24px;background:#fff;color:var(--navy)}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pp-item{display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(18,35,74,.04),0 14px 34px -18px rgba(18,35,74,.25)}
+.pp-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:#fff}
+.pp-ic svg{width:21px;height:21px}
+.pp-item h3{margin:2px 0 6px;font:700 16.5px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#0D0D0D}
+.pp-item p{margin:0;font-size:14.5px;line-height:1.5;color:#55595A}
+.pp-acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+.pp-ghost{background:#fff;color:var(--navy)!important;border:1px solid rgba(18,35,74,.18)}
+.pp-note{text-align:center;margin:16px 0 0;font-size:13.5px;color:#76716A}
+@media (max-width:980px){.pportal{padding:90px 0}.pportal-in{grid-template-columns:1fr;gap:40px;margin-top:44px}.pp-phones{height:540px;max-width:400px}.pp-phones img{width:225px}.pp-front{top:44px}}
+@media (max-width:560px){.pp-grid{grid-template-columns:1fr}.pp-phones{height:470px}.pp-phones img{width:195px;border-width:7px;border-radius:32px}.pp-tag-b{bottom:20px}}
+.links a{white-space:nowrap}
+.pp-phones{max-width:520px}
+.pp-front{left:0}
+.pp-back{right:0}
+/* Room for the Client portal link without losing Download */
+@media (min-width:1100px){header.top .bar{width:min(1140px,calc(100% - 24px))}}
+.links a{padding:9px 11px}
+.links a::after{left:11px;right:11px}
+.phero{overflow:hidden}
+html,body{overflow-x:clip}

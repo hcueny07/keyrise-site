@@ -48,8 +48,8 @@
   // Highways
   function highway(a, b, c, e) {
     w.beginPath(); w.moveTo(a[0], a[1]); w.bezierCurveTo(b[0], b[1], c[0], c[1], e[0], e[1]);
-    w.strokeStyle = 'rgba(214,189,134,.10)'; w.lineWidth = 7; w.stroke();
-    w.strokeStyle = 'rgba(214,189,134,.5)'; w.lineWidth = 1.8; w.stroke();
+    w.strokeStyle = 'rgba(143,176,234,.10)'; w.lineWidth = 7; w.stroke();
+    w.strokeStyle = 'rgba(143,176,234,.5)'; w.lineWidth = 1.8; w.stroke();
   }
   highway([-50, 300], [700, 380], [1500, 120], [W + 50, 260]);
   highway([300, -50], [500, 600], [900, 1100], [700, H + 50]);
@@ -57,8 +57,8 @@
   highway([1800, -50], [1600, 500], [2100, 1000], [1900, H + 50]);
   // Perimeter loop
   w.beginPath(); w.ellipse(W / 2, H / 2, 900, 560, -0.12, 0, Math.PI * 2);
-  w.strokeStyle = 'rgba(214,189,134,.08)'; w.lineWidth = 8; w.stroke();
-  w.strokeStyle = 'rgba(214,189,134,.26)'; w.lineWidth = 1.4; w.stroke();
+  w.strokeStyle = 'rgba(143,176,234,.08)'; w.lineWidth = 8; w.stroke();
+  w.strokeStyle = 'rgba(143,176,234,.26)'; w.lineWidth = 1.4; w.stroke();
 
   // ---------- Deal pins ----------
   var LABELS = ['Due diligence · today', 'Closing in 12 days', 'Showing · 1:00 PM', 'Appraisal ordered', 'Contract read · 7 dates', 'New lead · call back', 'Financing · 5 days', 'Listing goes live Fri', 'Final walkthrough'];
@@ -106,12 +106,12 @@
       var pulse = still ? 0.5 : (Math.sin(time * 1.6 + pin.ph) + 1) / 2;
       var r = pin.big ? 4.2 : 2.6;
       ctx.beginPath(); ctx.arc(sx, sy, r + 10 + pulse * 10, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(214,189,134,' + (0.10 * (1 - pulse)) + ')'; ctx.fill();
+      ctx.fillStyle = 'rgba(143,176,234,' + (0.10 * (1 - pulse)) + ')'; ctx.fill();
       ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2);
-      ctx.fillStyle = pin.big ? '#E8D3A2' : 'rgba(214,189,134,.7)'; ctx.fill();
+      ctx.fillStyle = pin.big ? '#E8D3A2' : 'rgba(143,176,234,.7)'; ctx.fill();
       if (pin.label && vw >= 700) {
         var tw = ctx.measureText(pin.label).width + 18, bx = sx + 12, by = sy - 26;
-        ctx.fillStyle = 'rgba(13,19,17,.78)'; ctx.strokeStyle = 'rgba(214,189,134,.28)'; ctx.lineWidth = 1;
+        ctx.fillStyle = 'rgba(13,19,17,.78)'; ctx.strokeStyle = 'rgba(143,176,234,.28)'; ctx.lineWidth = 1;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(bx, by, tw, 24, 12); else ctx.rect(bx, by, tw, 24);
         ctx.fill(); ctx.stroke();
