@@ -1,9 +1,9 @@
 # Security headers (Dec 6 security review). Cloudflare Pages (and Netlify) apply these to every page.
-# Allowed outside hosts: Google Fonts, Keyridge's Supabase project, cdnjs (QR code on the open-house page), Google
+# Allowed outside hosts: Google Fonts, Vinto's Supabase project, cdnjs (QR code on the open-house page), Google
 # Analytics 4 (googletagmanager.com, google-analytics.com, analytics.google.com; only loads after a visitor accepts and
 # once GA_ID is set in site.js). Stripe
 # Checkout is a full-page redirect (navigation is not limited by CSP). Inline scripts stay allowed because every page
-# carries its own small script; frame-ancestors/X-Frame-Options stop other sites from framing Keyridge pages.
+# carries its own small script; frame-ancestors/X-Frame-Options stop other sites from framing Vinto pages.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

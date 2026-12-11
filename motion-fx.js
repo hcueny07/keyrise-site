@@ -1,4 +1,4 @@
-/* Motion effects for getkeyridge.com (Dec 5, 2026). Uses Motion (motion.dev, MIT, vendor/motion.mini.js) for
+/* Motion effects for vintorealty.com (Dec 5, 2026). Uses Motion (motion.dev, MIT, vendor/motion.mini.js) for
    in-view triggers, the phone screen hand-offs and the hover lift; the rest is CSS in motion-fx.css.
    Nothing here moves for people who turn motion off. */
 (function () {

@@ -77,7 +77,7 @@
       })
       .catch(function (ex) {
         send.disabled = false; send.textContent = 'Send request';
-        err.textContent = ex && ex.message && ex.message !== 'fail' && ex.message !== 'Failed to fetch' ? ex.message : 'Couldn’t send that right now. Please email support@getkeyridge.com.';
+        err.textContent = ex && ex.message && ex.message !== 'fail' && ex.message !== 'Failed to fetch' ? ex.message : 'Couldn’t send that right now. Please email support@vintorealty.com.';
       });
   });
 

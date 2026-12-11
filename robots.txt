@@ -5,4 +5,4 @@ Disallow: /upload.html
 Disallow: /checkin.html
 Disallow: /offer-upload.html
 
-Sitemap: https://getkeyridge.com/sitemap.xml
+Sitemap: https://vintorealty.com/sitemap.xml

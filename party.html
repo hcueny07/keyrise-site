@@ -6,15 +6,15 @@
 <meta name="referrer" content="no-referrer">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) document.documentElement.className += " framed";</script>
-<title>Keyridge · Deal page</title>
-<meta property="og:title" content="Deal page · Keyridge">
-<meta property="og:description" content="A private page your agent shared with you through Keyridge.">
-<meta name="description" content="A private page your agent shared with you through Keyridge.">
-<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
+<title>Vinto · Deal page</title>
+<meta property="og:title" content="Deal page · Vinto">
+<meta property="og:description" content="A private page your agent shared with you through Vinto.">
+<meta name="description" content="A private page your agent shared with you through Vinto.">
+<meta property="og:image" content="https://vintorealty.com/img/og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Keyridge">
+<meta property="og:site_name" content="Vinto">
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/brand/keyridge-favicon-32.png">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ h2 { font-size: 19px; font-weight: 600; margin: 4px 0 8px; }
 .fine { font-size: 12.5px; color: var(--faint); text-align: center; margin-top: 18px; }
 .saved { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
 </style>
-<link rel="stylesheet" href="light.css?v=1210k">
+<link rel="stylesheet" href="light.css?v=1210c">
 </head>
 <body>
 <div id="app"><div class="center">Loading…</div></div>
@@ -63,7 +63,7 @@ h2 { font-size: 19px; font-weight: 600; margin: 4px 0 8px; }
     if (!d || !d.street) { app.innerHTML = '<div class="center">This link isn’t active anymore. Ask the agent for a new one.</div>'; return; }
     var a = d.agent || {}, tel = String(a.phone || '').replace(/[^\d+]/g, '');
     var open = (d.items || []).filter(function (x) { return !x.done; }).length;
-    var html = '<header class="hero"><div class="wrap"><div class="brand">KEYRIDGE' + (a.brokerage ? ' · ' + esc(a.brokerage) : '') + '</div>' +
+    var html = '<header class="hero"><div class="wrap"><div class="brand">VINTO' + (a.brokerage ? ' · ' + esc(a.brokerage) : '') + '</div>' +
       '<h1>Hi' + (d.name ? ' ' + esc(String(d.name).split(' ')[0]) : '') + ', <em>here’s the deal.</em></h1><div class="street">' + esc(d.street) + ' · ' + esc(d.stage) + '</div></div></header><main><div class="wrap">';
     if ((d.items || []).length) {
       html += '<section class="card"><div class="eyebrow">What we need from you · ' + esc(d.role) + '</div><h2>' + (open ? open + ' item' + (open === 1 ? '' : 's') + ' left' : 'All done. Thank you!') + '</h2><p class="sub">Tap to check off. ' + esc((a.name || 'The agent').split(' ')[0]) + ' gets a notice right away.</p>';
@@ -74,7 +74,7 @@ h2 { font-size: 19px; font-weight: 600; margin: 4px 0 8px; }
     html += '<section class="card"><div class="eyebrow">Key dates</div><h2>From the contract</h2>' + (dates.length ? dates.map(function (x) { return '<div class="row' + (x.done ? ' done' : '') + '"><span>' + esc(x.label) + '</span><span class="d">' + (x.done ? 'Done' : esc(fmt(x.date)) + (x.checked === false ? ' · being confirmed' : '')) + '</span></div>'; }).join('') : '<p class="sub">Dates show here once they’re set.</p>') + '</section>';
     html += '<section class="card"><div class="eyebrow">Send a file</div><h2>Share a document with ' + esc((a.name || 'the agent').split(' ')[0]) + '</h2><p class="sub">PDF or photo, up to 10 MB. Never send wiring instructions here: give the buyer a phone number to verify them instead.</p><input type="file" id="f" accept="application/pdf,image/jpeg,image/png,image/heic" style="margin-top:8px"><div class="saved" id="m"></div></section>';
     html += '<section class="card"><div class="eyebrow">Your contact</div><h2>' + esc(a.name || 'The agent') + '</h2><div class="links">' + (tel ? '<a href="tel:' + esc(tel) + '">Call</a><a href="sms:' + esc(tel) + '">Text</a>' : '') + (a.email ? '<a href="mailto:' + esc(a.email) + '">Email</a>' : '') + '</div>' + (tel ? '<p class="sub">' + esc(a.phone) + '</p>' : '') + '</section>';
-    html += '<p class="fine">A private page for this transaction only. Powered by <a href="https://getkeyridge.com/" style="color:inherit">Keyridge</a>.</p></div></main>';
+    html += '<p class="fine">A private page for this transaction only. Powered by <a href="https://vintorealty.com/" style="color:inherit">Vinto</a>.</p></div></main>';
     app.innerHTML = html;
     Array.prototype.forEach.call(document.querySelectorAll('.check'), function (el) {
       var flip = function () {
@@ -101,6 +101,6 @@ h2 { font-size: 19px; font-weight: 600; margin: 4px 0 8px; }
   }).catch(function () { app.innerHTML = '<div class="center">We couldn’t load this page right now. Please try again in a minute.</div>'; });
 })();
 </script>
-<p class="privacy-link" style="display:block;text-align:center;font-size:12px;opacity:.7;margin:24px auto 16px;color:inherit"><a href="https://getkeyridge.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://getkeyridge.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
+<p class="privacy-link" style="display:block;text-align:center;font-size:12px;opacity:.7;margin:24px auto 16px;color:inherit"><a href="https://vintorealty.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://vintorealty.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
 </body>
 </html>

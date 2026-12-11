@@ -1,4 +1,4 @@
-// Keyridge hero: an interactive night map. Drag to explore (desktop); it drifts on its own everywhere.
+// Vinto hero: an interactive night map. Drag to explore (desktop); it drifts on its own everywhere.
 // Pre-renders a procedural city (river, highways, street grids, parks) once, then animates gold deal pins.
 (function () {
   var hero = document.querySelector('.hero');

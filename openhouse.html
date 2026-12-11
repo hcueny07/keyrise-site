@@ -6,16 +6,16 @@
 <meta name="referrer" content="no-referrer">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) document.documentElement.className += " framed";</script>
-<title>Open house sign-in · Keyridge</title>
-<meta property="og:title" content="Open house sign-in · Keyridge">
+<title>Open house sign-in · Vinto</title>
+<meta property="og:title" content="Open house sign-in · Vinto">
 <meta property="og:description" content="Sign in to the open house.">
 <meta name="description" content="Sign in to the open house.">
-<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
+<meta property="og:image" content="https://vintorealty.com/img/og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Keyridge">
+<meta property="og:site_name" content="Vinto">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="img/brand/keyridge-favicon-32.png">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,7 @@ input:focus { outline: 2px solid var(--champagne); border-color: var(--champagne
 .sign .print { margin-top: 26px; font: 600 15px var(--sans); padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(214,189,134,.4); background: transparent; color: var(--champagne-2); cursor: pointer; }
 @media print { .sign { background: #fff; color: #000; min-height: auto; padding-top: 60px; } .sign p { color: #333; } .sign .print { display: none; } .sign .qr { border: 1px solid #ddd; } }
 </style>
-<link rel="stylesheet" href="light.css?v=1210k">
+<link rel="stylesheet" href="light.css?v=1210c">
 </head>
 <body>
 <div id="app"><div class="center">Loading…</div></div>
@@ -75,9 +75,9 @@ input:focus { outline: 2px solid var(--champagne); border-color: var(--champagne
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.message) || 'HTTP ' + r.status); return j; }); });
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var brand = '<div class="brand"><img src="img/brand/keyridge-mark.svg" alt="">KEYRIDGE</div>';
+  var brand = '<div class="brand"><img src="img/mark.png" alt="">VINTO</div>';
 
-  if (demo) { rpc = function (name) { return Promise.resolve(name === 'open_house_info' ? { street: '123 Sample Lane', agent: 'Taylor Brooks', brokerage: 'Keyridge Demo Realty' } : true); }; token = 'demo'; }
+  if (demo) { rpc = function (name) { return Promise.resolve(name === 'open_house_info' ? { street: '123 Sample Lane', agent: 'Taylor Brooks', brokerage: 'Vinto Demo Realty' } : true); }; token = 'demo'; }
   if (!token) { app.innerHTML = '<div class="center">This sign-in link is missing part of its address. Ask the agent at the door for the QR code.</div>'; return; }
 
   rpc('open_house_info', { t: token }).then(function (info) {
@@ -135,6 +135,6 @@ input:focus { outline: 2px solid var(--champagne); border-color: var(--champagne
   }
 })();
 </script>
-<p class="privacy-link" style="display:block;text-align:center;font-size:12px;opacity:.7;margin:24px auto 16px;color:inherit"><a href="https://getkeyridge.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://getkeyridge.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
+<p class="privacy-link" style="display:block;text-align:center;font-size:12px;opacity:.7;margin:24px auto 16px;color:inherit"><a href="https://vintorealty.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://vintorealty.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
 </body>
 </html>

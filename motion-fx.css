@@ -27,7 +27,7 @@
 /* Chapter headlines: the word reveal replaces the old whole-block fade. */
 .fx .ch h2.fx-words{opacity:1!important;transform:none!important}
 
-/* ---------- 5. Animated beam diagram (chapter 02): three ways in, one Keyridge, every date out ---------- */
+/* ---------- 5. Animated beam diagram (chapter 02): three ways in, one Vinto, every date out ---------- */
 .fx-flow{margin-top:30px;max-width:500px}
 .fx-flow svg{display:block;width:100%;height:auto;overflow:visible}
 .fx-flow .src rect,.fx-flow .out rect{fill:#fff;stroke:#E9E4D8;stroke-width:1}
@@ -45,7 +45,7 @@
 .fx .fx-flow.fx-on .out g{opacity:1;transform:none}
 .fx .fx-flow.fx-on .out g:nth-child(1){transition-delay:1.3s}.fx .fx-flow.fx-on .out g:nth-child(2){transition-delay:1.55s}.fx .fx-flow.fx-on .out g:nth-child(3){transition-delay:1.8s}
 
-/* ---------- 6. Marquee of what Keyridge does ---------- */
+/* ---------- 6. Marquee of what Vinto does ---------- */
 .fx-marquee{position:relative;overflow:hidden;margin-top:44px;padding:18px 0;border-top:1px solid var(--line,#F0EDE6);border-bottom:1px solid var(--line,#F0EDE6);
   -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .fx-track{display:flex;width:max-content;animation:fx-marquee 60s linear infinite}

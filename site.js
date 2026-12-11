@@ -1,11 +1,11 @@
-/* Shared by the agent-facing pages (Dec 6): one place for the Keyridge portal address, the header "Sign in" button and
+/* Shared by the agent-facing pages (Dec 6): one place for the Vinto portal address, the header "Sign in" button and
    the same footer everywhere. Client pages (portal, party, open house…) don't load this.
 
    THE PORTAL SWITCH (Dec 6 audit). The computer portal is not open to agents yet, so nothing on the site may send an
    agent to a login wall. When Hudson says "portal live", change the one line below to true. That alone brings back
    the header Sign in button, the footer Sign in link, every block marked data-portal-on (the "On your computer"
    sections, the upload-page note, the set-password hint) and hides the data-portal-off stand-ins
-   ("Open the Keyridge app on your iPhone"). Links into the portal are <a data-portal="/path">; their href comes from
+   ("Open the Vinto app on your iPhone"). Links into the portal are <a data-portal="/path">; their href comes from
    PORTAL below, so the address lives only here.
 
    GOOGLE ANALYTICS (approved Dec 6). Paste the GA4 measurement ID (looks like G-XXXXXXXXXX) into GA_ID below. While it
@@ -15,7 +15,7 @@
 (function () {
   var GA_ID = '';                                // <- paste the GA4 measurement ID here, e.g. 'G-XXXXXXXXXX'
   var PORTAL_LIVE = true;                        // <- flip to true when the portal is live
-  var PORTAL = 'https://app.getkeyridge.com';    // the portal address (only used when PORTAL_LIVE is true)
+  var PORTAL = 'https://app.vintorealty.com';    // the portal address (only used when PORTAL_LIVE is true)
   var APPSTORE_LIVE = false;                     // <- flip to true the day Apple approves the app (then publish)
   var APPSTORE = 'https://apps.apple.com/app/id6838211530';
   [].forEach.call(document.querySelectorAll('[data-appstore-on]'), function (el) { el.hidden = !APPSTORE_LIVE; });
@@ -39,7 +39,7 @@
     '@media (max-width:420px){.vs-signin{padding:9px 12px;font-size:13px;margin-right:6px}}' +
     // Small phones: Sign in stays in the header (existing agents need it, Hudson Dec 10), just more compact.
     '@media (max-width:460px){header.top .vs-signin{padding:8px 11px;font-size:13px;margin-right:6px}}' +
-    // Crowded phone bars (set by fit() below): Help moves to the footer, then the wordmark drops beside the logo mark.
+    // Crowded phone bars (set by fit() below): Help moves to the footer, then the wordmark drops beside the V mark.
     'header.top.vs-tight .mhelp,header.top.vs-tight .vs-dl{display:none!important}header.top.vs-tighter .brand span{display:none!important}';
   document.head.appendChild(css);
 
@@ -57,7 +57,7 @@
       dl.className = 'vs-signin vs-dl';
       dl.href = APPSTORE_LIVE ? APPSTORE : 'start.html';
       dl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>Download';
-      dl.setAttribute('aria-label', APPSTORE_LIVE ? 'Download Keyridge on the App Store' : 'Get the Keyridge app');
+      dl.setAttribute('aria-label', APPSTORE_LIVE ? 'Download Vinto on the App Store' : 'Get the Vinto app');
       var anchor = header.querySelector('.vs-signin') || header.querySelector('.btn-black, .btn-gold, .btn');
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(dl, anchor);
     }
@@ -66,7 +66,7 @@
       a.className = 'vs-signin';
       a.href = PORTAL_LIVE ? PORTAL : '/signin';
       a.textContent = 'Sign in';
-      a.setAttribute('aria-label', 'Sign in to Keyridge');
+      a.setAttribute('aria-label', 'Sign in to Vinto');
       var main = header.querySelector('.btn-black, .btn-gold, .btn');
       if (main && main.parentNode) main.parentNode.insertBefore(a, main);
       else (header.querySelector('.bar, .wrap, nav') || header).appendChild(a);
@@ -76,7 +76,7 @@
     var bar = header.querySelector('.bar, .wrap, .inner') || header;
     var fit = function () {
       // Sign in stays at the top for existing agents (Hudson, Dec 10). If the bar is crowded, first move Help to the
-      // footer, then drop the wordmark beside the logo mark; only if it still can't fit does Sign in fall back to the footer.
+      // footer, then drop the wordmark beside the V mark; only if it still can't fit does Sign in fall back to the footer.
       a.classList.remove('vs-off'); header.classList.remove('vs-tight', 'vs-tighter');
       var brand = header.querySelector('.brand');
       var crowded = function () {
@@ -113,7 +113,7 @@
       ['Agent stats', root + 'georgia-agent-stats.html'],
       ['Privacy', root + 'privacy.html'],
       ['Terms', root + 'terms.html'],
-      ['Contact', 'mailto:support@getkeyridge.com']
+      ['Contact', 'mailto:support@vintorealty.com']
     ];
     nav.classList.add('vs-foot');
     nav.textContent = '';

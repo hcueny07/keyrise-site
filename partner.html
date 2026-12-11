@@ -6,16 +6,16 @@
 <meta name="referrer" content="no-referrer">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) document.documentElement.className += " framed";</script>
-<title>Transaction dates · Keyridge</title>
-<meta property="og:title" content="Transaction dates · Keyridge">
-<meta property="og:description" content="The key dates for a home sale, shared by the agent through Keyridge.">
-<meta name="description" content="The key dates for a home sale, shared by the agent through Keyridge.">
-<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
+<title>Transaction dates · Vinto</title>
+<meta property="og:title" content="Transaction dates · Vinto">
+<meta property="og:description" content="The key dates for a home sale, shared by the agent through Vinto.">
+<meta name="description" content="The key dates for a home sale, shared by the agent through Vinto.">
+<meta property="og:image" content="https://vintorealty.com/img/og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Keyridge">
+<meta property="og:site_name" content="Vinto">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="img/brand/keyridge-favicon-32.png">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ tr.next td.when { color: var(--gold); }
 .fine { text-align: center; color: var(--faint); font-size: 12.5px; margin: 20px 0 30px; }
 .center { text-align: center; padding: 80px 20px; color: var(--muted); }
 </style>
-<link rel="stylesheet" href="light.css?v=1210k">
+<link rel="stylesheet" href="light.css?v=1210c">
 </head>
 <body>
 <div id="app"><div class="center">Loading…</div></div>
@@ -66,7 +66,7 @@ tr.next td.when { color: var(--gold); }
   function rel(k) { var n = daysUntil(k); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n > 1 ? 'in ' + n + ' days' : Math.abs(n) + ' days ago'; }
   function key(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   var load = demo
-    ? Promise.resolve({ street: '77 Cedar Row', stage: 'Under contract', for: 'Lender', agent: { name: 'Taylor Brooks', phone: '(404) 555-0123', email: 'taylor@example.com', company: 'Keyridge Demo Realty' },
+    ? Promise.resolve({ street: '77 Cedar Row', stage: 'Under contract', for: 'Lender', agent: { name: 'Taylor Brooks', phone: '(404) 555-0123', email: 'taylor@example.com', company: 'Vinto Demo Realty' },
         dates: [{ label: 'Binding agreement', date: key(-9), done: true }, { label: 'Earnest money due', date: key(-6), done: true }, { label: 'Due diligence ends', date: key(2), done: false }, { label: 'Appraisal', date: key(11), done: false }, { label: 'Financing contingency', date: key(14), done: false }, { label: 'Closing', date: key(25), done: false }], updated: new Date().toISOString() })
     : token ? fetch(SB + 'partner_status', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token }) }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
     : Promise.reject();
@@ -78,7 +78,7 @@ tr.next td.when { color: var(--gold); }
       return '<tr class="' + (x.done ? 'done' : x === next ? 'next' : '') + '"><td>' + esc(x.label) + '</td><td class="when">' + fmt(x.date) + (x.done ? ' · done' : ' · ' + rel(x.date) + (x.checked === false ? ' · being confirmed' : '')) + '</td></tr>';
     }).join('');
     var a = d.agent || {}, tel = String(a.phone || '').replace(/[^\d+]/g, '');
-    app.innerHTML = '<header><div class="wrap"><div class="brand"><img src="img/brand/keyridge-mark.svg" alt="">KEYRIDGE</div><div class="eyebrow">Transaction dates' + (d.for ? ' · for the ' + esc(String(d.for).toLowerCase()) : '') + '</div>' +
+    app.innerHTML = '<header><div class="wrap"><div class="brand"><img src="img/mark.png" alt="">VINTO</div><div class="eyebrow">Transaction dates' + (d.for ? ' · for the ' + esc(String(d.for).toLowerCase()) : '') + '</div>' +
       '<h1>' + esc(d.street) + '</h1><span class="stage">' + esc(d.stage || '') + '</span></div></header>' +
       '<main class="wrap"><section class="card"><div class="eyebrow">Live</div><h2>Every date, in order</h2>' + (rows ? '<table>' + rows + '</table>' : '<p>No dates yet.</p>') + '</section>' +
       '<section class="card agent"><div class="eyebrow">Questions?</div><b style="margin-top:6px">' + esc(a.name || 'The agent') + '</b>' + (a.company ? '<span>' + esc(a.company) + '</span>' : '') +
@@ -87,6 +87,6 @@ tr.next td.when { color: var(--gold); }
   }).catch(function () { app.innerHTML = '<div class="center">We couldn’t load these dates right now. Please try again in a minute.</div>'; });
 })();
 </script>
-<p class="privacy-link" style="display:block;text-align:center;font-size:12px;opacity:.7;margin:24px auto 16px;color:inherit"><a href="https://getkeyridge.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://getkeyridge.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
+<p class="privacy-link" style="display:block;text-align:center;font-size:12px;opacity:.7;margin:24px auto 16px;color:inherit"><a href="https://vintorealty.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://vintorealty.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
 </body>
 </html>

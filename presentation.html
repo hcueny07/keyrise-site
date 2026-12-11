@@ -6,16 +6,16 @@
 <meta name="referrer" content="no-referrer">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) document.documentElement.className += " framed";</script>
-<title>Your listing plan · Keyridge</title>
-<meta property="og:title" content="Your listing plan · Keyridge">
-<meta property="og:description" content="A private page your agent shared with you through Keyridge.">
-<meta name="description" content="A private page your agent shared with you through Keyridge.">
-<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
+<title>Your listing plan · Vinto</title>
+<meta property="og:title" content="Your listing plan · Vinto">
+<meta property="og:description" content="A private page your agent shared with you through Vinto.">
+<meta name="description" content="A private page your agent shared with you through Vinto.">
+<meta property="og:image" content="https://vintorealty.com/img/og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Keyridge">
+<meta property="og:site_name" content="Vinto">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBFAF7">
-<link rel="icon" href="img/brand/keyridge-favicon-32.png">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <!-- Listing presentation (Dec 5, #3 of the listing-agent roadmap). Reads ONE frozen copy the agent made in the app,
@@ -90,7 +90,7 @@ h2 em { font-style: italic; color: var(--gold); }
   function day(k) { var p = String(k).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
   function key(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function rpc(fn) { return fetch(SB + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token }) }); }
-  var DEMO = { street: '77 Cedar Row', city: 'Cumming, GA 30040', agent: { name: 'Alex Sample', title: 'REALTOR®', phone: '(555) 010-0100', brokerage: 'Keyridge Demo Realty', brokeragePhone: '(555) 010-0000', photoUrl: '' },
+  var DEMO = { street: '77 Cedar Row', city: 'Cumming, GA 30040', agent: { name: 'Alex Sample', title: 'REALTOR®', phone: '(555) 010-0100', brokerage: 'Vinto Demo Realty', brokeragePhone: '(555) 010-0000', photoUrl: '' },
     facts: [{ label: 'Beds / baths', value: '4 / 3' }, { label: 'Square feet', value: '2,450' }, { label: 'Year built', value: '2004' }, { label: 'Lot size', value: '0.42 acres' }],
     cma: { suggested: '$600,000', range: '$585,000 – $615,000', file: null },
     prices: [{ price: 585000, net: 290315 }, { price: 600000, net: 304400 }, { price: 615000, net: 318485 }], commissionPct: 6, payoff: 250000,
@@ -110,13 +110,13 @@ h2 em { font-style: italic; color: var(--gold); }
       (c.suggested ? '<div class="big"><b>' + esc(c.suggested) + '</b><span>suggested list price</span></div>' : '') +
       (c.range ? '<div class="row" style="margin-top:12px"><span>Price range</span><span>' + esc(c.range) + '</span></div>' : '') +
       // Dec 6 (Hudson OK'd): no MLS comparables on this page. Only the agent's price and range, and the agent's own CMA
-      // PDF as an attachment (a signed link to their upload, from Keyridge's storage only).
+      // PDF as an attachment (a signed link to their upload, from Vinto's storage only).
       (c.file && /^https:\/\/ovwsmktnufozcyaqaqfz\.supabase\.co\/storage\/v1\/object\/sign\//.test(c.file.url || '') ? '<a class="pdf" href="' + esc(c.file.url) + '" target="_blank" rel="noopener">Open the full market analysis (PDF)</a>' : '')) : '';
     var tl = (d.timeline || []).map(function (t, i, all) { return '<li class="' + (i === all.length - 1 ? 'live' : '') + '"><span class="d">' + esc(day(t.date)) + '</span><b style="font-weight:' + (i === all.length - 1 ? 600 : 500) + '">' + esc(t.label) + '</b></li>'; }).join('');
     var plan = (d.plan || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     var photo = /^https:\/\//.test(a.photoUrl || '') ? '<img src="' + esc(a.photoUrl) + '" alt="">' : '';
     app.innerHTML = '<div class="wrap">' +
-      '<div class="top"><img src="img/brand/keyridge-mark.svg" alt="">KEYRIDGE</div>' +
+      '<div class="top"><img src="img/mark.png" alt="">VINTO</div>' +
       '<div class="eyebrow" style="margin-top:34px">Your listing plan' + (a.name ? ' · from ' + esc(a.name) : '') + '</div>' +
       '<h1>' + esc(d.street) + '<br><em>sold well.</em></h1>' + (d.city ? '<div class="city">' + esc(d.city) + '</div>' : '') +
       (nets ? '<section class="inkcard fade"><div class="inklabel">What you’d walk away with</div><div class="nets">' + nets + '</div><p>Estimated net' + (d.payoff ? ' after a ' + money(d.payoff) + ' payoff' : '') + ', ' + esc(d.commissionPct) + '% commission, Georgia transfer tax and about 1% other closing costs.</p></section>' : '') +
@@ -127,11 +127,11 @@ h2 em { font-style: italic; color: var(--gold); }
       (plan ? '<section class="card"><div class="eyebrow">Marketing</div><h2>How we’ll <em>sell it</em></h2><ul class="plan">' + plan + '</ul></section>' : '') +
       '<section class="card"><div class="eyebrow">Your agent</div><div class="agent" style="margin-top:12px">' + photo + '<div><b>' + esc(a.name || 'Your agent') + '</b><span>' + esc([a.title, a.brokerage].filter(Boolean).join(' · ')) + '</span>' + (a.brokeragePhone ? '<span>Office ' + esc(a.brokeragePhone) + '</span>' : '') + '</div></div>' +
       '<div class="links">' + (tel ? '<a class="gold" href="tel:' + esc(tel) + '">Call ' + esc((a.name || '').split(' ')[0] || 'me') + '</a><a class="plain" href="sms:' + esc(tel) + '">Text</a>' : '') + '</div></section>' +
-      '<p class="fine">Estimates only. Your actual net depends on the final contract, your payoff and closing costs. The suggested price comes from your agent’s own market analysis.<br>Made with Keyridge · ' + new Date(d.updated || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</p>' +
+      '<p class="fine">Estimates only. Your actual net depends on the final contract, your payoff and closing costs. The suggested price comes from your agent’s own market analysis.<br>Made with Vinto · ' + new Date(d.updated || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</p>' +
       '</div>';
   }).catch(function () { app.innerHTML = '<div class="center">We couldn’t load this plan right now. Please try again in a minute.</div>'; });
 })();
 </script>
-<p class="privacy-link" style="display:block;text-align:center;font-size:12px;opacity:.7;margin:8px auto 24px;color:#5B5750"><a href="https://getkeyridge.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://getkeyridge.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
+<p class="privacy-link" style="display:block;text-align:center;font-size:12px;opacity:.7;margin:8px auto 24px;color:#5B5750"><a href="https://vintorealty.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · <a href="https://vintorealty.com/terms" target="_blank" rel="noopener" style="color:inherit">Terms</a></p>
 </body>
 </html>

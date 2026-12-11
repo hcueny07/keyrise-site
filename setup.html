@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Office setup · Keyridge</title>
+<title>Office setup · Vinto</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Set up your office in Keyridge in about 10 minutes, before your first login.">
-<link rel="icon" href="img/brand/keyridge-favicon-32.png">
+<meta name="description" content="Set up your office in Vinto in about 10 minutes, before your first login.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1210k">
+<link rel="stylesheet" href="styles.css?v=1210c">
 <style>
   .steps-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
   .steps-nav span{padding:6px 12px;border-radius:99px;border:1px solid #ddd;font-size:13px;color:#666}
@@ -23,12 +23,12 @@
   .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
   pre{white-space:pre-wrap;background:#F6F3EC;border-radius:10px;padding:14px;font-size:13px;max-height:320px;overflow:auto}
 </style>
-<link rel="stylesheet" href="light.css?v=1210k">
+<link rel="stylesheet" href="light.css?v=1210c">
 </head>
 <body class="page">
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/brand/keyridge-mark.svg" alt=""><span>KEYRIDGE</span></a>
+    <a class="brand" href="./"><img src="img/mark.png" alt=""><span>VINTO</span></a>
     <nav class="nav"><a href="brokers.html">For brokers</a><a href="support.html">Support</a></nav>
   </div>
 </header>
@@ -67,16 +67,16 @@
 
 <section class="pane">
   <h2>Check and send</h2>
-  <p class="meta">This goes to the Keyridge team, who load it into your office before your first login. Copy it if your email app doesn't open.</p>
+  <p class="meta">This goes to the Vinto team, who load it into your office before your first login. Copy it if your email app doesn't open.</p>
   <pre id="out"></pre>
-  <div class="row"><button type="button" class="btn" id="copy">Copy</button><a class="btn btn-gold" id="send" href="#">Send to Keyridge</a></div>
-  <p class="meta">Or email it to support@getkeyridge.com.</p>
+  <div class="row"><button type="button" class="btn" id="copy">Copy</button><a class="btn btn-gold" id="send" href="#">Send to Vinto</a></div>
+  <p class="meta">Or email it to support@vintorealty.com.</p>
 </section>
 
 <div class="row"><button type="button" class="btn" id="back">Back</button><button type="button" class="btn btn-gold" id="next">Next</button></div>
 </form>
 </div></main>
-<footer><div class="wrap"><p>© 2026 Cueny Ventures LLC · Keyridge</p><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></footer>
+<footer><div class="wrap"><p>© 2026 Cueny Ventures LLC · Vinto</p><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></footer>
 <script>
 (function () {
   // Broker setup wizard (idea 76). Not linked from the site yet; publish only with Hudson's OK.
@@ -104,7 +104,7 @@
     if (at === panes.length - 1) {
       var s = summary();
       document.getElementById('out').textContent = s;
-      document.getElementById('send').href = 'mailto:support@getkeyridge.com?subject=' + encodeURIComponent('Office setup: ' + document.getElementById('office').value.trim()) + '&body=' + encodeURIComponent(s);
+      document.getElementById('send').href = 'mailto:support@vintorealty.com?subject=' + encodeURIComponent('Office setup: ' + document.getElementById('office').value.trim()) + '&body=' + encodeURIComponent(s);
     }
     window.scrollTo(0, 0);
   }
@@ -122,6 +122,6 @@
   show(0);
 })();
 </script>
-<script src="site.js?v=1210k" defer></script>
+<script src="site.js?v=1210c" defer></script>
 </body>
 </html>

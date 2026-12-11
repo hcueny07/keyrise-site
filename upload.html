@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Upload a document · Keyridge</title>
-<meta property="og:title" content="Upload a document · Keyridge">
-<meta property="og:description" content="Send a document to your agent through Keyridge.">
-<meta name="description" content="Send a document to your agent through Keyridge.">
-<meta property="og:image" content="https://getkeyridge.com/img/brand/keyridge-og.png">
+<title>Upload a document · Vinto</title>
+<meta property="og:title" content="Upload a document · Vinto">
+<meta property="og:description" content="Send a document to your agent through Vinto.">
+<meta name="description" content="Send a document to your agent through Vinto.">
+<meta property="og:image" content="https://vintorealty.com/img/og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Keyridge">
+<meta property="og:site_name" content="Vinto">
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/brand/keyridge-favicon-32.png">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* Keyridge web upload (Dec 4, 2026). The first pilot agent said contracts are "computer work": they arrive by email
+/* Vinto web upload (Dec 4, 2026). The first pilot agent said contracts are "computer work": they arrive by email
    from the coordinator / DocuSign. This page lets an agent sign in on a computer, pick the deal (or start one from
-   the contract), drop the PDF, and Keyridge reads it, the same way the app does. It talks to Supabase directly:
+   the contract), drop the PDF, and Vinto reads it, the same way the app does. It talks to Supabase directly:
    password sign-in, the agent's own deals (row-level security), storage upload, then ask-property "process". */
 :root{--bg:#FBFAF7;--panel:#FFFFFF;--panel2:#F6F1E6;--line:#F0EDE6;--text:#0D0D0D;--text2:#5B5750;--gold:#86672A;--gold2:#C9A24B;--blue:#0B6BD3;--red:#B42318;--green:#2E6B4A}
 *{box-sizing:border-box}
@@ -60,16 +60,16 @@ input:focus,select:focus{border-color:#3DA9FF;box-shadow:0 0 0 4px rgba(61,169,2
 </style>
 </head>
 <body>
-<div class="vs-portal-note" data-portal-on hidden style="max-width:720px;margin:18px auto 0;padding:14px 18px;border-radius:16px;background:#0E0E0E;color:#fff;font:15px/1.45 Inter,system-ui,sans-serif"><b style="color:#E3C47A">Now in your Keyridge portal.</b> Uploading lives in your portal on the computer, with every deal in one place. <a data-portal="/" href="https://app.getkeyridge.com" style="color:#E3C47A;font-weight:600">Open my portal →</a> This page still works if you prefer it.</div>
+<div class="vs-portal-note" data-portal-on hidden style="max-width:720px;margin:18px auto 0;padding:14px 18px;border-radius:16px;background:#0E0E0E;color:#fff;font:15px/1.45 Inter,system-ui,sans-serif"><b style="color:#E3C47A">Now in your Vinto portal.</b> Uploading lives in your portal on the computer, with every deal in one place. <a data-portal="/" href="https://app.vintorealty.com" style="color:#E3C47A;font-weight:600">Open my portal →</a> This page still works if you prefer it.</div>
 
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="/">KEYRIDGE</a>
+    <a class="brand" href="/">V<b>I</b>NTO</a>
     <div><span class="who" id="who"></span> <button class="btn ghost hide" id="out" type="button">Sign out</button></div>
   </div>
 
   <h1>Add a document <span>from your computer.</span></h1>
-  <p class="sub">Drop in the signed contract. Keyridge reads it and lists every date for you to check in the app.</p>
+  <p class="sub">Drop in the signed contract. Vinto reads it and lists every date for you to check in the app.</p>
 
   <!-- Sign in -->
   <form class="card" id="signin" novalidate>
@@ -79,7 +79,7 @@ input:focus,select:focus{border-color:#3DA9FF;box-shadow:0 0 0 4px rgba(61,169,2
     <input id="pw" type="password" autocomplete="current-password" required>
     <button class="btn" type="submit" id="go">Sign in</button>
     <div class="err" id="err1" role="alert"></div>
-    <p class="note">Use the same email and password as the Keyridge app. New to Keyridge? <a href="start.html">Start your 10-day free trial</a>.</p>
+    <p class="note">Use the same email and password as the Vinto app. New to Vinto? <a href="start.html">Start your 10-day free trial</a>.</p>
   </form>
 
   <!-- Upload -->
@@ -123,10 +123,10 @@ input:focus,select:focus{border-color:#3DA9FF;box-shadow:0 0 0 4px rgba(61,169,2
   }
   function plain(e) {
     var m = String((e && e.message) || e || '');
-    if (/invalid login|invalid_grant|credentials/i.test(m)) return 'That email and password don’t match. Use the same ones as the Keyridge app.';
-    if (/email not confirmed/i.test(m)) return 'Confirm your email first: open the email from Keyridge and tap the link.';
+    if (/invalid login|invalid_grant|credentials/i.test(m)) return 'That email and password don’t match. Use the same ones as the Vinto app.';
+    if (/email not confirmed/i.test(m)) return 'Confirm your email first: open the email from Vinto and tap the link.';
     if (/failed to fetch|network/i.test(m)) return 'No connection. Check your internet and try again.';
-    return m.length < 160 ? m : 'Something went wrong. Try again, or email support@getkeyridge.com.';
+    return m.length < 160 ? m : 'Something went wrong. Try again, or email support@vintorealty.com.';
   }
 
   // Keep the session for this browser tab only.
@@ -206,7 +206,7 @@ input:focus,select:focus{border-color:#3DA9FF;box-shadow:0 0 0 4px rgba(61,169,2
       return api('/rest/v1/agent_settings?select=ai_consent_at&owner_id=eq.' + encodeURIComponent(S.user.id)).then(function (st) {
         if (!st || !st[0] || !st[0].ai_consent_at) {
           step('done', 'done');
-          $('err2').textContent = 'Saved. To have Keyridge read it, turn on AI reading in the app (Office › Reminders and settings), then tap “Read it” on the document.';
+          $('err2').textContent = 'Saved. To have Vinto read it, turn on AI reading in the app (Office › Reminders and settings), then tap “Read it” on the document.';
           return null;
         }
         step('read', 'now');
@@ -230,6 +230,6 @@ input:focus,select:focus{border-color:#3DA9FF;box-shadow:0 0 0 4px rgba(61,169,2
   });
 })();
 </script>
-<script src="site.js?v=1210k" defer></script>
+<script src="site.js?v=1210c" defer></script>
 </body>
 </html>
